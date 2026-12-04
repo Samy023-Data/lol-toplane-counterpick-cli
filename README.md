@@ -15,7 +15,7 @@
 
 ![Heatmap des match-ups Top Lane et scores moyens par champion](images/matchup_heatmap.png)
 
-> **Ce que ce graphique prouve :** Visualisation synthétique des **320 match-ups** (`8 × 40`) permettant d'identifier d'un coup d'œil les trous de couverture du *champion pool* (cases rouges `1/5`) et les picks les plus sûrs (cases vertes `4–5/5`). **Conclusion :** **Olaf** affiche la meilleure polyvalence moyenne (**4,16 / 5**), tandis que **Malphite** joue un rôle de counter-pick situationnel très polarisé selon l'adversaire.
+> Visualisation synthétique des **320 match-ups** (`8 × 40`) permettant d'identifier d'un coup d'œil les trous de couverture du *champion pool* (cases rouges `1/5`) et les picks les plus sûrs (cases vertes `4–5/5`). **Conclusion :** **Olaf** affiche la meilleure polyvalence moyenne (**4,16 / 5**), tandis que **Malphite** joue un rôle de counter-pick situationnel très polarisé selon l'adversaire.
 <!-- PORTFOLIO-HIGHLIGHTS:END -->
 
 
