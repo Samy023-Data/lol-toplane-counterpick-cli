@@ -1,0 +1,51 @@
+# League of Legends — Patch 14.21 Notes (Top Lane Extract)
+
+## Darius
+- Base AD: increased from 64 to 66 (+2 AD)
+- Q (Decimate) heal per champion hit: increased from 13% to 15% missing HP
+- E (Apprehend) cooldown: reduced from 24s to 22s
+
+## Garen
+- Base Armor: reduced from 38 to 36 (-2 armor)
+- W (Courage) shield duration: reduced from 4s to 3.25s
+- E (Judgment) spin damage ratio: nerfed from 36% AD to 34% AD
+
+## Malphite
+- Base Health: increased from 644 to 665 (+21 HP)
+- W (Thunderclap) bonus armor multiplier: increased from 30% to 35%
+
+## Jax
+- E (Counter Strike) cooldown: increased from 15s to 17s (+2s cooldown)
+- R (Grandmaster-At-Arms) bonus resistances: reduced from 45 to 35
+
+## Ornn
+- Base Health Regeneration: increased from 9 to 10.5
+- W (Bellows Breath) brittle max health damage: buffed from 12% to 13.5%
+
+## Olaf
+- Q (Undertow) base damage: nerfed from 65 to 55 (-10 damage)
+- R (Ragnarok) bonus AD: reduced from 30 to 20
+
+## Mordekaiser
+- Q (Obliterate) isolated damage bonus: increased from 40% to 45%
+- Passive (Darkness Rise) movement speed: increased from 3% to 5%
+
+## Tahm Kench
+- Q (Tongue Lash) heal: reduced from 7% to 5.5% missing HP
+- E (Thick Skin) grey health conversion: nerfed from 45% to 40%
+
+## Aatrox
+- Q (The Darkin Blade) sweetspot multiplier: increased from 160% to 170%
+- E (Umbral Dash) omnivamp: increased from 18% to 20%
+
+## Teemo
+- E (Toxic Shot) on-hit magic damage: reduced from 14 to 11 (-3 damage)
+- R (Noxious Trap) cooldown: increased from 30s to 35s
+
+## Vayne
+- Base Movement Speed: reduced from 330 to 325 (-5 MS)
+- W (Silver Bolts) true damage: nerfed from 10% to 9% max HP
+
+## Camille
+- Q (Precision Protocol) movement speed: buffed from 25% to 30%
+- E (Hookshot) cooldown: reduced from 16s to 14s

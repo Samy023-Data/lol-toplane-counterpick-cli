@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoL Top Lane Draft Intelligence — 30 Briques &amp; 169 Champions</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  
+  <style>
+    :root {
+      --background: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --card-border: #1f2937;
+      --foreground: #f3f4f6;
+      --muted-foreground: #9ca3af;
+      --primary: #38bdf8;
+      --primary-foreground: #0b1120;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --accent: #818cf8;
+    }
+  </style>
+
+  <style>
+    .tab-active {
+      border-bottom: 2px solid var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .slot-active {
+      border-color: var(--primary) !important;
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .slot-enemy-active {
+      border-color: var(--error) !important;
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--error) 35%, transparent);
+    }
+    .champ-square {
+      transition: transform 0.1s ease, border-color 0.1s ease;
+    }
+    .champ-square:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+    .heat-cell {
+      min-width: 28px;
+      height: 26px;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-7xl mx-auto px-4 py-5 space-y-5 min-w-0">
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2 text-xs uppercase tracking-wider text-[var(--primary)] font-semibold">
+          <span>League of Legends Top Lane</span>
+          <span>•</span>
+          <span>169 Champions par Rôle</span>
+          <span>•</span>
+          <span>30 Briques Data &amp; ML</span>
+        </div>
+        <h1 class="text-2xl font-bold mt-1">Draft Intelligence &amp; Counter-Pick Suite</h1>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1">
+          Sélecteur visuel par carrés (Top / Jungle / Mid / ADC / Support), décomposition SHAP, Entropie 5v5, Théorie des Jeux, ALS, Graphes, Bayésien, Causal &amp; NLP.
+        </p>
+      </div>
+      <div class="grid grid-cols-3 gap-2 text-center shrink-0">
+        <div class="px-3 py-2 rounded-lg border border-[var(--border)]">
+          <div class="text-lg font-bold text-[var(--primary)]" id="kpi-roster">169</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Champions</div>
+        </div>
+        <div class="px-3 py-2 rounded-lg border border-[var(--border)]">
+          <div class="text-lg font-bold text-[var(--success)]">5</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Rôles</div>
+        </div>
+        <div class="px-3 py-2 rounded-lg border border-[var(--border)]">
+          <div class="text-lg font-bold text-[var(--accent)]">30</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Modules</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex overflow-x-auto whitespace-nowrap gap-5 border-b border-[var(--border)] text-sm pb-1">
+      <button class="pb-2 tab-btn tab-active" data-tab="draft">1. Champ Select &amp; SHAP</button>
+      <button class="pb-2 tab-btn text-[var(--muted-foreground)]" data-tab="gametheory">2. Théorie des Jeux</button>
+      <button class="pb-2 tab-btn text-[var(--muted-foreground)]" data-tab="matrix">3. Heatmap &amp; ALS / RecSys</button>
+      <button class="pb-2 tab-btn text-[var(--muted-foreground)]" data-tab="graph">4. Graphe &amp; PageRank</button>
+      <button class="pb-2 tab-btn text-[var(--muted-foreground)]" data-tab="stats">5. Bayésien, Causal &amp; MC</button>
+      <button class="pb-2 tab-btn text-[var(--muted-foreground)]" data-tab="nlp">6. Patch NLP &amp; Sources</button>
+    </nav>
+
+    <!-- TAB 1: CHAMP SELECT PAR CARRÉS + SHAP -->
+    <section id="tab-draft" class="tab-panel space-y-4">
+      <!-- 5 Draft Role Slots -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5" id="draft-slots"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left: Clickable Champion Squares Grid -->
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-semibold text-sm" id="grid-title">Choisir : Ennemi TOP</h2>
+              <p class="text-xs text-[var(--muted-foreground)]" id="grid-sub">Clique sur un carré pour l'assigner au slot actif.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-xs" id="role-filter-pills"></div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 items-center">
+            <input id="grid-search" type="text" placeholder="Rechercher un champion (tolérant aux fautes : mordkaiser, kai, lee...)"
+              class="flex-1 min-w-[200px] px-3 py-2 text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+            <span class="text-xs text-[var(--muted-foreground)] font-mono" id="grid-count"></span>
+          </div>
+
+          <div class="flex flex-wrap gap-3 text-xs text-[var(--muted-foreground)]">
+            <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-sm bg-amber-500"></span>AD</span>
+            <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-sm bg-sky-400"></span>AP</span>
+            <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-sm bg-violet-400"></span>Hybride / True</span>
+            <span class="flex items-center gap-1"><span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>Match-up exact (Top)</span>
+          </div>
+
+          <!-- Square Grid -->
+          <div id="champ-grid" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 gap-2 max-h-[430px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Right: SHAP Recommendations + 5v5 Entropy + Scouting -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <h2 class="font-semibold text-sm">Top Counter-Picks (SHAP)</h2>
+              <span class="text-xs text-[var(--muted-foreground)]" id="shap-vs-label">vs Darius</span>
+            </div>
+            <div id="shap-cards" class="space-y-2.5"></div>
+          </div>
+
+          <div id="scouting-box" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 text-xs space-y-1.5"></div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 text-xs text-[var(--muted-foreground)] space-y-1">
+            <div class="font-semibold text-[var(--foreground)]">Origine des données affichées</div>
+            <div>• <b>Scores Lane (1–5)</b> : base fixe personnelle (<code>data/matchups.json</code>, 40 Top Laners) + imputation ALS / Cold-Start.</div>
+            <div>• <b>Nb de parties &amp; Maîtrises</b> : historique local de démo (<code>data/sample_match_history.json</code>, 120 parties), remplaçable par tes vraies games via <b>Riot API (match-v5 / mastery-v4)</b> ou SQLite local.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: GAME THEORY -->
+    <section id="tab-gametheory" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h2 class="font-semibold text-base">Équilibre de Nash (Stratégies Mixtes Zero-Sum)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]" id="nash-meta"></p>
+          <div id="nash-bars" class="space-y-2"></div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h2 class="font-semibold text-base">Solveur de Draft Alpha-Beta &amp; Pool Optimal (3 champs)</h2>
+          <div id="pool-opt-box" class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs space-y-1"></div>
+          <div id="alphabeta-box" class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs space-y-1"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 overflow-x-auto">
+          <h2 class="font-semibold text-base mb-2">Optimiseur de Blind Pick (Wald / Hurwicz / Regret de Savage)</h2>
+          <table class="w-full text-xs text-left">
+            <thead class="text-[var(--muted-foreground)] border-b border-[var(--border)]">
+              <tr><th class="py-1.5">Champion</th><th>Index</th><th>E[Score]</th><th>Min (Wald)</th><th>Regret Max</th><th>Risque &le;2</th></tr>
+            </thead>
+            <tbody id="blind-table" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 overflow-x-auto">
+          <h2 class="font-semibold text-base mb-2">Bans Optimaux (Counterfactual Expected Utility Gain)</h2>
+          <table class="w-full text-xs text-left">
+            <thead class="text-[var(--muted-foreground)] border-b border-[var(--border)]">
+              <tr><th class="py-1.5">Ban Cible</th><th>Gain WR</th><th>Pick Rate</th><th>Meilleure Réponse</th></tr>
+            </thead>
+            <tbody id="ban-table" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: HEATMAP, ALS & RECSYS -->
+    <section id="tab-matrix" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-semibold text-base">Heatmap des Match-ups (8 &times; 40) + Imputation ALS</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Les cellules pointillées (*) sont les scores manquants prédits par Factorisation de Matrice (ALS).</p>
+          </div>
+          <div id="als-badge" class="text-xs font-mono px-2.5 py-1 rounded border border-[var(--border)]"></div>
+        </div>
+        <div class="overflow-x-auto">
+          <table id="heatmap-table" class="text-xs border-collapse"></table>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <h3 class="font-semibold text-sm">Bradley-Terry (Pool MLE)</h3>
+          <div id="bt-list" class="space-y-1.5 text-xs"></div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <h3 class="font-semibold text-sm">Glicko-2 Personnel (Rating &plusmn; RD)</h3>
+          <div id="glicko-list" class="space-y-1.5 text-xs"></div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <h3 class="font-semibold text-sm">Bandits Contextuels (vs Darius)</h3>
+          <div id="bandit-list" class="space-y-1.5 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: GRAPH & PAGERANK -->
+    <section id="tab-graph" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+          <h2 class="font-semibold text-base mb-2">Réseau Orienté des Counters (Sous-graphe du Pool)</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mb-2">Flèche A &rarr; B : A domine B (score &ge; 4/5). Épaisseur = intensité.</p>
+          <div class="w-full overflow-x-auto flex justify-center">
+            <svg id="counter-svg" viewBox="0 0 460 360" class="w-full max-w-md h-auto"></svg>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+            <h2 class="font-semibold text-base mb-2">PageRank "Meta Dominance" &amp; Betweenness</h2>
+            <div id="pagerank-list" class="space-y-1.5 text-xs"></div>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+            <h2 class="font-semibold text-base mb-2">Cycles Intransitifs (Pierre-Feuille-Ciseaux) &amp; Communautés</h2>
+            <div id="cycles-box" class="text-xs space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: BAYESIAN, CAUSAL, MONTE CARLO, TILT -->
+    <section id="tab-stats" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h2 class="font-semibold text-base">Simulateur Monte Carlo Ranked (Interactif)</h2>
+          <div class="flex flex-wrap gap-4 text-xs">
+            <label class="flex items-center gap-2">Winrate:
+              <input id="mc-wr" type="range" min="48" max="62" step="0.5" value="55.5" class="accent-[var(--primary)]" />
+              <span id="mc-wr-val" class="font-mono font-semibold">55.5%</span>
+            </label>
+            <label class="flex items-center gap-2">Parties:
+              <input id="mc-games" type="range" min="50" max="300" step="10" value="150" class="accent-[var(--primary)]" />
+              <span id="mc-games-val" class="font-mono font-semibold">150</span>
+            </label>
+          </div>
+          <div id="mc-live-out" class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs"></div>
+          <div id="mc-presets" class="space-y-1.5 text-xs"></div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h2 class="font-semibold text-base">Inférence Causale (ATE) &amp; Détection de Tilt (Markov)</h2>
+          <div id="causal-box" class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs space-y-1"></div>
+          <div id="tilt-box" class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs space-y-1"></div>
+          <div id="sprt-box" class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs space-y-1"></div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 overflow-x-auto">
+        <h2 class="font-semibold text-base mb-2">Estimation Bayésienne de Winrate (Empirical Bayes Shrinkage &amp; IC 95%)</h2>
+        <table class="w-full text-xs text-left">
+          <thead class="text-[var(--muted-foreground)] border-b border-[var(--border)]">
+            <tr><th class="py-1.5">Champion</th><th>Parties</th><th>WR Brut</th><th>WR Bayésien</th><th>Shrinkage</th><th>IC 95%</th></tr>
+          </thead>
+          <tbody id="bayes-table" class="divide-y divide-[var(--border)]"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 6: PATCH NLP & DRIFT -->
+    <section id="tab-nlp" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h2 class="font-semibold text-base">Analyseur NLP de Patch Notes (Patch 14.21)</h2>
+          <div id="patch-list" class="space-y-2 text-xs"></div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h2 class="font-semibold text-base">Drift de Méta Inter-Patchs (JSD &amp; PSI) + Riot API</h2>
+          <div id="drift-box" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const DATA = {"meta": {"pool": ["Darius", "Garen", "Jax", "Malphite", "Mordekaiser", "Olaf", "Ornn", "Tahm Kench"], "opponents": ["Aatrox", "Camille", "ChoGath", "Darius", "Dr Mundo", "Fiora", "Gangplank", "Garen", "Gnar", "Gragas", "Gwen", "Illaoi", "Irelia", "Jax", "Jayce", "KSante", "Kayle", "Kled", "Malphite", "Mordekaiser", "Nasus", "Olaf", "Ornn", "Pantheon", "Renekton", "Riven", "Rumble", "Sett", "Shen", "Singed", "Sion", "Tahm Kench", "Teemo", "Trundle", "Tryndamere", "Udyr", "Urgot", "Vayne", "Yone", "Yorick"], "default_allies": {"JUNGLE": "Lee Sin", "MID": "Yasuo", "ADC": "Jinx", "SUPPORT": "Lulu"}, "total_features": 30, "total_roster": 169, "role_counts": {"TOP": 59, "JUNGLE": 53, "MID": 59, "ADC": 30, "SUPPORT": 44}}, "role_roster": {"meta": {"total_champions": 169, "role_counts": {"TOP": 59, "JUNGLE": 53, "MID": 59, "ADC": 30, "SUPPORT": 44}, "source_note": "Catalogue complet classé par rôle (inspiré Data Dragon) — synchronisable via RiotDataDragonClient."}, "by_role": {"TOP": ["Aatrox", "Akali", "Akshan", "Ambessa", "Aurora", "Camille", "Cassiopeia", "ChoGath", "Darius", "Dr Mundo", "Fiora", "Gangplank", "Garen", "Gnar", "Gragas", "Gwen", "Heimerdinger", "Illaoi", "Irelia", "Jax", "Jayce", "KSante", "Kayle", "Kennen", "Kled", "Malphite", "Maokai", "Mordekaiser", "Nasus", "Olaf", "Ornn", "Pantheon", "Poppy", "Quinn", "Renekton", "Rengar", "Riven", "Rumble", "Sett", "Shen", "Singed", "Sion", "Skarner", "Sylas", "Tahm Kench", "Teemo", "Trundle", "Tryndamere", "Udyr", "Urgot", "Vayne", "Vladimir", "Volibear", "Warwick", "Wukong", "Yasuo", "Yone", "Yorick", "Zac"], "JUNGLE": ["Ambessa", "Amumu", "Bel'Veth", "Brand", "Briar", "Diana", "Ekko", "Elise", "Evelynn", "Fiddlesticks", "Gragas", "Graves", "Gwen", "Hecarim", "Ivern", "Jarvan IV", "Jax", "Karthus", "Kayn", "Kha'Zix", "Kindred", "Lee Sin", "Lillia", "Maokai", "Master Yi", "Naafiri", "Nidalee", "Nocturne", "Nunu & Willump", "Olaf", "Pantheon", "Poppy", "Qiyana", "Rammus", "Rek'Sai", "Rengar", "Sejuani", "Shaco", "Shyvana", "Skarner", "Taliyah", "Talon", "Trundle", "Udyr", "Vi", "Viego", "Volibear", "Warwick", "Wukong", "Xin Zhao", "Zac", "Zed", "Zyra"], "MID": ["Ahri", "Akali", "Akshan", "Anivia", "Annie", "Aurelion Sol", "Aurora", "Azir", "Brand", "Cassiopeia", "Corki", "Diana", "Ekko", "Fizz", "Galio", "Gangplank", "Gragas", "Heimerdinger", "Hwei", "Irelia", "Jayce", "Karma", "Kassadin", "Katarina", "Kayle", "LeBlanc", "Lissandra", "Lucian", "Lux", "Malzahar", "Mel", "Morgana", "Naafiri", "Neeko", "Orianna", "Pantheon", "Qiyana", "Rumble", "Ryze", "Seraphine", "Smolder", "Swain", "Sylas", "Syndra", "Taliyah", "Talon", "Tristana", "Twisted Fate", "Veigar", "Vel'Koz", "Vex", "Viktor", "Vladimir", "Xerath", "Yasuo", "Yone", "Zed", "Ziggs", "Zoe"], "ADC": ["Aphelios", "Ashe", "Caitlyn", "Corki", "Draven", "Ezreal", "Jhin", "Jinx", "Kai'Sa", "Kalista", "Karthus", "Kog'Maw", "Lucian", "Miss Fortune", "Nilah", "Samira", "Senna", "Seraphine", "Sivir", "Smolder", "Swain", "Tristana", "Twitch", "Varus", "Vayne", "Veigar", "Xayah", "Yasuo", "Zeri", "Ziggs"], "SUPPORT": ["Alistar", "Amumu", "Annie", "Ashe", "Bard", "Blitzcrank", "Brand", "Braum", "Galio", "Heimerdinger", "Hwei", "Janna", "Karma", "Leona", "Lulu", "Lux", "Maokai", "Mel", "Milio", "Morgana", "Nami", "Nautilus", "Neeko", "Pantheon", "Poppy", "Pyke", "Rakan", "Rell", "Renata Glasc", "Senna", "Seraphine", "Shaco", "Shen", "Sona", "Soraka", "Swain", "Tahm Kench", "Taric", "Thresh", "Vel'Koz", "Xerath", "Yuumi", "Zac", "Zyra"]}, "champions": {"Aatrox": {"roles": ["TOP"], "archetype": "Juggernaut", "ad": 0.95, "ap": 0.05, "true": 0.0, "frontline": 7, "engage": 6, "early": 7, "late": 6, "in_top_matchups": true}, "Ahri": {"roles": ["MID"], "archetype": "Burst", "ad": 0.05, "ap": 0.8, "true": 0.15, "frontline": 2, "engage": 6, "early": 7, "late": 7, "in_top_matchups": false}, "Akali": {"roles": ["MID", "TOP"], "archetype": "Assassin", "ad": 0.15, "ap": 0.85, "true": 0.0, "frontline": 2, "engage": 4, "early": 6, "late": 7, "in_top_matchups": false}, "Akshan": {"roles": ["MID", "TOP"], "archetype": "Marksman", "ad": 0.9, "ap": 0.1, "true": 0.0, "frontline": 1, "engage": 2, "early": 9, "late": 6, "in_top_matchups": false}, "Alistar": {"roles": ["SUPPORT"], "archetype": "Vanguard", "ad": 0.1, "ap": 0.9, "true": 0.0, "frontline": 10, "engage": 10, "early": 6, "late": 7, "in_top_matchups": false}, "Ambessa": {"roles": ["TOP", "JUNGLE"], "archetype": "Skirmisher", "ad": 0.95, "ap": 0.05, "true": 0.0, "frontline": 5, "engage": 8, "early": 6, "late": 8, "in_top_matchups": false}, "Amumu": {"roles": ["JUNGLE", "SUPPORT"], "archetype": "Vanguard", "ad": 0.05, "ap": 0.85, "true": 0.1, "frontline": 9, "engage": 10, "early": 5, "late": 8, "in_top_matchups": false}, "Anivia": {"roles": ["MID"], "archetype": "Battlemage", "ad": 0.0, "ap": 1.0, "true": 0.0, "frontline": 3, "engage": 5, "early": 5, "late": 9, "in_top_matchups": false}, "Annie": {"roles": ["MID", "SUPPORT"], "archetype": "Burst", "ad": 0.0, "ap": 1.0, "true": 0.0, "frontline": 2, "engage": 8, "early": 7, "late": 7, "in_top_matchups": false}, "Aphelios": {"roles": ["ADC"], "archetype": "Marksman", "ad": 0.95, "ap": 0.05, "true": 0.0, "frontline": 1, "engage": 3, "early": 5, "late": 10, "in_top_matchups": false}, "Ashe": {"roles": ["ADC", "SUPPORT"], "archetype": "Marksman", "ad": 0.95, "ap": 0.05, "true": 0.0, "frontline": 1, "engage": 8, "early": 8, "late": 7, "in_top_matchups": false}, "Aurelion Sol": {"roles": ["MID"], "archetype": "Battlemage", "ad": 0.0, "ap": 1.0, "true": 0.0, "frontline": 3, "engage": 7, "early": 3, "late": 10, "in_top_matchups": false}, "Aurora": {"roles": ["MID", "TOP"], "archetype": "Mage", "ad": 0.05, "ap": 0.95, "true": 0.0, "frontline": 2, "engage": 6, "early": 7, "late": 8, "in_top_matchups": false}, "Azir": {"roles": ["MID"], "archetype": "Specialist", "ad": 0.05, "ap": 0.95, "true": 0.0, "frontline": 2, "engage": 8, "early": 5, "late": 10, "in_top_matchups": false}, "Bard": {"roles": ["SUPPORT"], "archetype": "Catcher", "ad": 0.15, "ap": 0.85, "true": 0.0, "frontline": 4, "engage": 7, "early": 6, "late": 8, "in_top_matchups": false}, "Bel'Veth": {"roles": ["JUNGLE"], "archetype": "Skirmisher", "ad": 0.75, "ap": 0.05, "true": 0.2, "frontline": 4, "engage": 5, "early": 7, "late": 9, "in_top_matchups": false}, "Blitzcrank": {"roles": ["SUPPORT"], "archetype": "Catcher", "ad": 0.2, "ap": 0.8, "true": 0.0, "frontline": 7, "engage": 9, "early": 8, "late": 6, "in_top_matchups": false}, "Brand": {"roles": ["SUPPORT", "MID", "JUNGLE"], "archetype": "Burst", "ad": 0.0, "ap": 1.0, "true": 0.0, "frontline": 1, "engage": 4, "early": 7, "late": 8, "in_top_matchups": false}, "Braum": {"roles": ["SUPPORT"], "archetype": "Warden", "ad": 0.2, "ap": 0.8, "true": 0.0, "frontline": 9, "engage": 7, "early": 6, "late": 8, "in_top_matchups": false}, "Briar": {"roles": ["JUNGLE"], "archetype": "Diver", "ad": 0.95, "ap": 0.05, "true": 0.0, "frontline": 5, "engage": 8, "early": 7, "late": 6, "in_top_matchups": false}, "Caitlyn": {"roles": ["ADC"], "archetype": "Marksman", "ad": 0.95, "ap": 0.05, "true": 0.0, "frontline": 1, "engage": 2, "early": 9, "late": 8, "in_top_matchups": false}, "Camille": {"roles": ["TOP"], "archetype": "Diver", "ad": 0.55, "ap": 0.05, "true": 0.4, "frontline": 4, "engage": 8, "early": 5, "late": 9, "in_top_matchups": true}, "Cassiopeia": {"roles": ["MID", "TOP"], "archetype": "Battlemage", "ad": 0.0, "ap": 1.0, "true": 0.0, "frontline": 3, "engage": 5, "early": 6, "late": 10, "in_top_matchups": false}, "ChoGath": {"roles": ["TOP"], "archetype": "Tank", "ad": 0.15, "ap": 0.6, "true": 0.25, "frontline": 9, "engage": 5, "early": 5, "late": 9, "in_top_matchups": true}, "Corki": {"roles": ["MID", "ADC"], "archetype": "Marksman", "ad": 0.85, "ap": 0.05, "true": 0.1, "frontline": 2, "engage": 3, "early": 8, "late": 7, "in_top_matchups": false}, "Darius": {"roles": ["TOP"], "archetype": "Juggernaut", "ad": 0.78, "ap": 0.0, "true": 0.22, "frontline": 7, "engage": 4, "early": 9, "late": 5, "in_top_matchups": true}, "Diana": {"roles": ["JUNGLE", "MID"], "archetype": "Diver", "ad": 0.1, "ap": 0.9, "true": 0.0, "frontline": 4, "engage": 8, "early": 6, "late": 7, "in_top_matchups": false}, "Dr Mundo": {"roles": ["TOP"], "archetype": "Juggernaut", "ad": 0.6, "ap": 0.4, "true": 0.0, "frontline": 9, "engage": 3, "early": 4, "late": 9, "in_top_matchups": true}, "Draven": {"roles": ["ADC"], "archetype": "Marksman", "ad": 1.0, "ap": 0.0, "true": 0.0, "frontline": 1, "engage": 2, "early": 10, "late": 6, "in_top_matchups": false}, "Ekko": {"roles": ["JUNGLE", "MID"], "archetype": "Assassin", "ad": 0.1, "ap": 0.9, "true": 0.0, "frontline": 2, "engage": 5, "early": 5, "late": 8, "in_top_matchups": false}, "Elise": {"roles": ["JUNGLE"], "archetype": "Diver", "ad": 0.15, "ap": 0.85, "true": 0.0, "frontline": 2, "engage": 6, "early": 10, "late": 3, "in_top_matchups": false}, "Evelynn": {"roles": ["JUNGLE"], "archetype": "Assassin", "ad": 0.05, "ap": 0.95, "true": 0.0, "frontline": 1, "engage": 3, "early": 4, "late": 8, "in_top_matchups": false}, "Ezreal": {"roles": ["ADC"], "archetype": "Marksman", "ad": 0.75, "ap": 0.25, "true": 0.0, "frontline": 1, "engage": 1, "early": 7, "late": 7, "in_top_matchups": false}, "Fiddlesticks": {"roles": ["JUNGLE"], "archetype": "Specialist", "ad": 0.0, "ap": 1.0, "true": 0.0, "frontline": 2, "engage": 9, "early": 5, "late": 8, "in_top_matchups": false}, "Fiora": {"roles": ["TOP"], "archetype": "Skirmisher", "ad": 0.55, "ap": 0.0, "true": 0.45, "frontline": 3, "engage": 2, "early": 7, "late": 10, "in_top_matchups": true}, "Fizz": {"roles": ["MID"], "archetype": "Assassin", "ad": 0.1, "ap": 0.9, "true": 0.0, "frontline": 2, "engage": 6, "early": 7, "late": 6, "in_top_matchups": false}, "Galio": {"roles": ["MID", "SUPPORT"], "archetype": "Warden", "ad": 0.1, "ap": 0.9, "true": 0.0, "frontline": 9, "engage": 9, "early": 6, "late": 7, "in_top_matchups": false}, "Gangplank": {"roles": ["TOP", "MID"], "archetype": "Specialist", "ad": 0.72, "ap": 0.08, "true": 0.2, "frontline": 3, "engage": 3, "early": 6, "late": 9, "in_top_matchups": true}, "Garen": {"roles": ["TOP"], "archetype": "Juggernaut", "ad": 0.75, "ap": 0.0, "true": 0.25, "frontline": 7, "engage": 4, "early": 6, "late": 7, "in_top_matchups": true}, "Gnar": {"roles": ["TOP"], "archetype": "Specialist", "ad": 0.85, "ap": 0.15, "true": 0.0, "frontline": 6, "engage": 9, "early": 7, "late": 7, "in_top_matchups": true}, "Gragas": {"roles": ["TOP", "JUNGLE", "MID"], "archetype": "Vanguard", "ad": 0.1, "ap": 0.9, "true": 0.0, "frontline": 7, "engage": 8, "early": 6, "late": 7, "in_top_matchups": true}, "Graves": {"roles": ["JUNGLE"], "archetype": "Specialist", "ad": 0.95, "ap": 0.05, "true": 0.0, "frontline": 4, "engage": 3, "early": 8, "late": 8, "in_top_matchups": false}, "Gwen": {"roles": ["TOP", "JUNGLE"], "archetype": "Skirmisher", "ad": 0.1, "ap": 0.65, "true": 0.25, "frontline": 4, "engage": 3, "early": 5, "late": 10, "in_top_matchups": true}, "Hecarim": {"roles": ["JUNGLE"], "archetype": "Diver", "ad": 0.9, "ap": 0.1, "true": 0.0, "frontline": 6, "engage": 9, "early": 6, "late": 6, "in_top_matchups": false}, "Heimerdinger": {"roles": ["TOP", "MID", "SUPPORT"], "archetype": "Specialist", "ad": 0.05, "ap": 0.95, "true": 0.0, "frontline": 2, "engage": 2, "early": 9, "late": 6, "in_top_matchups": false}, "Hwei": {"roles": ["MID", "SUPPORT"], "archetype": "Artillery", "ad": 0.0, "ap": 1.0, "true": 0.0, "frontline": 1, "engage": 5, "early": 7, "late": 8, "in_top_matchups": false}, "Illaoi": {"roles": ["TOP"], "archetype": "Juggernaut", "ad": 0.95, "ap": 0.05, "true": 0.0, "frontline": 7, "engage": 2, "early": 7, "late": 5, "in_top_matchups": true}, "Irelia": {"roles": ["TOP", "MID"], "archetype": "Diver", "ad": 0.7, "ap": 0.3, "true": 0.0, "frontline": 4, "engage": 7, "early": 8, "late": 6, "in_top_matchups": true}, "Ivern": {"roles": ["JUNGLE"], "archetype": "Catcher", "ad": 0.1, "ap": 0.9, "true": 0.0, "frontline": 4, "engage": 5, "early": 6, "late": 8, "in_top_matchups": false}, "Janna": {"roles": ["SUPPORT"], "archetype": "Enchanter", "ad": 0.1, "ap": 0.9, "true": 0.0, "frontline": 1, "engage": 2, "early": 6, "late": 9, "in_top_matchups": false}, "Jarvan IV": {"roles": ["JUNGLE"], "archetype": "Diver", "ad": 0.9, "ap": 0.1, "true": 0.0, "frontline": 7, "engage": 10, "early": 9, "late": 5, "in_top_matchups": false}, "Jax": {"roles": ["TOP", "JUNGLE"], "archetype": "Skirmisher", "ad": 0.65, "ap": 0.35, "true": 0.0, "frontline": 6, "engage": 6, "early": 6, "late": 10, "in_top_matchups": true}, "Jayce": {"roles": ["TOP", "MID"], "archetype": "Artillery", "ad": 0.9, "ap": 0.1, "true": 0.0, "frontline": 2, "engage": 3, "early": 9, "late": 5, "in_top_matchups": true}, "Jhin": {"roles": ["ADC"], "archetype": "Marksman", "ad": 0.95, "ap": 0.05, "true": 0.0, "frontline": 1, "engage": 5, "early": 8, "late": 7, "in_top_matchups": false}, "Jinx": {"roles": ["ADC"], "archetype": "Marksman", "ad": 0.95, "ap": 0.05, "true": 0.0, "frontline": 1, "engage": 2, "early": 4, "late": 10, "in_top_matchups": false}, "KSante": {"roles": ["TOP"], "archetype": "Warden", "ad": 0.75, "ap": 0.05, "true": 0.2, "frontline": 9, "engage": 8, "early": 5, "late": 8, "in_top_matchups": true}, "Kai'Sa": {"roles": ["ADC"], "archetype": "Marksman", "ad": 0.6, "ap": 0.4, "true": 0.0, "frontline": 1, "engage": 3, "early": 5, "late": 9, "in_top_matchups": false}, "Kalista": {"roles": ["ADC"], "archetype": "Marksman", "ad": 0.95, "ap": 0.05, "true": 0.0, "frontline": 1, "engage": 6, "early": 10, "late": 4, "in_top_matchups": false}, "Karma": {"roles": ["SUPPORT", "MID"], "archetype": "Enchanter", "ad": 0.05, "ap": 0.95, "true": 0.0, "frontline": 2, "engage": 3, "early": 9, "late": 6, "in_top_matchups": false}, "Karthus": {"roles": ["JUNGLE", "ADC"], "archetype": "Battlemage", "ad": 0.0, "ap": 1.0, "true": 0.0, "frontline": 1, "engage": 2, "early": 5, "late": 10, "in_top_matchups": false}, "Kassadin": {"roles": ["MID"], "archetype": "Assassin", "ad": 0.05, "ap": 0.95, "true": 0.0, "frontline": 2, "engage": 4, "early": 2, "late": 10, "in_top_matchups": false}, "Katarina": {"roles": ["MID"], "archetype": "Assassin", "ad": 0.25, "ap": 0.75, "true": 0.0, "frontline": 1, "engage": 3, "early": 6, "late": 8, "in_top_matchups": false}, "Kayle": {"roles": ["TOP", "MID"], "archetype": "Specialist", "ad": 0.3, "ap": 0.7, "true": 0.0, "frontline": 2, "engage": 2, "early": 2, "late": 10, "in_top_matchups": true}, "Kayn": {"roles": ["JUNGLE"], "archetype": "Skirmisher", "ad": 0.95, "ap": 0.05, "true": 0.0, "frontline": 5, "engage": 6, "early": 5, "late": 8, "in_top_matchups": false}, "Kennen": {"roles": ["TOP"], "archetype": "Specialist", "ad": 0.15, "ap": 0.85, "true": 0.0, "frontline": 2, "engage": 9, "early": 7, "late": 8, "in_top_matchups": false}, "Kha'Zix": {"roles": ["JUNGLE"], "archetype": "Assassin", "ad": 0.95, "ap": 0.05, "true": 0.0, "frontline": 1, "engage": 3, "early": 7, "late": 7, "in_top_matchups": false}, "Kindred": {"roles": ["JUNGLE"], "archetype": "Marksman", "ad": 0.9, "ap": 0.1, "true": 0.0, "frontline": 1, "engage": 2, "early": 7, "late": 9, "in_top_matchups": false}, "Kled": {"roles": ["TOP"], "archetype": "Diver", "ad": 0.95, "ap": 0.05, "true": 0.0, "frontline": 6, "engage": 9, "early": 9, "late": 4, "in_top_matchups": true}, "Kog'Maw": {"roles": ["ADC"], "archetype": "Marksman", "ad": 0.45, "ap": 0.55, "true": 0.0, "frontline": 1, "engage": 1, "early": 4, "late": 10, "in_top_matchups": false}, "LeBlanc": {"roles": ["MID"], "archetype": "Assassin", "ad": 0.1, "ap": 0.9, "true": 0.0, "frontline": 1, "engage": 5, "early": 9, "late": 5, "in_top_matchups": false}, "Lee Sin": {"roles": ["JUNGLE"], "archetype": "Diver", "ad": 0.9, "ap": 0.1, "true": 0.0, "frontline": 5, "engage": 7, "early": 9, "late": 5, "in_top_matchups": false}, "Leona": {"roles": ["SUPPORT"], "archetype": "Vanguard", "ad": 0.2, "ap": 0.8, "true": 0.0, "frontline": 10, "engage": 10, "early": 8, "late": 7, "in_top_matchups": false}, "Lillia": {"roles": ["JUNGLE"], "archetype": "Skirmisher", "ad": 0.05, "ap": 0.75, "true": 0.2, "frontline": 4, "engage": 8, "early": 5, "late": 9, "in_top_matchups": false}, "Lissandra": {"roles": ["MID"], "archetype": "Burst", "ad": 0.0, "ap": 1.0, "true": 0.0, "frontline": 3, "engage": 9, "early": 6, "late": 7, "in_top_matchups": false}, "Lucian": {"roles": ["ADC", "MID"], "archetype": "Marksman", "ad": 0.95, "ap": 0.05, "true": 0.0, "frontline": 1, "engage": 2, "early": 9, "late": 6, "in_top_matchups": false}, "Lulu": {"roles": ["SUPPORT"], "archetype": "Enchanter", "ad": 0.1, "ap": 0.9, "true": 0.0, "frontline": 2, "engage": 2, "early": 6, "late": 9, "in_top_matchups": false}, "Lux": {"roles": ["MID", "SUPPORT"], "archetype": "Artillery", "ad": 0.0, "ap": 1.0, "true": 0.0, "frontline": 1, "engage": 4, "early": 7, "late": 7, "in_top_matchups": false}, "Malphite": {"roles": ["TOP"], "archetype": "Vanguard", "ad": 0.15, "ap": 0.85, "true": 0.0, "frontline": 10, "engage": 10, "early": 5, "late": 8, "in_top_matchups": true}, "Malzahar": {"roles": ["MID"], "archetype": "Battlemage", "ad": 0.0, "ap": 1.0, "true": 0.0, "frontline": 2, "engage": 7, "early": 5, "late": 8, "in_top_matchups": false}, "Maokai": {"roles": ["JUNGLE", "SUPPORT", "TOP"], "archetype": "Vanguard", "ad": 0.1, "ap": 0.9, "true": 0.0, "frontline": 10, "engage": 10, "early": 5, "late": 8, "in_top_matchups": false}, "Master Yi": {"roles": ["JUNGLE"], "archetype": "Skirmisher", "ad": 0.7, "ap": 0.0, "true": 0.3, "frontline": 2, "engage": 2, "early": 5, "late": 10, "in_top_matchups": false}, "Mel": {"roles": ["MID", "SUPPORT"], "archetype": "Artillery", "ad": 0.0, "ap": 1.0, "true": 0.0, "frontline": 1, "engage": 4, "early": 7, "late": 8, "in_top_matchups": false}, "Milio": {"roles": ["SUPPORT"], "archetype": "Enchanter", "ad": 0.1, "ap": 0.9, "true": 0.0, "frontline": 1, "engage": 2, "early": 5, "late": 10, "in_top_matchups": false}, "Miss Fortune": {"roles": ["ADC"], "archetype": "Marksman", "ad": 0.9, "ap": 0.1, "true": 0.0, "frontline": 1, "engage": 3, "early": 8, "late": 7, "in_top_matchups": false}, "Mordekaiser": {"roles": ["TOP"], "archetype": "Juggernaut", "ad": 0.15, "ap": 0.85, "true": 0.0, "frontline": 8, "engage": 4, "early": 6, "late": 7, "in_top_matchups": true}, "Morgana": {"roles": ["SUPPORT", "MID"], "archetype": "Catcher", "ad": 0.0, "ap": 1.0, "true": 0.0, "frontline": 2, "engage": 6, "early": 7, "late": 7, "in_top_matchups": false}, "Naafiri": {"roles": ["MID", "JUNGLE"], "archetype": "Assassin", "ad": 1.0, "ap": 0.0, "true": 0.0, "frontline": 2, "engage": 5, "early": 7, "late": 7, "in_top_matchups": false}, "Nami": {"roles": ["SUPPORT"], "archetype": "Enchanter", "ad": 0.05, "ap": 0.95, "true": 0.0, "frontline": 1, "engage": 6, "early": 8, "late": 7, "in_top_matchups": false}, "Nasus": {"roles": ["TOP"], "archetype": "Juggernaut", "ad": 0.8, "ap": 0.2, "true": 0.0, "frontline": 8, "engage": 3, "early": 3, "late": 8, "in_top_matchups": true}, "Nautilus": {"roles": ["SUPPORT"], "archetype": "Vanguard", "ad": 0.2, "ap": 0.8, "true": 0.0, "frontline": 9, "engage": 10, "early": 8, "late": 6, "in_top_matchups": false}, "Neeko": {"roles": ["MID", "SUPPORT"], "archetype": "Burst", "ad": 0.05, "ap": 0.95, "true": 0.0, "frontline": 2, "engage": 9, "early": 8, "late": 6, "in_top_matchups": false}, "Nidalee": {"roles": ["JUNGLE"], "archetype": "Specialist", "ad": 0.15, "ap": 0.85, "true": 0.0, "frontline": 1, "engage": 2, "early": 10, "late": 4, "in_top_matchups": false}, "Nilah": {"roles": ["ADC"], "archetype": "Skirmisher", "ad": 0.95, "ap": 0.05, "true": 0.0, "frontline": 3, "engage": 7, "early": 5, "late": 9, "in_top_matchups": false}, "Nocturne": {"roles": ["JUNGLE"], "archetype": "Diver", "ad": 0.95, "ap": 0.05, "true": 0.0, "frontline": 5, "engage": 9, "early": 7, "late": 6, "in_top_matchups": false}, "Nunu & Willump": {"roles": ["JUNGLE"], "archetype": "Vanguard", "ad": 0.1, "ap": 0.85, "true": 0.05, "frontline": 9, "engage": 8, "early": 8, "late": 5, "in_top_matchups": false}, "Olaf": {"roles": ["TOP", "JUNGLE"], "archetype": "Diver", "ad": 0.7, "ap": 0.0, "true": 0.3, "frontline": 6, "engage": 6, "early": 9, "late": 4, "in_top_matchups": true}, "Orianna": {"roles": ["MID"], "archetype": "Burst", "ad": 0.05, "ap": 0.95, "true": 0.0, "frontline": 2, "engage": 8, "early": 6, "late": 9, "in_top_matchups": false}, "Ornn": {"roles": ["TOP"], "archetype": "Vanguard", "ad": 0.35, "ap": 0.65, "true": 0.0, "frontline": 10, "engage": 9, "early": 6, "late": 9, "in_top_matchups": true}, "Pantheon": {"roles": ["TOP", "MID", "JUNGLE", "SUPPORT"], "archetype": "Diver", "ad": 0.95, "ap": 0.05, "true": 0.0, "frontline": 4, "engage": 7, "early": 10, "late": 5, "in_top_matchups": true}, "Poppy": {"roles": ["TOP", "JUNGLE", "SUPPORT"], "archetype": "Warden", "ad": 0.85, "ap": 0.15, "true": 0.0, "frontline": 9, "engage": 7, "early": 7, "late": 7, "in_top_matchups": false}, "Pyke": {"roles": ["SUPPORT"], "archetype": "Assassin", "ad": 0.85, "ap": 0.0, "true": 0.15, "frontline": 2, "engage": 8, "early": 10, "late": 4, "in_top_matchups": false}, "Qiyana": {"roles": ["MID", "JUNGLE"], "archetype": "Assassin", "ad": 0.95, "ap": 0.05, "true": 0.0, "frontline": 2, "engage": 7, "early": 8, "late": 6, "in_top_matchups": false}, "Quinn": {"roles": ["TOP"], "archetype": "Specialist", "ad": 0.95, "ap": 0.05, "true": 0.0, "frontline": 1, "engage": 3, "early": 9, "late": 5, "in_top_matchups": false}, "Rakan": {"roles": ["SUPPORT"], "archetype": "Catcher", "ad": 0.15, "ap": 0.85, "true": 0.0, "frontline": 5, "engage": 10, "early": 6, "late": 8, "in_top_matchups": false}, "Rammus": {"roles": ["JUNGLE"], "archetype": "Vanguard", "ad": 0.2, "ap": 0.8, "true": 0.0, "frontline": 10, "engage": 9, "early": 6, "late": 7, "in_top_matchups": false}, "Rek'Sai": {"roles": ["JUNGLE"], "archetype": "Diver", "ad": 0.85, "ap": 0.0, "true": 0.15, "frontline": 6, "engage": 7, "early": 9, "late": 4, "in_top_matchups": false}, "Rell": {"roles": ["SUPPORT"], "archetype": "Vanguard", "ad": 0.15, "ap": 0.85, "true": 0.0, "frontline": 10, "engage": 10, "early": 7, "late": 7, "in_top_matchups": false}, "Renata Glasc": {"roles": ["SUPPORT"], "archetype": "Enchanter", "ad": 0.15, "ap": 0.85, "true": 0.0, "frontline": 2, "engage": 6, "early": 6, "late": 9, "in_top_matchups": false}, "Renekton": {"roles": ["TOP"], "archetype": "Diver", "ad": 0.85, "ap": 0.15, "true": 0.0, "frontline": 6, "engage": 6, "early": 9, "late": 4, "in_top_matchups": true}, "Rengar": {"roles": ["JUNGLE", "TOP"], "archetype": "Assassin", "ad": 0.95, "ap": 0.05, "true": 0.0, "frontline": 2, "engage": 4, "early": 7, "late": 7, "in_top_matchups": false}, "Riven": {"roles": ["TOP"], "archetype": "Skirmisher", "ad": 1.0, "ap": 0.0, "true": 0.0, "frontline": 4, "engage": 7, "early": 8, "late": 7, "in_top_matchups": true}, "Rumble": {"roles": ["TOP", "MID"], "archetype": "Battlemage", "ad": 0.05, "ap": 0.95, "true": 0.0, "frontline": 4, "engage": 7, "early": 9, "late": 6, "in_top_matchups": true}, "Ryze": {"roles": ["MID"], "archetype": "Battlemage", "ad": 0.0, "ap": 1.0, "true": 0.0, "frontline": 4, "engage": 5, "early": 5, "late": 9, "in_top_matchups": false}, "Samira": {"roles": ["ADC"], "archetype": "Marksman", "ad": 0.95, "ap": 0.05, "true": 0.0, "frontline": 2, "engage": 5, "early": 7, "late": 8, "in_top_matchups": false}, "Sejuani": {"roles": ["JUNGLE"], "archetype": "Vanguard", "ad": 0.3, "ap": 0.7, "true": 0.0, "frontline": 10, "engage": 10, "early": 6, "late": 7, "in_top_matchups": false}, "Senna": {"roles": ["SUPPORT", "ADC"], "archetype": "Marksman", "ad": 0.95, "ap": 0.05, "true": 0.0, "frontline": 1, "engage": 3, "early": 6, "late": 10, "in_top_matchups": false}, "Seraphine": {"roles": ["SUPPORT", "ADC", "MID"], "archetype": "Enchanter", "ad": 0.05, "ap": 0.95, "true": 0.0, "frontline": 2, "engage": 7, "early": 6, "late": 9, "in_top_matchups": false}, "Sett": {"roles": ["TOP"], "archetype": "Juggernaut", "ad": 0.72, "ap": 0.0, "true": 0.28, "frontline": 8, "engage": 7, "early": 9, "late": 6, "in_top_matchups": true}, "Shaco": {"roles": ["JUNGLE", "SUPPORT"], "archetype": "Assassin", "ad": 0.65, "ap": 0.35, "true": 0.0, "frontline": 1, "engage": 3, "early": 9, "late": 5, "in_top_matchups": false}, "Shen": {"roles": ["TOP", "SUPPORT"], "archetype": "Warden", "ad": 0.45, "ap": 0.55, "true": 0.0, "frontline": 8, "engage": 7, "early": 7, "late": 7, "in_top_matchups": true}, "Shyvana": {"roles": ["JUNGLE"], "archetype": "Juggernaut", "ad": 0.3, "ap": 0.7, "true": 0.0, "frontline": 6, "engage": 5, "early": 5, "late": 8, "in_top_matchups": false}, "Singed": {"roles": ["TOP"], "archetype": "Specialist", "ad": 0.05, "ap": 0.95, "true": 0.0, "frontline": 7, "engage": 6, "early": 4, "late": 7, "in_top_matchups": true}, "Sion": {"roles": ["TOP"], "archetype": "Vanguard", "ad": 0.8, "ap": 0.2, "true": 0.0, "frontline": 10, "engage": 8, "early": 5, "late": 8, "in_top_matchups": true}, "Sivir": {"roles": ["ADC"], "archetype": "Marksman", "ad": 1.0, "ap": 0.0, "true": 0.0, "frontline": 1, "engage": 5, "early": 6, "late": 9, "in_top_matchups": false}, "Skarner": {"roles": ["JUNGLE", "TOP"], "archetype": "Vanguard", "ad": 0.7, "ap": 0.3, "true": 0.0, "frontline": 10, "engage": 10, "early": 6, "late": 8, "in_top_matchups": false}, "Smolder": {"roles": ["ADC", "MID"], "archetype": "Marksman", "ad": 0.6, "ap": 0.2, "true": 0.2, "frontline": 1, "engage": 2, "early": 3, "late": 10, "in_top_matchups": false}, "Sona": {"roles": ["SUPPORT"], "archetype": "Enchanter", "ad": 0.05, "ap": 0.95, "true": 0.0, "frontline": 1, "engage": 5, "early": 4, "late": 10, "in_top_matchups": false}, "Soraka": {"roles": ["SUPPORT"], "archetype": "Enchanter", "ad": 0.05, "ap": 0.95, "true": 0.0, "frontline": 1, "engage": 2, "early": 6, "late": 9, "in_top_matchups": false}, "Swain": {"roles": ["SUPPORT", "MID", "ADC"], "archetype": "Battlemage", "ad": 0.0, "ap": 1.0, "true": 0.0, "frontline": 6, "engage": 6, "early": 6, "late": 8, "in_top_matchups": false}, "Sylas": {"roles": ["MID", "TOP"], "archetype": "Skirmisher", "ad": 0.05, "ap": 0.95, "true": 0.0, "frontline": 4, "engage": 7, "early": 7, "late": 8, "in_top_matchups": false}, "Syndra": {"roles": ["MID"], "archetype": "Burst", "ad": 0.0, "ap": 1.0, "true": 0.0, "frontline": 1, "engage": 5, "early": 7, "late": 9, "in_top_matchups": false}, "Tahm Kench": {"roles": ["TOP", "SUPPORT"], "archetype": "Warden", "ad": 0.25, "ap": 0.75, "true": 0.0, "frontline": 9, "engage": 6, "early": 8, "late": 6, "in_top_matchups": true}, "Taliyah": {"roles": ["JUNGLE", "MID"], "archetype": "Battlemage", "ad": 0.05, "ap": 0.95, "true": 0.0, "frontline": 2, "engage": 6, "early": 7, "late": 8, "in_top_matchups": false}, "Talon": {"roles": ["MID", "JUNGLE"], "archetype": "Assassin", "ad": 1.0, "ap": 0.0, "true": 0.0, "frontline": 2, "engage": 4, "early": 9, "late": 5, "in_top_matchups": false}, "Taric": {"roles": ["SUPPORT"], "archetype": "Warden", "ad": 0.3, "ap": 0.7, "true": 0.0, "frontline": 9, "engage": 6, "early": 5, "late": 9, "in_top_matchups": false}, "Teemo": {"roles": ["TOP"], "archetype": "Specialist", "ad": 0.15, "ap": 0.85, "true": 0.0, "frontline": 1, "engage": 1, "early": 8, "late": 7, "in_top_matchups": true}, "Thresh": {"roles": ["SUPPORT"], "archetype": "Catcher", "ad": 0.25, "ap": 0.75, "true": 0.0, "frontline": 7, "engage": 8, "early": 7, "late": 7, "in_top_matchups": false}, "Tristana": {"roles": ["ADC", "MID"], "archetype": "Marksman", "ad": 0.95, "ap": 0.05, "true": 0.0, "frontline": 1, "engage": 3, "early": 7, "late": 9, "in_top_matchups": false}, "Trundle": {"roles": ["TOP", "JUNGLE"], "archetype": "Juggernaut", "ad": 0.9, "ap": 0.1, "true": 0.0, "frontline": 7, "engage": 4, "early": 9, "late": 7, "in_top_matchups": true}, "Tryndamere": {"roles": ["TOP"], "archetype": "Skirmisher", "ad": 1.0, "ap": 0.0, "true": 0.0, "frontline": 3, "engage": 3, "early": 7, "late": 8, "in_top_matchups": true}, "Twisted Fate": {"roles": ["MID"], "archetype": "Burst", "ad": 0.15, "ap": 0.85, "true": 0.0, "frontline": 2, "engage": 7, "early": 6, "late": 7, "in_top_matchups": false}, "Twitch": {"roles": ["ADC"], "archetype": "Marksman", "ad": 0.8, "ap": 0.05, "true": 0.15, "frontline": 1, "engage": 2, "early": 5, "late": 10, "in_top_matchups": false}, "Udyr": {"roles": ["TOP", "JUNGLE"], "archetype": "Juggernaut", "ad": 0.35, "ap": 0.65, "true": 0.0, "frontline": 9, "engage": 5, "early": 7, "late": 6, "in_top_matchups": true}, "Urgot": {"roles": ["TOP"], "archetype": "Juggernaut", "ad": 0.95, "ap": 0.0, "true": 0.05, "frontline": 8, "engage": 5, "early": 6, "late": 7, "in_top_matchups": true}, "Varus": {"roles": ["ADC"], "archetype": "Marksman", "ad": 0.7, "ap": 0.3, "true": 0.0, "frontline": 1, "engage": 7, "early": 8, "late": 7, "in_top_matchups": false}, "Vayne": {"roles": ["ADC", "TOP"], "archetype": "Marksman", "ad": 0.65, "ap": 0.0, "true": 0.35, "frontline": 1, "engage": 1, "early": 7, "late": 10, "in_top_matchups": true}, "Veigar": {"roles": ["MID", "ADC"], "archetype": "Burst", "ad": 0.0, "ap": 1.0, "true": 0.0, "frontline": 2, "engage": 6, "early": 4, "late": 10, "in_top_matchups": false}, "Vel'Koz": {"roles": ["MID", "SUPPORT"], "archetype": "Artillery", "ad": 0.0, "ap": 0.7, "true": 0.3, "frontline": 1, "engage": 3, "early": 7, "late": 8, "in_top_matchups": false}, "Vex": {"roles": ["MID"], "archetype": "Burst", "ad": 0.0, "ap": 1.0, "true": 0.0, "frontline": 2, "engage": 8, "early": 7, "late": 7, "in_top_matchups": false}, "Vi": {"roles": ["JUNGLE"], "archetype": "Diver", "ad": 0.95, "ap": 0.05, "true": 0.0, "frontline": 6, "engage": 10, "early": 7, "late": 6, "in_top_matchups": false}, "Viego": {"roles": ["JUNGLE"], "archetype": "Skirmisher", "ad": 0.9, "ap": 0.1, "true": 0.0, "frontline": 4, "engage": 5, "early": 6, "late": 8, "in_top_matchups": false}, "Viktor": {"roles": ["MID"], "archetype": "Battlemage", "ad": 0.0, "ap": 1.0, "true": 0.0, "frontline": 2, "engage": 4, "early": 6, "late": 10, "in_top_matchups": false}, "Vladimir": {"roles": ["MID", "TOP"], "archetype": "Battlemage", "ad": 0.0, "ap": 1.0, "true": 0.0, "frontline": 4, "engage": 4, "early": 4, "late": 10, "in_top_matchups": false}, "Volibear": {"roles": ["TOP", "JUNGLE"], "archetype": "Juggernaut", "ad": 0.55, "ap": 0.45, "true": 0.0, "frontline": 8, "engage": 8, "early": 9, "late": 5, "in_top_matchups": false}, "Warwick": {"roles": ["JUNGLE", "TOP"], "archetype": "Diver", "ad": 0.5, "ap": 0.5, "true": 0.0, "frontline": 7, "engage": 7, "early": 9, "late": 4, "in_top_matchups": false}, "Wukong": {"roles": ["JUNGLE", "TOP"], "archetype": "Diver", "ad": 0.95, "ap": 0.05, "true": 0.0, "frontline": 6, "engage": 9, "early": 7, "late": 7, "in_top_matchups": false}, "Xayah": {"roles": ["ADC"], "archetype": "Marksman", "ad": 1.0, "ap": 0.0, "true": 0.0, "frontline": 1, "engage": 3, "early": 6, "late": 9, "in_top_matchups": false}, "Xerath": {"roles": ["MID", "SUPPORT"], "archetype": "Artillery", "ad": 0.0, "ap": 1.0, "true": 0.0, "frontline": 1, "engage": 2, "early": 8, "late": 8, "in_top_matchups": false}, "Xin Zhao": {"roles": ["JUNGLE"], "archetype": "Diver", "ad": 0.9, "ap": 0.1, "true": 0.0, "frontline": 6, "engage": 8, "early": 9, "late": 5, "in_top_matchups": false}, "Yasuo": {"roles": ["MID", "TOP", "ADC"], "archetype": "Skirmisher", "ad": 0.9, "ap": 0.1, "true": 0.0, "frontline": 3, "engage": 6, "early": 6, "late": 9, "in_top_matchups": false}, "Yone": {"roles": ["MID", "TOP"], "archetype": "Skirmisher", "ad": 0.65, "ap": 0.35, "true": 0.0, "frontline": 3, "engage": 8, "early": 6, "late": 9, "in_top_matchups": true}, "Yorick": {"roles": ["TOP"], "archetype": "Juggernaut", "ad": 0.75, "ap": 0.25, "true": 0.0, "frontline": 7, "engage": 2, "early": 5, "late": 7, "in_top_matchups": true}, "Yuumi": {"roles": ["SUPPORT"], "archetype": "Enchanter", "ad": 0.05, "ap": 0.95, "true": 0.0, "frontline": 1, "engage": 2, "early": 4, "late": 9, "in_top_matchups": false}, "Zac": {"roles": ["JUNGLE", "TOP", "SUPPORT"], "archetype": "Vanguard", "ad": 0.05, "ap": 0.95, "true": 0.0, "frontline": 10, "engage": 10, "early": 5, "late": 8, "in_top_matchups": false}, "Zed": {"roles": ["MID", "JUNGLE"], "archetype": "Assassin", "ad": 0.95, "ap": 0.05, "true": 0.0, "frontline": 1, "engage": 2, "early": 7, "late": 6, "in_top_matchups": false}, "Zeri": {"roles": ["ADC"], "archetype": "Marksman", "ad": 0.75, "ap": 0.25, "true": 0.0, "frontline": 1, "engage": 2, "early": 4, "late": 10, "in_top_matchups": false}, "Ziggs": {"roles": ["MID", "ADC"], "archetype": "Artillery", "ad": 0.0, "ap": 1.0, "true": 0.0, "frontline": 1, "engage": 3, "early": 7, "late": 8, "in_top_matchups": false}, "Zoe": {"roles": ["MID"], "archetype": "Burst", "ad": 0.0, "ap": 0.9, "true": 0.1, "frontline": 1, "engage": 4, "early": 8, "late": 6, "in_top_matchups": false}, "Zyra": {"roles": ["SUPPORT", "JUNGLE"], "archetype": "Catcher", "ad": 0.05, "ap": 0.95, "true": 0.0, "frontline": 1, "engage": 6, "early": 8, "late": 6, "in_top_matchups": false}}}, "raw_matchups": {"Garen": {"matchups": {"Teemo": 3, "ChoGath": 3, "KSante": 5, "Malphite": 4, "Ornn": 4, "Yone": 4, "Shen": 4, "Singed": 4, "Sion": 4, "Udyr": 4, "Aatrox": 4, "Camille": 2, "Darius": 1, "Dr Mundo": 3, "Fiora": 2, "Gangplank": 4, "Gnar": 3, "Gragas": 3, "Gwen": 4, "Illaoi": 2, "Irelia": 2, "Jax": 5, "Jayce": 3, "Kayle": 2, "Kled": 4, "Mordekaiser": 4, "Nasus": 5, "Olaf": 5, "Pantheon": 4, "Renekton": 4, "Riven": 4, "Rumble": 4, "Sett": 4, "Tryndamere": 2, "Urgot": 4, "Vayne": 4, "Yorick": 3}}, "Darius": {"matchups": {"Teemo": 4, "ChoGath": 4, "KSante": 3, "Malphite": 4, "Ornn": 2, "Yone": 4, "Shen": 2, "Singed": 4, "Sion": 3, "Udyr": 4, "Aatrox": 5, "Camille": 3, "Garen": 4, "Dr Mundo": 3, "Fiora": 4, "Gangplank": 4, "Gnar": 4, "Gragas": 4, "Gwen": 4, "Illaoi": 4, "Irelia": 3, "Jax": 4, "Jayce": 4, "Kayle": 3, "Kled": 5, "Mordekaiser": 4, "Nasus": 5, "Olaf": 4, "Pantheon": 4, "Tahm Kench": 4, "Riven": 3, "Rumble": 4, "Sett": 3, "Tryndamere": 4, "Urgot": 4, "Vayne": 4, "Yorick": 4}}, "Malphite": {"matchups": {"Teemo": 3, "ChoGath": 4, "KSante": 4, "Darius": 2, "Ornn": 4, "Yone": 2, "Shen": 1, "Singed": 3, "Sion": 3, "Udyr": 2, "Aatrox": 2, "Camille": 3, "Garen": 3, "Dr Mundo": 1, "Fiora": 4, "Gangplank": 4, "Gnar": 3, "Gragas": 2, "Gwen": 2, "Illaoi": 4, "Irelia": 5, "Jax": 3, "Jayce": 1, "Kayle": 2, "Kled": 4, "Mordekaiser": 3, "Nasus": 3, "Olaf": 1, "Pantheon": 3, "Renekton": 2, "Riven": 1, "Rumble": 2, "Sett": 3, "Tryndamere": 1, "Urgot": 2, "Vayne": 1, "Yorick": 1}}, "Tahm Kench": {"matchups": {"Teemo": 2, "ChoGath": 4, "KSante": 2, "Darius": 5, "Malphite": 5, "Ornn": 3, "Yone": 2, "Shen": 4, "Singed": 4, "Sion": 3, "Udyr": 3, "Aatrox": 3, "Camille": 2, "Garen": 2, "Dr Mundo": 2, "Fiora": 4, "Gangplank": 2, "Gnar": 2, "Gragas": 3, "Gwen": 4, "Illaoi": 2, "Irelia": 2, "Jax": 2, "Trundle": 4, "Kayle": 3, "Kled": 4, "Mordekaiser": 3, "Nasus": 3, "Olaf": 3, "Pantheon": 2, "Renekton": 2, "Riven": 4, "Rumble": 3, "Sett": 4, "Tryndamere": 4, "Urgot": 2, "Vayne": 3, "Yorick": 5}}, "Ornn": {"matchups": {"Teemo": 5, "ChoGath": 4, "KSante": 3, "Darius": 3, "Malphite": 4, "Tahm Kench": 3, "Yone": 4, "Shen": 5, "Singed": 3, "Sion": 4, "Udyr": 3, "Aatrox": 4, "Camille": 5, "Garen": 3, "Dr Mundo": 3, "Fiora": 3, "Gangplank": 4, "Gnar": 3, "Gragas": 3, "Gwen": 3, "Illaoi": 3, "Irelia": 3, "Jax": 3, "Jayce": 5, "Kayle": 3, "Kled": 4, "Mordekaiser": 3, "Nasus": 4, "Olaf": 3, "Pantheon": 3, "Renekton": 4, "Riven": 4, "Rumble": 5, "Sett": 4, "Tryndamere": 3, "Urgot": 4, "Vayne": 5, "Yorick": 3}}, "Olaf": {"matchups": {"Teemo": 5, "ChoGath": 4, "KSante": 3, "Darius": 4, "Malphite": 5, "Tahm Kench": 3, "Ornn": 5, "Yone": 4, "Shen": 4, "Singed": 4, "Sion": 4, "Udyr": 4, "Aatrox": 5, "Camille": 4, "Garen": 5, "Dr Mundo": 5, "Fiora": 3, "Gangplank": 4, "Gnar": 4, "Gragas": 4, "Gwen": 5, "Illaoi": 5, "Irelia": 4, "Jax": 4, "Jayce": 3, "Kayle": 4, "Kled": 4, "Mordekaiser": 4, "Nasus": 4, "Pantheon": 3, "Renekton": 4, "Riven": 5, "Rumble": 4, "Sett": 5, "Tryndamere": 4, "Urgot": 4, "Vayne": 5, "Yorick": 4}}, "Mordekaiser": {"matchups": {"Teemo": 4, "ChoGath": 4, "KSante": 3, "Darius": 3, "Malphite": 4, "Tahm Kench": 2, "Ornn": 5, "Yone": 4, "Shen": 4, "Singed": 5, "Sion": 3, "Udyr": 4, "Aatrox": 5, "Camille": 4, "Garen": 4, "Dr Mundo": 4, "Fiora": 3, "Gangplank": 3, "Gnar": 4, "Gragas": 4, "Gwen": 5, "Illaoi": 5, "Irelia": 3, "Jax": 4, "Jayce": 3, "Kayle": 4, "Kled": 3, "Nasus": 3, "Pantheon": 4, "Renekton": 3, "Riven": 3, "Rumble": 4, "Sett": 4, "Tryndamere": 4, "Urgot": 4, "Vayne": 4, "Yorick": 4}}, "Jax": {"matchups": {"Teemo": 2, "ChoGath": 4, "KSante": 3, "Darius": 3, "Malphite": 4, "Tahm Kench": 2, "Ornn": 5, "Yone": 3, "Shen": 4, "Singed": 2, "Sion": 3, "Udyr": 3, "Aatrox": 5, "Camille": 4, "Garen": 3, "Dr Mundo": 4, "Fiora": 3, "Gangplank": 3, "Gnar": 3, "Gragas": 3, "Gwen": 5, "Illaoi": 4, "Irelia": 3, "Jayce": 2, "Kayle": 3, "Kled": 4, "Mordekaiser": 3, "Nasus": 4, "Pantheon": 2, "Renekton": 3, "Riven": 4, "Rumble": 3, "Sett": 4, "Tryndamere": 4, "Urgot": 4, "Vayne": 5, "Yorick": 3}}}, "profiles": {"Aatrox": {"archetype": "Juggernaut", "damage_profile": {"ad": 0.95, "ap": 0.05, "true": 0.0}, "range": 175, "stats": {"cc": 7, "mobility": 5, "sustain": 9, "frontline": 7, "engage": 6, "waveclear": 7, "early": 7, "mid": 9, "late": 6}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.04916, "pick_rate": 0.05327, "ban_rate": 0.14, "win_rate_prev": 0.502, "win_rate": 0.514}, "power_spike": "Lv 4-9 / Eclipse", "counter_item": "Anti-Heal (Bramble/Executioner)", "tags": ["drain-tank", "teamfight", "ad", "skillshot", "midgame"], "in_player_pool": false}, "Camille": {"archetype": "Diver", "damage_profile": {"ad": 0.55, "ap": 0.05, "true": 0.4}, "range": 125, "stats": {"cc": 6, "mobility": 9, "sustain": 5, "frontline": 4, "engage": 8, "waveclear": 4, "early": 5, "mid": 8, "late": 9}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.02905, "pick_rate": 0.03552, "ban_rate": 0.07, "win_rate_prev": 0.504, "win_rate": 0.518}, "power_spike": "Trinity Force / Lv 11", "counter_item": "Plated Steelcaps / Armor", "tags": ["splitpush", "lockdown", "true-damage", "mobile", "scaling"], "in_player_pool": false}, "ChoGath": {"archetype": "Tank", "damage_profile": {"ad": 0.15, "ap": 0.6, "true": 0.25}, "range": 125, "stats": {"cc": 8, "mobility": 2, "sustain": 7, "frontline": 9, "engage": 5, "waveclear": 7, "early": 5, "mid": 7, "late": 9}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.0162, "pick_rate": 0.0172, "ban_rate": 0.02, "win_rate_prev": 0.506, "win_rate": 0.508}, "power_spike": "Lv 6 / Heartsteel", "counter_item": "% Max HP (BoRK / Liandry)", "tags": ["tank", "scaling", "silence", "objective-control", "ap"], "in_player_pool": false}, "Darius": {"archetype": "Juggernaut", "damage_profile": {"ad": 0.78, "ap": 0.0, "true": 0.22}, "range": 175, "stats": {"cc": 6, "mobility": 3, "sustain": 7, "frontline": 7, "engage": 4, "waveclear": 6, "early": 9, "mid": 8, "late": 5}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.04246, "pick_rate": 0.04661, "ban_rate": 0.19, "win_rate_prev": 0.501, "win_rate": 0.512}, "power_spike": "Lv 1-3 / Stridebreaker", "counter_item": "Plated Steelcaps / Slow Resist", "tags": ["lane-bully", "bleed", "reset", "ad", "immobile"], "in_player_pool": true}, "Dr Mundo": {"archetype": "Juggernaut", "damage_profile": {"ad": 0.6, "ap": 0.4, "true": 0.0}, "range": 125, "stats": {"cc": 3, "mobility": 4, "sustain": 10, "frontline": 9, "engage": 3, "waveclear": 6, "early": 4, "mid": 7, "late": 9}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.02458, "pick_rate": 0.02331, "ban_rate": 0.06, "win_rate_prev": 0.511, "win_rate": 0.509}, "power_spike": "Lv 11 / Warmog", "counter_item": "Anti-Heal + % HP Damage", "tags": ["tank", "regen", "scaling", "cc-immune", "splitpush"], "in_player_pool": false}, "Fiora": {"archetype": "Skirmisher", "damage_profile": {"ad": 0.55, "ap": 0.0, "true": 0.45}, "range": 150, "stats": {"cc": 3, "mobility": 9, "sustain": 7, "frontline": 3, "engage": 2, "waveclear": 5, "early": 7, "mid": 8, "late": 10}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.03017, "pick_rate": 0.02886, "ban_rate": 0.11, "win_rate_prev": 0.507, "win_rate": 0.505}, "power_spike": "Ravenous Hydra / Lv 13", "counter_item": "Bramble Vest / Wall Hug", "tags": ["duelist", "splitpush", "true-damage", "parry", "scaling"], "in_player_pool": false}, "Gangplank": {"archetype": "Specialist", "damage_profile": {"ad": 0.72, "ap": 0.08, "true": 0.2}, "range": 125, "stats": {"cc": 4, "mobility": 5, "sustain": 6, "frontline": 3, "engage": 3, "waveclear": 9, "early": 6, "mid": 8, "late": 9}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.02011, "pick_rate": 0.01831, "ban_rate": 0.04, "win_rate_prev": 0.491, "win_rate": 0.488}, "power_spike": "Lv 13 Barrels / Essence Reaver", "counter_item": "Armor / Contest Barrels", "tags": ["poke", "global-ult", "scaling", "crit", "aoe"], "in_player_pool": false}, "Garen": {"archetype": "Juggernaut", "damage_profile": {"ad": 0.75, "ap": 0.0, "true": 0.25}, "range": 175, "stats": {"cc": 4, "mobility": 6, "sustain": 8, "frontline": 7, "engage": 4, "waveclear": 8, "early": 6, "mid": 8, "late": 7}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.04134, "pick_rate": 0.03385, "ban_rate": 0.08, "win_rate_prev": 0.514, "win_rate": 0.501}, "power_spike": "Lv 6 / Stridebreaker", "counter_item": "Sterak / Shield / Armor", "tags": ["juggernaut", "silence", "execute", "splitpush", "sustain"], "in_player_pool": true}, "Gnar": {"archetype": "Specialist", "damage_profile": {"ad": 0.85, "ap": 0.15, "true": 0.0}, "range": 450, "stats": {"cc": 8, "mobility": 7, "sustain": 4, "frontline": 6, "engage": 9, "waveclear": 6, "early": 7, "mid": 8, "late": 7}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.02514, "pick_rate": 0.02608, "ban_rate": 0.03, "win_rate_prev": 0.496, "win_rate": 0.499}, "power_spike": "Mega Gnar Lv 6 / Black Cleaver", "counter_item": "Plated Steelcaps / Gap Closer", "tags": ["ranged", "kite", "teamfight", "engage", "hybrid"], "in_player_pool": false}, "Gragas": {"archetype": "Vanguard", "damage_profile": {"ad": 0.1, "ap": 0.9, "true": 0.0}, "range": 125, "stats": {"cc": 8, "mobility": 6, "sustain": 8, "frontline": 7, "engage": 8, "waveclear": 8, "early": 6, "mid": 8, "late": 7}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.02123, "pick_rate": 0.02275, "ban_rate": 0.04, "win_rate_prev": 0.502, "win_rate": 0.506}, "power_spike": "Lost Chapter / Lv 6", "counter_item": "Mercury Treads / Tenacity", "tags": ["ap", "disengage", "sustain", "teamfight", "flex"], "in_player_pool": false}, "Gwen": {"archetype": "Skirmisher", "damage_profile": {"ad": 0.1, "ap": 0.65, "true": 0.25}, "range": 150, "stats": {"cc": 2, "mobility": 7, "sustain": 7, "frontline": 4, "engage": 3, "waveclear": 7, "early": 5, "mid": 8, "late": 10}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.02291, "pick_rate": 0.02386, "ban_rate": 0.05, "win_rate_prev": 0.498, "win_rate": 0.501}, "power_spike": "Nashor + Riftmaker / Lv 11", "counter_item": "MR / Burst before W", "tags": ["ap", "tank-shredder", "true-damage", "scaling", "splitpush"], "in_player_pool": false}, "Illaoi": {"archetype": "Juggernaut", "damage_profile": {"ad": 0.95, "ap": 0.05, "true": 0.0}, "range": 125, "stats": {"cc": 2, "mobility": 2, "sustain": 8, "frontline": 7, "engage": 2, "waveclear": 8, "early": 7, "mid": 9, "late": 5}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.02067, "pick_rate": 0.01942, "ban_rate": 0.11, "win_rate_prev": 0.505, "win_rate": 0.503}, "power_spike": "Lv 6 / Black Cleaver", "counter_item": "Anti-Heal / Dodge E / Disengage", "tags": ["lane-bully", "splitpush", "1v2", "immobile", "ad"], "in_player_pool": false}, "Irelia": {"archetype": "Diver", "damage_profile": {"ad": 0.7, "ap": 0.3, "true": 0.0}, "range": 200, "stats": {"cc": 6, "mobility": 10, "sustain": 7, "frontline": 4, "engage": 7, "waveclear": 8, "early": 8, "mid": 8, "late": 6}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.02737, "pick_rate": 0.02664, "ban_rate": 0.1, "win_rate_prev": 0.497, "win_rate": 0.496}, "power_spike": "Blade of the Ruined King", "counter_item": "Bramble Vest / Frozen Heart", "tags": ["mobile", "all-in", "diver", "snowball", "wave-control"], "in_player_pool": false}, "Jax": {"archetype": "Skirmisher", "damage_profile": {"ad": 0.65, "ap": 0.35, "true": 0.0}, "range": 125, "stats": {"cc": 6, "mobility": 8, "sustain": 4, "frontline": 6, "engage": 6, "waveclear": 6, "early": 6, "mid": 9, "late": 10}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.04022, "pick_rate": 0.03219, "ban_rate": 0.15, "win_rate_prev": 0.513, "win_rate": 0.498}, "power_spike": "Trinity Force / Lv 11", "counter_item": "Armor + Ability Damage", "tags": ["duelist", "splitpush", "scaling", "dodge", "hybrid"], "in_player_pool": true}, "Jayce": {"archetype": "Artillery", "damage_profile": {"ad": 0.9, "ap": 0.1, "true": 0.0}, "range": 500, "stats": {"cc": 4, "mobility": 6, "sustain": 3, "frontline": 2, "engage": 3, "waveclear": 8, "early": 9, "mid": 8, "late": 5}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.01955, "pick_rate": 0.02053, "ban_rate": 0.02, "win_rate_prev": 0.489, "win_rate": 0.493}, "power_spike": "Lv 3 / Eclipse + Muramana", "counter_item": "Plated Steelcaps / Hard Engage", "tags": ["ranged", "poke", "lane-bully", "ad", "snowball"], "in_player_pool": false}, "KSante": {"archetype": "Warden", "damage_profile": {"ad": 0.75, "ap": 0.05, "true": 0.2}, "range": 175, "stats": {"cc": 9, "mobility": 7, "sustain": 5, "frontline": 9, "engage": 8, "waveclear": 6, "early": 5, "mid": 8, "late": 8}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.02682, "pick_rate": 0.0283, "ban_rate": 0.09, "win_rate_prev": 0.487, "win_rate": 0.492}, "power_spike": "Iceborn Gauntlet / Lv 6", "counter_item": "% Armor Pen / True Damage", "tags": ["tank", "warden", "outplay", "teamfight", "cc"], "in_player_pool": false}, "Kayle": {"archetype": "Specialist", "damage_profile": {"ad": 0.3, "ap": 0.7, "true": 0.0}, "range": 525, "stats": {"cc": 2, "mobility": 5, "sustain": 6, "frontline": 2, "engage": 2, "waveclear": 7, "early": 2, "mid": 6, "late": 10}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.01788, "pick_rate": 0.01887, "ban_rate": 0.03, "win_rate_prev": 0.512, "win_rate": 0.514}, "power_spike": "Lv 11 & Lv 16", "counter_item": "Freeze Wave Early / Dive", "tags": ["hypercarry", "ranged", "ap", "scaling", "utility"], "in_player_pool": false}, "Kled": {"archetype": "Diver", "damage_profile": {"ad": 0.95, "ap": 0.05, "true": 0.0}, "range": 125, "stats": {"cc": 5, "mobility": 8, "sustain": 4, "frontline": 6, "engage": 9, "waveclear": 6, "early": 9, "mid": 8, "late": 4}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.01341, "pick_rate": 0.01276, "ban_rate": 0.02, "win_rate_prev": 0.511, "win_rate": 0.509}, "power_spike": "Lv 3 / Profane Hydra", "counter_item": "Plated Steelcaps / Burst Dismount", "tags": ["all-in", "engage", "roam", "ad", "snowball"], "in_player_pool": false}, "Malphite": {"archetype": "Vanguard", "damage_profile": {"ad": 0.15, "ap": 0.85, "true": 0.0}, "range": 125, "stats": {"cc": 9, "mobility": 4, "sustain": 3, "frontline": 10, "engage": 10, "waveclear": 6, "early": 5, "mid": 8, "late": 8}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.03128, "pick_rate": 0.03774, "ban_rate": 0.09, "win_rate_prev": 0.508, "win_rate": 0.521}, "power_spike": "Lv 6 / Sunfire + Thornmail", "counter_item": "AP Damage / Magic Pen", "tags": ["tank", "anti-ad", "engage", "teamfight", "ap"], "in_player_pool": true}, "Mordekaiser": {"archetype": "Juggernaut", "damage_profile": {"ad": 0.15, "ap": 0.85, "true": 0.0}, "range": 175, "stats": {"cc": 5, "mobility": 2, "sustain": 7, "frontline": 8, "engage": 4, "waveclear": 7, "early": 6, "mid": 9, "late": 7}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.03855, "pick_rate": 0.04384, "ban_rate": 0.12, "win_rate_prev": 0.504, "win_rate": 0.517}, "power_spike": "Lv 6 / Rylai + Riftmaker", "counter_item": "MR / QSS / Kiting", "tags": ["ap", "juggernaut", "1v1-realm", "sustain", "immobile"], "in_player_pool": true}, "Nasus": {"archetype": "Juggernaut", "damage_profile": {"ad": 0.8, "ap": 0.2, "true": 0.0}, "range": 125, "stats": {"cc": 5, "mobility": 2, "sustain": 9, "frontline": 8, "engage": 3, "waveclear": 5, "early": 3, "mid": 9, "late": 8}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.02346, "pick_rate": 0.0222, "ban_rate": 0.06, "win_rate_prev": 0.506, "win_rate": 0.504}, "power_spike": "Lv 6 + Sheen / 250 Stacks", "counter_item": "Slow Resist / Early Freeze", "tags": ["scaling", "sustain", "splitpush", "wither", "immobile"], "in_player_pool": false}, "Olaf": {"archetype": "Diver", "damage_profile": {"ad": 0.7, "ap": 0.0, "true": 0.3}, "range": 125, "stats": {"cc": 4, "mobility": 5, "sustain": 8, "frontline": 6, "engage": 6, "waveclear": 7, "early": 9, "mid": 8, "late": 4}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.01732, "pick_rate": 0.01332, "ban_rate": 0.04, "win_rate_prev": 0.512, "win_rate": 0.494}, "power_spike": "Lv 1-6 / Stridebreaker", "counter_item": "Anti-Heal / Dash over Wall", "tags": ["lane-bully", "cc-immune", "true-damage", "all-in", "snowball"], "in_player_pool": true}, "Ornn": {"archetype": "Vanguard", "damage_profile": {"ad": 0.35, "ap": 0.65, "true": 0.0}, "range": 175, "stats": {"cc": 9, "mobility": 4, "sustain": 5, "frontline": 10, "engage": 9, "waveclear": 7, "early": 6, "mid": 8, "late": 9}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.02402, "pick_rate": 0.02886, "ban_rate": 0.03, "win_rate_prev": 0.507, "win_rate": 0.518}, "power_spike": "Lv 6 / Lv 13 Masterwork", "counter_item": "% HP Damage / Interrupt E", "tags": ["tank", "engage", "scaling", "teamfight", "utility"], "in_player_pool": true}, "Pantheon": {"archetype": "Diver", "damage_profile": {"ad": 0.95, "ap": 0.05, "true": 0.0}, "range": 175, "stats": {"cc": 7, "mobility": 6, "sustain": 3, "frontline": 4, "engage": 7, "waveclear": 6, "early": 10, "mid": 7, "late": 5}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.01844, "pick_rate": 0.01887, "ban_rate": 0.04, "win_rate_prev": 0.503, "win_rate": 0.504}, "power_spike": "Lv 2-3 / Eclipse", "counter_item": "Armor / Outscale Post-6", "tags": ["lane-bully", "point-click-cc", "roam", "ad", "early"], "in_player_pool": false}, "Renekton": {"archetype": "Diver", "damage_profile": {"ad": 0.85, "ap": 0.15, "true": 0.0}, "range": 125, "stats": {"cc": 6, "mobility": 7, "sustain": 7, "frontline": 6, "engage": 6, "waveclear": 8, "early": 9, "mid": 8, "late": 4}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.03799, "pick_rate": 0.03718, "ban_rate": 0.07, "win_rate_prev": 0.499, "win_rate": 0.498}, "power_spike": "Lv 3 / Eclipse + Black Cleaver", "counter_item": "Plated Steelcaps / Armor", "tags": ["lane-bully", "point-click-cc", "ad", "early", "diver"], "in_player_pool": false}, "Riven": {"archetype": "Skirmisher", "damage_profile": {"ad": 1.0, "ap": 0.0, "true": 0.0}, "range": 125, "stats": {"cc": 7, "mobility": 10, "sustain": 4, "frontline": 4, "engage": 7, "waveclear": 7, "early": 8, "mid": 9, "late": 7}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.0257, "pick_rate": 0.02497, "ban_rate": 0.05, "win_rate_prev": 0.505, "win_rate": 0.504}, "power_spike": "Lv 6 / Eclipse + Sundered Sky", "counter_item": "Plated Steelcaps / Armor Stack", "tags": ["mobile", "ad", "snowball", "skirmisher", "combo"], "in_player_pool": false}, "Rumble": {"archetype": "Battlemage", "damage_profile": {"ad": 0.05, "ap": 0.95, "true": 0.0}, "range": 125, "stats": {"cc": 4, "mobility": 4, "sustain": 3, "frontline": 4, "engage": 7, "waveclear": 9, "early": 9, "mid": 9, "late": 6}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.01899, "pick_rate": 0.01998, "ban_rate": 0.06, "win_rate_prev": 0.504, "win_rate": 0.507}, "power_spike": "Lv 4-6 / Liandry", "counter_item": "MR / Doran Shield + Second Wind", "tags": ["ap", "lane-bully", "teamfight", "aoe", "early"], "in_player_pool": false}, "Sett": {"archetype": "Juggernaut", "damage_profile": {"ad": 0.72, "ap": 0.0, "true": 0.28}, "range": 125, "stats": {"cc": 7, "mobility": 3, "sustain": 7, "frontline": 8, "engage": 7, "waveclear": 6, "early": 9, "mid": 8, "late": 6}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.0352, "pick_rate": 0.03441, "ban_rate": 0.06, "win_rate_prev": 0.509, "win_rate": 0.508}, "power_spike": "Lv 1-3 / Stridebreaker", "counter_item": "Plated Steelcaps / Sidestep W", "tags": ["lane-bully", "true-damage", "teamfight", "juggernaut", "engage"], "in_player_pool": false}, "Shen": {"archetype": "Warden", "damage_profile": {"ad": 0.45, "ap": 0.55, "true": 0.0}, "range": 125, "stats": {"cc": 7, "mobility": 5, "sustain": 5, "frontline": 8, "engage": 7, "waveclear": 3, "early": 7, "mid": 7, "late": 7}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.02179, "pick_rate": 0.02275, "ban_rate": 0.03, "win_rate_prev": 0.51, "win_rate": 0.512}, "power_spike": "Lv 2-6 / Titanic + Heartsteel", "counter_item": "Push Waves when He Ults", "tags": ["tank", "global-ult", "warden", "utility", "anti-aa"], "in_player_pool": false}, "Singed": {"archetype": "Specialist", "damage_profile": {"ad": 0.05, "ap": 0.95, "true": 0.0}, "range": 125, "stats": {"cc": 6, "mobility": 8, "sustain": 5, "frontline": 7, "engage": 6, "waveclear": 9, "early": 4, "mid": 8, "late": 7}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.01229, "pick_rate": 0.01276, "ban_rate": 0.02, "win_rate_prev": 0.515, "win_rate": 0.516}, "power_spike": "Lv 6 / Rylai + Liandry", "counter_item": "Do Not Chase / MR + Slows", "tags": ["ap", "proxy", "teamfight", "roam", "disruptor"], "in_player_pool": false}, "Sion": {"archetype": "Vanguard", "damage_profile": {"ad": 0.8, "ap": 0.2, "true": 0.0}, "range": 175, "stats": {"cc": 8, "mobility": 3, "sustain": 5, "frontline": 10, "engage": 8, "waveclear": 8, "early": 5, "mid": 7, "late": 8}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.02291, "pick_rate": 0.02164, "ban_rate": 0.03, "win_rate_prev": 0.494, "win_rate": 0.492}, "power_spike": "Heartsteel / Sunfire", "counter_item": "% Max HP / Cancel Q", "tags": ["tank", "splitpush", "engage", "scaling", "frontline"], "in_player_pool": false}, "Tahm Kench": {"archetype": "Warden", "damage_profile": {"ad": 0.25, "ap": 0.75, "true": 0.0}, "range": 175, "stats": {"cc": 7, "mobility": 4, "sustain": 9, "frontline": 9, "engage": 6, "waveclear": 4, "early": 8, "mid": 7, "late": 6}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.01955, "pick_rate": 0.01554, "ban_rate": 0.05, "win_rate_prev": 0.512, "win_rate": 0.497}, "power_spike": "Lv 6 / Heartsteel", "counter_item": "Stand Behind Minions / % HP", "tags": ["tank", "sustain", "lane-bully", "ap", "warden"], "in_player_pool": true}, "Teemo": {"archetype": "Specialist", "damage_profile": {"ad": 0.15, "ap": 0.85, "true": 0.0}, "range": 500, "stats": {"cc": 3, "mobility": 6, "sustain": 3, "frontline": 1, "engage": 1, "waveclear": 6, "early": 8, "mid": 7, "late": 7}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.02458, "pick_rate": 0.01942, "ban_rate": 0.08, "win_rate_prev": 0.509, "win_rate": 0.495}, "power_spike": "Liandry + Malignance", "counter_item": "Sweeper + MR + Second Wind", "tags": ["ranged", "ap", "blind", "zone-control", "poke"], "in_player_pool": false}, "Trundle": {"archetype": "Juggernaut", "damage_profile": {"ad": 0.9, "ap": 0.1, "true": 0.0}, "range": 175, "stats": {"cc": 4, "mobility": 6, "sustain": 8, "frontline": 7, "engage": 4, "waveclear": 6, "early": 9, "mid": 8, "late": 7}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.01564, "pick_rate": 0.01609, "ban_rate": 0.04, "win_rate_prev": 0.508, "win_rate": 0.509}, "power_spike": "Lv 1 / Ravenous Hydra + Trinity", "counter_item": "Anti-Heal / Match Splitpush", "tags": ["splitpush", "anti-tank", "duelist", "sustain", "ad"], "in_player_pool": false}, "Tryndamere": {"archetype": "Skirmisher", "damage_profile": {"ad": 1.0, "ap": 0.0, "true": 0.0}, "range": 125, "stats": {"cc": 2, "mobility": 9, "sustain": 7, "frontline": 3, "engage": 3, "waveclear": 7, "early": 7, "mid": 8, "late": 8}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.02011, "pick_rate": 0.01942, "ban_rate": 0.06, "win_rate_prev": 0.503, "win_rate": 0.502}, "power_spike": "Lv 6 / Kraken + Navori", "counter_item": "Plated Steelcaps + Frozen Heart", "tags": ["splitpush", "crit", "ad", "mobile", "duelist"], "in_player_pool": false}, "Udyr": {"archetype": "Juggernaut", "damage_profile": {"ad": 0.35, "ap": 0.65, "true": 0.0}, "range": 125, "stats": {"cc": 6, "mobility": 7, "sustain": 9, "frontline": 9, "engage": 5, "waveclear": 8, "early": 7, "mid": 8, "late": 6}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.01508, "pick_rate": 0.01554, "ban_rate": 0.04, "win_rate_prev": 0.511, "win_rate": 0.512}, "power_spike": "Liandry + Tank", "counter_item": "Anti-Heal / Kiting", "tags": ["tank", "sustain", "ap", "waveclear", "frontline"], "in_player_pool": false}, "Urgot": {"archetype": "Juggernaut", "damage_profile": {"ad": 0.95, "ap": 0.0, "true": 0.05}, "range": 350, "stats": {"cc": 5, "mobility": 3, "sustain": 5, "frontline": 8, "engage": 5, "waveclear": 8, "early": 6, "mid": 9, "late": 7}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.01899, "pick_rate": 0.01942, "ban_rate": 0.03, "win_rate_prev": 0.514, "win_rate": 0.515}, "power_spike": "Lv 9 Max W / Black Cleaver", "counter_item": "Warden Mail / Plated Steelcaps", "tags": ["ranged", "juggernaut", "execute", "ad", "midgame"], "in_player_pool": false}, "Vayne": {"archetype": "Marksman", "damage_profile": {"ad": 0.65, "ap": 0.0, "true": 0.35}, "range": 550, "stats": {"cc": 3, "mobility": 9, "sustain": 4, "frontline": 1, "engage": 1, "waveclear": 3, "early": 7, "mid": 8, "late": 10}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.0162, "pick_rate": 0.01221, "ban_rate": 0.09, "win_rate_prev": 0.506, "win_rate": 0.491}, "power_spike": "BoRK + Guinsoo / Lv 6", "counter_item": "Edge of Night / Point-Click CC", "tags": ["ranged", "true-damage", "kite", "anti-tank", "scaling"], "in_player_pool": false}, "Yone": {"archetype": "Skirmisher", "damage_profile": {"ad": 0.65, "ap": 0.35, "true": 0.0}, "range": 175, "stats": {"cc": 7, "mobility": 9, "sustain": 5, "frontline": 3, "engage": 8, "waveclear": 8, "early": 6, "mid": 9, "late": 9}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.03631, "pick_rate": 0.03774, "ban_rate": 0.14, "win_rate_prev": 0.495, "win_rate": 0.499}, "power_spike": "Berserker + BoRK / Lv 6", "counter_item": "Armor + Hard CC / Anti-Heal", "tags": ["mobile", "hybrid", "scaling", "engage", "skirmisher"], "in_player_pool": false}, "Yorick": {"archetype": "Juggernaut", "damage_profile": {"ad": 0.75, "ap": 0.25, "true": 0.0}, "range": 175, "stats": {"cc": 4, "mobility": 2, "sustain": 6, "frontline": 7, "engage": 2, "waveclear": 8, "early": 5, "mid": 9, "late": 7}, "meta": {"patch_prev": "14.20", "patch_curr": "14.21", "pick_rate_prev": 0.01732, "pick_rate": 0.01776, "ban_rate": 0.06, "win_rate_prev": 0.511, "win_rate": 0.512}, "power_spike": "Lv 6 Maiden / Trinity Force", "counter_item": "Kill Maiden / Dash out of W", "tags": ["splitpush", "pet", "juggernaut", "ad", "midgame"], "in_player_pool": false}}, "imputed_lookup": {"Olaf": {"Trundle": 4.47}, "Darius": {"Trundle": 4.31, "Renekton": 3.45}, "Mordekaiser": {"Trundle": 4.13, "Olaf": 3.09}, "Ornn": {"Trundle": 4.01}, "Garen": {"Trundle": 3.84, "Tahm Kench": 3.52}, "Jax": {"Trundle": 3.76, "Olaf": 2.63}, "Tahm Kench": {"Jayce": 3.07}, "Malphite": {"Trundle": 2.98, "Tahm Kench": 2.61}}, "pillar1_game_theory": {"nash": {"champions": ["Darius", "Garen", "Jax", "Malphite", "Mordekaiser", "Olaf", "Ornn", "Tahm Kench"], "mixed_strategy": {"Olaf": 0.999, "Darius": 0.0005, "Ornn": 0.0005, "Garen": 0.0, "Jax": 0.0, "Malphite": 0.0, "Mordekaiser": 0.0, "Tahm Kench": 0.0}, "support": ["Olaf"], "game_value": 0.0, "exploitability_gap": 0.0005, "iterations": 2000}, "blind_picks": [{"champion": "Olaf", "blind_pick_index": 76.33, "expected_score": 4.205, "expected_winrate": 0.5482, "wald_min": 3, "hurwicz_score": 3.7, "savage_max_regret": 2, "savage_mean_regret": 0.447, "hard_matchup_risk": 0.0}, {"champion": "Ornn", "blind_pick_index": 72.85, "expected_score": 3.626, "expected_winrate": 0.525, "wald_min": 3, "hurwicz_score": 3.7, "savage_max_regret": 2, "savage_mean_regret": 0.974, "hard_matchup_risk": 0.0}, {"champion": "Mordekaiser", "blind_pick_index": 66.64, "expected_score": 3.805, "expected_winrate": 0.5322, "wald_min": 2, "hurwicz_score": 3.05, "savage_max_regret": 2, "savage_mean_regret": 0.838, "hard_matchup_risk": 0.0168}, {"champion": "Darius", "blind_pick_index": 62.98, "expected_score": 3.746, "expected_winrate": 0.5298, "wald_min": 2, "hurwicz_score": 3.05, "savage_max_regret": 3, "savage_mean_regret": 0.865, "hard_matchup_risk": 0.0573}, {"champion": "Jax", "blind_pick_index": 60.6, "expected_score": 3.467, "expected_winrate": 0.5187, "wald_min": 2, "hurwicz_score": 3.05, "savage_max_regret": 3, "savage_mean_regret": 1.189, "hard_matchup_risk": 0.0928}, {"champion": "Tahm Kench", "blind_pick_index": 52.1, "expected_score": 3.043, "expected_winrate": 0.5017, "wald_min": 2, "hurwicz_score": 3.05, "savage_max_regret": 3, "savage_mean_regret": 1.553, "hard_matchup_risk": 0.3903}, {"champion": "Garen", "blind_pick_index": 48.88, "expected_score": 3.477, "expected_winrate": 0.5191, "wald_min": 1, "hurwicz_score": 2.4, "savage_max_regret": 4, "savage_mean_regret": 1.108, "hard_matchup_risk": 0.209}, {"champion": "Malphite", "blind_pick_index": 37.98, "expected_score": 2.574, "expected_winrate": 0.4829, "wald_min": 1, "hurwicz_score": 2.4, "savage_max_regret": 4, "savage_mean_regret": 2.081, "hard_matchup_risk": 0.483}], "optimal_pool_3": {"optimal_pool": ["Darius", "Garen", "Olaf"], "pool_size": 3, "meta_coverage_pct": 98.39, "opponents_countered": 39, "total_opponents": 40, "expected_best_score": 4.404, "expected_winrate": 0.5562, "worst_case_score": 3, "uncovered_opponents": ["Trundle"]}, "optimal_bans": [{"ban_target": "Mordekaiser", "expected_wr_gain_pct": 0.1142, "threat_index": 15.803, "meta_pick_rate_pct": 4.38, "best_pool_score": 4, "best_pool_answer": "Olaf"}, {"ban_target": "Yone", "expected_wr_gain_pct": 0.0977, "threat_index": 13.542, "meta_pick_rate_pct": 3.77, "best_pool_score": 4, "best_pool_answer": "Ornn"}, {"ban_target": "Renekton", "expected_wr_gain_pct": 0.0962, "threat_index": 13.336, "meta_pick_rate_pct": 3.72, "best_pool_score": 4, "best_pool_answer": "Ornn"}, {"ban_target": "Fiora", "expected_wr_gain_pct": 0.074, "threat_index": 10.288, "meta_pick_rate_pct": 2.89, "best_pool_score": 4, "best_pool_answer": "Tahm Kench"}, {"ban_target": "Gnar", "expected_wr_gain_pct": 0.0667, "threat_index": 9.277, "meta_pick_rate_pct": 2.61, "best_pool_score": 4, "best_pool_answer": "Olaf"}, {"ban_target": "Gragas", "expected_wr_gain_pct": 0.058, "threat_index": 8.073, "meta_pick_rate_pct": 2.27, "best_pool_score": 4, "best_pool_answer": "Olaf"}, {"ban_target": "Sion", "expected_wr_gain_pct": 0.0551, "threat_index": 7.673, "meta_pick_rate_pct": 2.16, "best_pool_score": 4, "best_pool_answer": "Ornn"}, {"ban_target": "Tryndamere", "expected_wr_gain_pct": 0.0493, "threat_index": 6.875, "meta_pick_rate_pct": 1.94, "best_pool_score": 4, "best_pool_answer": "Tahm Kench"}], "alpha_beta_draft": {"optimal_blue_value": -0.008, "optimal_sequence": [{"side": "BLUE", "action": "ban", "champion": "Darius"}, {"side": "RED", "action": "ban", "champion": "Olaf"}, {"side": "BLUE", "action": "pick", "champion": "Garen"}, {"side": "RED", "action": "pick", "champion": "Mordekaiser"}], "nodes_evaluated": 779, "alpha_beta_prunes": 146}}, "pillar2_recommender": {"matrix_factorization": {"n_factors": 3, "global_mean": 3.482, "train_rmse": 0.4501, "observed_entries": 299, "missing_entries_predicted": 13, "missing_predictions": [{"champion": "Olaf", "opponent": "Trundle", "predicted_score": 4.47, "rounded_score": 4}, {"champion": "Darius", "opponent": "Trundle", "predicted_score": 4.31, "rounded_score": 4}, {"champion": "Mordekaiser", "opponent": "Trundle", "predicted_score": 4.13, "rounded_score": 4}, {"champion": "Ornn", "opponent": "Trundle", "predicted_score": 4.01, "rounded_score": 4}, {"champion": "Garen", "opponent": "Trundle", "predicted_score": 3.84, "rounded_score": 4}, {"champion": "Jax", "opponent": "Trundle", "predicted_score": 3.76, "rounded_score": 4}, {"champion": "Garen", "opponent": "Tahm Kench", "predicted_score": 3.52, "rounded_score": 4}, {"champion": "Darius", "opponent": "Renekton", "predicted_score": 3.45, "rounded_score": 3}, {"champion": "Mordekaiser", "opponent": "Olaf", "predicted_score": 3.09, "rounded_score": 3}, {"champion": "Tahm Kench", "opponent": "Jayce", "predicted_score": 3.07, "rounded_score": 3}, {"champion": "Malphite", "opponent": "Trundle", "predicted_score": 2.98, "rounded_score": 3}, {"champion": "Jax", "opponent": "Olaf", "predicted_score": 2.63, "rounded_score": 3}, {"champion": "Malphite", "opponent": "Tahm Kench", "predicted_score": 2.61, "rounded_score": 3}], "champion_latent_factors": {"Darius": [-0.218, -0.387, -0.436], "Garen": [-0.615, -0.991, 0.35], "Jax": [0.458, 0.306, 0.503], "Malphite": [-1.044, 0.92, -0.57], "Mordekaiser": [0.221, 0.256, 0.34], "Olaf": [0.285, 0.229, 0.42], "Ornn": [0.074, -0.074, 0.45], "Tahm Kench": [0.922, -0.227, -0.853]}}, "collab_garen": {"target": "Garen", "most_similar_twin": {"champion": "Ornn", "pearson_corr": 0.1512, "cosine_sim": 0.9514, "relationship": "Profil distinct"}, "most_complementary_partner": {"champion": "Tahm Kench", "pearson_corr": -0.1469, "cosine_sim": 0.906, "relationship": "Profil distinct"}, "all_similarities": [{"champion": "Ornn", "pearson_corr": 0.1512, "cosine_sim": 0.9514, "relationship": "Profil distinct"}, {"champion": "Jax", "pearson_corr": 0.1508, "cosine_sim": 0.9469, "relationship": "Profil distinct"}, {"champion": "Darius", "pearson_corr": 0.1439, "cosine_sim": 0.9598, "relationship": "Profil distinct"}, {"champion": "Olaf", "pearson_corr": 0.0564, "cosine_sim": 0.9563, "relationship": "Profil distinct"}, {"champion": "Mordekaiser", "pearson_corr": 0.0336, "cosine_sim": 0.9509, "relationship": "Profil distinct"}, {"champion": "Malphite", "pearson_corr": -0.063, "cosine_sim": 0.8734, "relationship": "Profil distinct"}, {"champion": "Tahm Kench", "pearson_corr": -0.1469, "cosine_sim": 0.906, "relationship": "Profil distinct"}]}, "content_aatrox": {"target": "Aatrox", "archetype": "Juggernaut", "similar_champions": [{"champion": "Urgot", "content_similarity": 0.8908, "archetype": "Juggernaut", "in_player_pool": false}, {"champion": "Sett", "content_similarity": 0.8883, "archetype": "Juggernaut", "in_player_pool": false}, {"champion": "Trundle", "content_similarity": 0.8801, "archetype": "Juggernaut", "in_player_pool": false}, {"champion": "Yorick", "content_similarity": 0.872, "archetype": "Juggernaut", "in_player_pool": false}, {"champion": "Garen", "content_similarity": 0.8585, "archetype": "Juggernaut", "in_player_pool": true}], "cold_start_matchup_estimates": {"Aatrox": 4.66, "Darius": 2.48, "Jax": 4.34, "Teemo": 3.99, "Ornn": 3.66}}, "bandit_darius": {"opponent": "Darius", "thompson_recommended": "Mordekaiser", "ucb1_recommended": "Malphite", "arms": [{"champion": "Malphite", "matchup_score": 2, "alpha": 2.32, "beta": 3.68, "posterior_mean_wr": 0.3867, "thompson_sample": 0.5743, "ucb1_score": 1.651, "effective_games": 2.0}, {"champion": "Ornn", "matchup_score": 3, "alpha": 6.0, "beta": 4.0, "posterior_mean_wr": 0.6, "thompson_sample": 0.2828, "ucb1_score": 1.5794, "effective_games": 6.0}, {"champion": "Mordekaiser", "matchup_score": 3, "alpha": 10.0, "beta": 4.0, "posterior_mean_wr": 0.7143, "thompson_sample": 0.8228, "ucb1_score": 1.542, "effective_games": 10.0}, {"champion": "Jax", "matchup_score": 3, "alpha": 3.0, "beta": 5.0, "posterior_mean_wr": 0.375, "thompson_sample": 0.5134, "ucb1_score": 1.47, "effective_games": 4.0}, {"champion": "Tahm Kench", "matchup_score": 5, "alpha": 6.36, "beta": 5.64, "posterior_mean_wr": 0.53, "thompson_sample": 0.6208, "ucb1_score": 1.424, "effective_games": 8.0}, {"champion": "Garen", "matchup_score": 1, "alpha": 9.64, "beta": 8.86, "posterior_mean_wr": 0.5211, "thompson_sample": 0.6119, "ucb1_score": 1.2411, "effective_games": 14.5}, {"champion": "Olaf", "matchup_score": 4, "alpha": 6.68, "beta": 9.32, "posterior_mean_wr": 0.4175, "thompson_sample": 0.5571, "ucb1_score": 1.1918, "effective_games": 12.0}]}, "bradley_terry": [{"champion": "Olaf", "bt_strength": 1.2064, "elo_equivalent": 1532.6}, {"champion": "Darius", "bt_strength": 1.1058, "elo_equivalent": 1517.5}, {"champion": "Tahm Kench", "bt_strength": 1.0871, "elo_equivalent": 1514.5}, {"champion": "Garen", "bt_strength": 1.0381, "elo_equivalent": 1506.5}, {"champion": "Mordekaiser", "bt_strength": 1.009, "elo_equivalent": 1501.6}, {"champion": "Jax", "bt_strength": 0.9462, "elo_equivalent": 1490.4}, {"champion": "Ornn", "bt_strength": 0.8864, "elo_equivalent": 1479.1}, {"champion": "Malphite", "bt_strength": 0.7849, "elo_equivalent": 1457.9}], "glicko2": [{"champion": "Mordekaiser", "glicko2_rating": 1646.4, "rating_deviation_rd": 85.7, "conservative_rating_95": 1478.5, "games_played": 20}, {"champion": "Garen", "glicko2_rating": 1492.9, "rating_deviation_rd": 80.0, "conservative_rating_95": 1336.2, "games_played": 23}, {"champion": "Darius", "glicko2_rating": 1476.3, "rating_deviation_rd": 72.0, "conservative_rating_95": 1335.1, "games_played": 28}, {"champion": "Ornn", "glicko2_rating": 1538.4, "rating_deviation_rd": 109.2, "conservative_rating_95": 1324.3, "games_played": 12}, {"champion": "Olaf", "glicko2_rating": 1390.2, "rating_deviation_rd": 91.4, "conservative_rating_95": 1211.1, "games_played": 18}, {"champion": "Tahm Kench", "glicko2_rating": 1427.9, "rating_deviation_rd": 117.8, "conservative_rating_95": 1196.9, "games_played": 10}, {"champion": "Jax", "glicko2_rating": 1407.6, "rating_deviation_rd": 155.9, "conservative_rating_95": 1101.9, "games_played": 5}, {"champion": "Malphite", "glicko2_rating": 1335.9, "rating_deviation_rd": 171.4, "conservative_rating_95": 1000.0, "games_played": 4}]}, "pillar3_graph": {"summary": {"nodes": 40, "edges": 207}, "pool_edges": [{"source": "Darius", "target": "Garen", "weight": 2.0}, {"source": "Darius", "target": "Jax", "weight": 1.0}, {"source": "Darius", "target": "Malphite", "weight": 1.0}, {"source": "Darius", "target": "Mordekaiser", "weight": 1.0}, {"source": "Darius", "target": "Olaf", "weight": 1.0}, {"source": "Darius", "target": "Tahm Kench", "weight": 1.0}, {"source": "Garen", "target": "Jax", "weight": 2.0}, {"source": "Garen", "target": "Malphite", "weight": 1.0}, {"source": "Garen", "target": "Mordekaiser", "weight": 1.0}, {"source": "Garen", "target": "Olaf", "weight": 2.0}, {"source": "Garen", "target": "Ornn", "weight": 1.0}, {"source": "Garen", "target": "Tahm Kench", "weight": 1.0}, {"source": "Jax", "target": "Malphite", "weight": 1.0}, {"source": "Jax", "target": "Ornn", "weight": 2.0}, {"source": "Jax", "target": "Tahm Kench", "weight": 1.0}, {"source": "Malphite", "target": "Ornn", "weight": 1.0}, {"source": "Mordekaiser", "target": "Garen", "weight": 1.0}, {"source": "Mordekaiser", "target": "Jax", "weight": 1.0}, {"source": "Mordekaiser", "target": "Malphite", "weight": 1.0}, {"source": "Mordekaiser", "target": "Ornn", "weight": 2.0}, {"source": "Olaf", "target": "Darius", "weight": 1.0}, {"source": "Olaf", "target": "Garen", "weight": 2.0}, {"source": "Olaf", "target": "Jax", "weight": 1.0}, {"source": "Olaf", "target": "Malphite", "weight": 2.0}, {"source": "Olaf", "target": "Mordekaiser", "weight": 1.0}, {"source": "Olaf", "target": "Ornn", "weight": 2.0}, {"source": "Ornn", "target": "Darius", "weight": 1.0}, {"source": "Ornn", "target": "Malphite", "weight": 1.0}, {"source": "Tahm Kench", "target": "Darius", "weight": 2.0}, {"source": "Tahm Kench", "target": "Jax", "weight": 1.0}, {"source": "Tahm Kench", "target": "Malphite", "weight": 2.0}, {"source": "Tahm Kench", "target": "Mordekaiser", "weight": 1.0}], "pagerank": [{"champion": "Garen", "pagerank_dominance": 0.14313, "eigenvector_centrality": 0.41707, "out_counters": 24, "in_countered_by": 9}, {"champion": "Olaf", "pagerank_dominance": 0.13717, "eigenvector_centrality": 0.53767, "out_counters": 33, "in_countered_by": 2}, {"champion": "Darius", "pagerank_dominance": 0.12288, "eigenvector_centrality": 0.43175, "out_counters": 27, "in_countered_by": 4}, {"champion": "Tahm Kench", "pagerank_dominance": 0.08566, "eigenvector_centrality": 0.27311, "out_counters": 15, "in_countered_by": 15}, {"champion": "Mordekaiser", "pagerank_dominance": 0.07487, "eigenvector_centrality": 0.31505, "out_counters": 25, "in_countered_by": 4}, {"champion": "Ornn", "pagerank_dominance": 0.06068, "eigenvector_centrality": 0.20726, "out_counters": 19, "in_countered_by": 5}, {"champion": "Jax", "pagerank_dominance": 0.04289, "eigenvector_centrality": 0.19939, "out_counters": 17, "in_countered_by": 9}, {"champion": "Malphite", "pagerank_dominance": 0.03268, "eigenvector_centrality": 0.09139, "out_counters": 8, "in_countered_by": 23}, {"champion": "Shen", "pagerank_dominance": 0.02638, "eigenvector_centrality": 0.08772, "out_counters": 2, "in_countered_by": 6}, {"champion": "Camille", "pagerank_dominance": 0.01966, "eigenvector_centrality": 0.09851, "out_counters": 2, "in_countered_by": 4}, {"champion": "Illaoi", "pagerank_dominance": 0.01966, "eigenvector_centrality": 0.09851, "out_counters": 2, "in_countered_by": 5}, {"champion": "Irelia", "pagerank_dominance": 0.01966, "eigenvector_centrality": 0.09851, "out_counters": 2, "in_countered_by": 2}], "rps_cycles": {"total_3_cycles": 69, "is_meta_intransitive": true, "top_cycles": [{"cycle": ["Darius", "Garen", "Olaf", "Darius"], "strength": 5.0}, {"cycle": ["Darius", "Garen", "Tahm Kench", "Darius"], "strength": 5.0}, {"cycle": ["Garen", "Olaf", "Illaoi", "Garen"], "strength": 5.0}, {"cycle": ["Irelia", "Tahm Kench", "Malphite", "Irelia"], "strength": 5.0}, {"cycle": ["Jax", "Ornn", "Jayce", "Jax"], "strength": 5.0}, {"cycle": ["Jax", "Ornn", "Teemo", "Jax"], "strength": 5.0}, {"cycle": ["Jayce", "Malphite", "Ornn", "Jayce"], "strength": 5.0}, {"cycle": ["Malphite", "Ornn", "Shen", "Malphite"], "strength": 5.0}, {"cycle": ["Malphite", "Ornn", "Vayne", "Malphite"], "strength": 5.0}, {"cycle": ["Camille", "Garen", "Jax", "Camille"], "strength": 4.0}]}, "communities": {"community_count": 8, "modularity_q": 0.1341, "communities": [{"community_id": 1, "size": 7, "members": ["Fiora", "Garen", "KSante", "Kayle", "Pantheon", "Renekton", "Sion"]}, {"community_id": 2, "size": 7, "members": ["ChoGath", "Gnar", "Tahm Kench", "Trundle", "Urgot", "Yone", "Yorick"]}, {"community_id": 3, "size": 6, "members": ["Darius", "Gangplank", "Gragas", "Kled", "Nasus", "Udyr"]}, {"community_id": 4, "size": 5, "members": ["Dr Mundo", "Irelia", "Malphite", "Riven", "Tryndamere"]}, {"community_id": 5, "size": 5, "members": ["Camille", "Jayce", "Ornn", "Rumble", "Shen"]}, {"community_id": 6, "size": 4, "members": ["Gwen", "Illaoi", "Mordekaiser", "Singed"]}, {"community_id": 7, "size": 3, "members": ["Aatrox", "Jax", "Vayne"]}, {"community_id": 8, "size": 3, "members": ["Olaf", "Sett", "Teemo"]}]}, "shortest_path_example": {"source": "Tahm Kench", "target": "Garen", "found": true, "hops": 2, "cost": 1.0, "path": ["Tahm Kench", "Darius", "Garen"]}, "betweenness": [{"champion": "Malphite", "betweenness": 0.28134}, {"champion": "Tahm Kench", "betweenness": 0.25464}, {"champion": "Ornn", "betweenness": 0.15833}, {"champion": "Garen", "betweenness": 0.15103}, {"champion": "Darius", "betweenness": 0.1051}, {"champion": "Jax", "betweenness": 0.09015}, {"champion": "Mordekaiser", "betweenness": 0.06678}, {"champion": "Illaoi", "betweenness": 0.02272}, {"champion": "Irelia", "betweenness": 0.02103}, {"champion": "Olaf", "betweenness": 0.02067}]}, "pillar4_stats_causal": {"bayesian": {"global_winrate": 0.575, "prior_strength": 12.0, "champions": [{"champion": "Mordekaiser", "games": 20, "wins": 16, "raw_winrate": 0.8, "bayesian_winrate": 0.7156, "shrinkage_delta": -0.0844, "ci_95_low": 0.5617, "ci_95_high": 0.8695}, {"champion": "Ornn", "games": 12, "wins": 8, "raw_winrate": 0.6667, "bayesian_winrate": 0.6208, "shrinkage_delta": -0.0458, "ci_95_low": 0.4306, "ci_95_high": 0.811}, {"champion": "Garen", "games": 23, "wins": 13, "raw_winrate": 0.5652, "bayesian_winrate": 0.5686, "shrinkage_delta": 0.0034, "ci_95_low": 0.4068, "ci_95_high": 0.7304}, {"champion": "Darius", "games": 28, "wins": 15, "raw_winrate": 0.5357, "bayesian_winrate": 0.5475, "shrinkage_delta": 0.0118, "ci_95_low": 0.3951, "ci_95_high": 0.6999}, {"champion": "Tahm Kench", "games": 10, "wins": 5, "raw_winrate": 0.5, "bayesian_winrate": 0.5409, "shrinkage_delta": 0.0409, "ci_95_low": 0.3373, "ci_95_high": 0.7446}, {"champion": "Olaf", "games": 18, "wins": 9, "raw_winrate": 0.5, "bayesian_winrate": 0.53, "shrinkage_delta": 0.03, "ci_95_low": 0.3543, "ci_95_high": 0.7057}, {"champion": "Jax", "games": 5, "wins": 2, "raw_winrate": 0.4, "bayesian_winrate": 0.5235, "shrinkage_delta": 0.1235, "ci_95_low": 0.2928, "ci_95_high": 0.7543}, {"champion": "Malphite", "games": 4, "wins": 1, "raw_winrate": 0.25, "bayesian_winrate": 0.4937, "shrinkage_delta": 0.2437, "ci_95_low": 0.2561, "ci_95_high": 0.7314}]}, "monte_carlo": {"n_games": 150, "n_simulations": 1500, "start_lp": 1200, "target_lp": 1600, "strategies": {"OTP_Blind_Pick": {"assumed_winrate": 0.515, "prob_reach_target_pct": 36.87, "median_final_lp": 1434, "p10_final_lp": 1098, "p90_final_lp": 1770, "mean_max_drawdown_lp": 223.5}, "Pool_3_Optimise": {"assumed_winrate": 0.545, "prob_reach_target_pct": 64.53, "median_final_lp": 1644, "p10_final_lp": 1308, "p90_final_lp": 1938, "mean_max_drawdown_lp": 182.1}, "Full_Counterpick_Suite": {"assumed_winrate": 0.565, "prob_reach_target_pct": 82.4, "median_final_lp": 1770, "p10_final_lp": 1434, "p90_final_lp": 2106, "mean_max_drawdown_lp": 161.2}}}, "sprt": {"tested_variant": "B_experimental", "h0_winrate": 0.5, "h1_winrate": 0.6, "log_likelihood_ratio": 0.8027, "upper_threshold": 2.7726, "lower_threshold": -1.5581, "bayes_factor_bf10": 2.2315, "decision": "CONTINUE_TESTING", "stopping_game": null, "variants_summary": {"A_standard": {"games": 60, "wins": 34, "winrate": 0.5667}, "B_experimental": {"games": 60, "wins": 35, "winrate": 0.5833}}}, "causal": {"naive_difference": 0.2, "causal_ate_counterpick": 0.228, "estimated_confounding_bias": -0.028, "interpretation": "Le counter-pick apporte un gain causal net estimé à +22.8 pts de winrate (après contrôle de la maîtrise champion).", "strata": [{"stratum": "low_mastery (<0.55)", "n_total": 28, "propensity_p_counterpick": 0.929, "wr_counterpick": 0.5385, "wr_non_counterpick": 0.0, "stratum_effect": 0.5385}, {"stratum": "mid_mastery (0.55-0.78)", "n_total": 21, "propensity_p_counterpick": 0.667, "wr_counterpick": 0.5714, "wr_non_counterpick": 0.4286, "stratum_effect": 0.1429}, {"stratum": "high_mastery (>=0.78)", "n_total": 71, "propensity_p_counterpick": 0.915, "wr_counterpick": 0.6308, "wr_non_counterpick": 0.5, "stratum_effect": 0.1308}]}, "tilt": {"n_games": 120, "markov_p_win_after_win": 0.6324, "markov_p_win_after_loss": 0.4902, "markov_p_win_after_2_losses": 0.4231, "observed_runs": 51, "expected_runs": 59.65, "wald_wolfowitz_z": -1.623, "tilt_drop_pct": 20.93, "tilt_alert": true, "advice": "Alerte Tilt détectée : faire une pause de 15 min après 2 défaites consécutives."}}, "pillar5_nlp_explain": {"patch_nlp": {"champions_analyzed": 12, "impacts": {"Darius": {"score": 0.537, "changes": [{"text": "Base AD: increased from 64 to 66 (+2 AD)", "delta": 0.062, "direction": "BUFF"}, {"text": "Q (Decimate) heal per champion hit: increased from 13% to 15% missing HP", "delta": 0.308, "direction": "BUFF"}, {"text": "E (Apprehend) cooldown: reduced from 24s to 22s", "delta": 0.167, "direction": "BUFF"}], "verdict": "BUFF", "matchup_shift_projection": 0.242}, "Garen": {"score": -0.73, "changes": [{"text": "Base Armor: reduced from 38 to 36 (-2 armor)", "delta": -0.105, "direction": "NERF"}, {"text": "W (Courage) shield duration: reduced from 4s to 3.25s", "delta": -0.375, "direction": "NERF"}, {"text": "E (Judgment) spin damage ratio: nerfed from 36% AD to 34% AD", "delta": -0.25, "direction": "NERF"}], "verdict": "NERF", "matchup_shift_projection": -0.329}, "Malphite": {"score": 0.399, "changes": [{"text": "Base Health: increased from 644 to 665 (+21 HP)", "delta": 0.065, "direction": "BUFF"}, {"text": "W (Thunderclap) bonus armor multiplier: increased from 30% to 35%", "delta": 0.333, "direction": "BUFF"}], "verdict": "BUFF", "matchup_shift_projection": 0.179}, "Jax": {"score": -0.711, "changes": [{"text": "E (Counter Strike) cooldown: increased from 15s to 17s (+2s cooldown)", "delta": -0.267, "direction": "NERF"}, {"text": "R (Grandmaster-At-Arms) bonus resistances: reduced from 45 to 35", "delta": -0.444, "direction": "NERF"}], "verdict": "NERF", "matchup_shift_projection": -0.32}, "Ornn": {"score": 0.583, "changes": [{"text": "Base Health Regeneration: increased from 9 to 10.5", "delta": 0.333, "direction": "BUFF"}, {"text": "W (Bellows Breath) brittle max health damage: buffed from 12% to 13.5%", "delta": 0.25, "direction": "BUFF"}], "verdict": "BUFF", "matchup_shift_projection": 0.262}, "Olaf": {"score": -0.808, "changes": [{"text": "Q (Undertow) base damage: nerfed from 65 to 55 (-10 damage)", "delta": -0.308, "direction": "NERF"}, {"text": "R (Ragnarok) bonus AD: reduced from 30 to 20", "delta": -0.5, "direction": "NERF"}], "verdict": "NERF", "matchup_shift_projection": -0.363}, "Mordekaiser": {"score": 0.75, "changes": [{"text": "Q (Obliterate) isolated damage bonus: increased from 40% to 45%", "delta": 0.25, "direction": "BUFF"}, {"text": "Passive (Darkness Rise) movement speed: increased from 3% to 5%", "delta": 0.5, "direction": "BUFF"}], "verdict": "BUFF", "matchup_shift_projection": 0.338}, "Tahm Kench": {"score": -0.651, "changes": [{"text": "Q (Tongue Lash) heal: reduced from 7% to 5.5% missing HP", "delta": -0.429, "direction": "NERF"}, {"text": "E (Thick Skin) grey health conversion: nerfed from 45% to 40%", "delta": -0.222, "direction": "NERF"}], "verdict": "NERF", "matchup_shift_projection": -0.293}, "Aatrox": {"score": 0.347, "changes": [{"text": "Q (The Darkin Blade) sweetspot multiplier: increased from 160% to 170%", "delta": 0.125, "direction": "BUFF"}, {"text": "E (Umbral Dash) omnivamp: increased from 18% to 20%", "delta": 0.222, "direction": "BUFF"}], "verdict": "BUFF", "matchup_shift_projection": 0.156}, "Teemo": {"score": -0.762, "changes": [{"text": "E (Toxic Shot) on-hit magic damage: reduced from 14 to 11 (-3 damage)", "delta": -0.429, "direction": "NERF"}, {"text": "R (Noxious Trap) cooldown: increased from 30s to 35s", "delta": -0.333, "direction": "NERF"}], "verdict": "NERF", "matchup_shift_projection": -0.343}, "Vayne": {"score": -0.23, "changes": [{"text": "Base Movement Speed: reduced from 330 to 325 (-5 MS)", "delta": -0.03, "direction": "NERF"}, {"text": "W (Silver Bolts) true damage: nerfed from 10% to 9% max HP", "delta": -0.2, "direction": "NERF"}], "verdict": "NERF", "matchup_shift_projection": -0.104}, "Camille": {"score": 0.65, "changes": [{"text": "Q (Precision Protocol) movement speed: buffed from 25% to 30%", "delta": 0.4, "direction": "BUFF"}, {"text": "E (Hookshot) cooldown: reduced from 16s to 14s", "delta": 0.25, "direction": "BUFF"}], "verdict": "BUFF", "matchup_shift_projection": 0.293}}, "ranked_impacts": [{"champion": "Mordekaiser", "score": 0.75, "changes": [{"text": "Q (Obliterate) isolated damage bonus: increased from 40% to 45%", "delta": 0.25, "direction": "BUFF"}, {"text": "Passive (Darkness Rise) movement speed: increased from 3% to 5%", "delta": 0.5, "direction": "BUFF"}], "verdict": "BUFF", "matchup_shift_projection": 0.338}, {"champion": "Camille", "score": 0.65, "changes": [{"text": "Q (Precision Protocol) movement speed: buffed from 25% to 30%", "delta": 0.4, "direction": "BUFF"}, {"text": "E (Hookshot) cooldown: reduced from 16s to 14s", "delta": 0.25, "direction": "BUFF"}], "verdict": "BUFF", "matchup_shift_projection": 0.293}, {"champion": "Ornn", "score": 0.583, "changes": [{"text": "Base Health Regeneration: increased from 9 to 10.5", "delta": 0.333, "direction": "BUFF"}, {"text": "W (Bellows Breath) brittle max health damage: buffed from 12% to 13.5%", "delta": 0.25, "direction": "BUFF"}], "verdict": "BUFF", "matchup_shift_projection": 0.262}, {"champion": "Darius", "score": 0.537, "changes": [{"text": "Base AD: increased from 64 to 66 (+2 AD)", "delta": 0.062, "direction": "BUFF"}, {"text": "Q (Decimate) heal per champion hit: increased from 13% to 15% missing HP", "delta": 0.308, "direction": "BUFF"}, {"text": "E (Apprehend) cooldown: reduced from 24s to 22s", "delta": 0.167, "direction": "BUFF"}], "verdict": "BUFF", "matchup_shift_projection": 0.242}, {"champion": "Malphite", "score": 0.399, "changes": [{"text": "Base Health: increased from 644 to 665 (+21 HP)", "delta": 0.065, "direction": "BUFF"}, {"text": "W (Thunderclap) bonus armor multiplier: increased from 30% to 35%", "delta": 0.333, "direction": "BUFF"}], "verdict": "BUFF", "matchup_shift_projection": 0.179}, {"champion": "Aatrox", "score": 0.347, "changes": [{"text": "Q (The Darkin Blade) sweetspot multiplier: increased from 160% to 170%", "delta": 0.125, "direction": "BUFF"}, {"text": "E (Umbral Dash) omnivamp: increased from 18% to 20%", "delta": 0.222, "direction": "BUFF"}], "verdict": "BUFF", "matchup_shift_projection": 0.156}, {"champion": "Vayne", "score": -0.23, "changes": [{"text": "Base Movement Speed: reduced from 330 to 325 (-5 MS)", "delta": -0.03, "direction": "NERF"}, {"text": "W (Silver Bolts) true damage: nerfed from 10% to 9% max HP", "delta": -0.2, "direction": "NERF"}], "verdict": "NERF", "matchup_shift_projection": -0.104}, {"champion": "Tahm Kench", "score": -0.651, "changes": [{"text": "Q (Tongue Lash) heal: reduced from 7% to 5.5% missing HP", "delta": -0.429, "direction": "NERF"}, {"text": "E (Thick Skin) grey health conversion: nerfed from 45% to 40%", "delta": -0.222, "direction": "NERF"}], "verdict": "NERF", "matchup_shift_projection": -0.293}, {"champion": "Jax", "score": -0.711, "changes": [{"text": "E (Counter Strike) cooldown: increased from 15s to 17s (+2s cooldown)", "delta": -0.267, "direction": "NERF"}, {"text": "R (Grandmaster-At-Arms) bonus resistances: reduced from 45 to 35", "delta": -0.444, "direction": "NERF"}], "verdict": "NERF", "matchup_shift_projection": -0.32}, {"champion": "Garen", "score": -0.73, "changes": [{"text": "Base Armor: reduced from 38 to 36 (-2 armor)", "delta": -0.105, "direction": "NERF"}, {"text": "W (Courage) shield duration: reduced from 4s to 3.25s", "delta": -0.375, "direction": "NERF"}, {"text": "E (Judgment) spin damage ratio: nerfed from 36% AD to 34% AD", "delta": -0.25, "direction": "NERF"}], "verdict": "NERF", "matchup_shift_projection": -0.329}, {"champion": "Teemo", "score": -0.762, "changes": [{"text": "E (Toxic Shot) on-hit magic damage: reduced from 14 to 11 (-3 damage)", "delta": -0.429, "direction": "NERF"}, {"text": "R (Noxious Trap) cooldown: increased from 30s to 35s", "delta": -0.333, "direction": "NERF"}], "verdict": "NERF", "matchup_shift_projection": -0.343}, {"champion": "Olaf", "score": -0.808, "changes": [{"text": "Q (Undertow) base damage: nerfed from 65 to 55 (-10 damage)", "delta": -0.308, "direction": "NERF"}, {"text": "R (Ragnarok) bonus AD: reduced from 30 to 20", "delta": -0.5, "direction": "NERF"}], "verdict": "NERF", "matchup_shift_projection": -0.363}]}, "shap_example_darius": {"opponent": "Darius", "allies": ["Lee Sin", "Yasuo", "Jinx", "Lulu"], "recommendations": [{"champion": "Tahm Kench", "matchup_score": 5, "composite_score": 68.33, "base_value": 50.0, "shap_contributions": {"lane_matchup": 22.0, "personal_mastery": 0.0, "teamcomp_synergy": 1.99, "patch_nlp_impact": -5.21, "meta_strength": -0.45}, "teamcomp_warnings": []}, {"champion": "Mordekaiser", "matchup_score": 3, "composite_score": 68.03, "base_value": 50.0, "shap_contributions": {"lane_matchup": 0.0, "personal_mastery": 8.0, "teamcomp_synergy": 1.48, "patch_nlp_impact": 6.0, "meta_strength": 2.55}, "teamcomp_warnings": []}, {"champion": "Ornn", "matchup_score": 3, "composite_score": 63.66, "base_value": 50.0, "shap_contributions": {"lane_matchup": 0.0, "personal_mastery": 3.64, "teamcomp_synergy": 2.66, "patch_nlp_impact": 4.66, "meta_strength": 2.7}, "teamcomp_warnings": []}, {"champion": "Olaf", "matchup_score": 4, "composite_score": 55.68, "base_value": 50.0, "shap_contributions": {"lane_matchup": 11.0, "personal_mastery": 0.0, "teamcomp_synergy": 2.04, "patch_nlp_impact": -6.46, "meta_strength": -0.9}, "teamcomp_warnings": ["Manque de Frontline : privilégier un Tank/Juggernaut (Ornn, Malphite, Tahm Kench)."]}, {"champion": "Malphite", "matchup_score": 2, "composite_score": 45.48, "base_value": 50.0, "shap_contributions": {"lane_matchup": -11.0, "personal_mastery": -2.86, "teamcomp_synergy": 3.0, "patch_nlp_impact": 3.19, "meta_strength": 3.15}, "teamcomp_warnings": []}]}, "scouting_example": {"champion": "Tahm Kench", "opponent": "Darius", "matchup_score": 5, "phase_deltas": {"early": -1, "mid": -1, "late": 1}, "recommended_counter_item": "Plated Steelcaps / Slow Resist", "early_plan": "Early disputé (8 vs 9) : trades courts autour des cooldowns adverses.", "lane_tactic": "Match-up Mêlée vs Mêlée : contrôler les buissons et punir chaque dernier coup sur les sbires canons.", "win_condition": "Capitaliser sur le Mid-Game (Lv 6 / Heartsteel) pour sécuriser les plaques et l'Héraut.", "formatted_report": "=== SCOUTING REPORT : Tahm Kench vs Darius (Score : 5/5) ===\nArchétypes      : Warden vs Juggernaut\nPower Spikes    : Vous (Lv 6 / Heartsteel) | Adversaire (Lv 1-3 / Stridebreaker)\nItem clé contre : Plated Steelcaps / Slow Resist\nTactique Lane   : Match-up Mêlée vs Mêlée : contrôler les buissons et punir chaque dernier coup sur les sbires canons.\nPlan Early      : Early disputé (8 vs 9) : trades courts autour des cooldowns adverses.\nWin Condition   : Capitaliser sur le Mid-Game (Lv 6 / Heartsteel) pour sécuriser les plaques et l'Héraut."}}, "pillar6_engineering": {"riot_client_status": {"source": "offline_fallback", "patch": "14.21.1", "champion_count": 40, "api_key_configured": false, "rate_limiter_tokens_remaining": 20.0}, "sqlite_kpis": [{"champion": "Mordekaiser", "games": 20, "wins": 16, "winrate_pct": 80.0, "avg_cs_at_10": 78.9, "net_lp": 268}, {"champion": "Ornn", "games": 12, "wins": 8, "winrate_pct": 66.67, "avg_cs_at_10": 78.1, "net_lp": 94}, {"champion": "Garen", "games": 23, "wins": 13, "winrate_pct": 56.52, "avg_cs_at_10": 80.9, "net_lp": 89}, {"champion": "Darius", "games": 28, "wins": 15, "winrate_pct": 53.57, "avg_cs_at_10": 75.4, "net_lp": 82}, {"champion": "Olaf", "games": 18, "wins": 9, "winrate_pct": 50.0, "avg_cs_at_10": 78.6, "net_lp": 35}, {"champion": "Tahm Kench", "games": 10, "wins": 5, "winrate_pct": 50.0, "avg_cs_at_10": 75.3, "net_lp": 15}, {"champion": "Jax", "games": 5, "wins": 2, "winrate_pct": 40.0, "avg_cs_at_10": 75.7, "net_lp": -12}, {"champion": "Malphite", "games": 4, "wins": 1, "winrate_pct": 25.0, "avg_cs_at_10": 70.1, "net_lp": -36}], "meta_drift": {"patch_transition": "14.20 -> 14.21", "jensen_shannon_divergence": 0.00246, "population_stability_index_psi": 0.01369, "drift_severity": "STABLE_META", "biggest_buffs": [{"champion": "Camille", "in_player_pool": false, "wr_delta_pct": 1.4, "pr_delta_pct": 0.647, "win_rate_curr_pct": 51.8}, {"champion": "Malphite", "in_player_pool": true, "wr_delta_pct": 1.3, "pr_delta_pct": 0.646, "win_rate_curr_pct": 52.1}, {"champion": "Mordekaiser", "in_player_pool": true, "wr_delta_pct": 1.3, "pr_delta_pct": 0.529, "win_rate_curr_pct": 51.7}, {"champion": "Aatrox", "in_player_pool": false, "wr_delta_pct": 1.2, "pr_delta_pct": 0.411, "win_rate_curr_pct": 51.4}, {"champion": "Darius", "in_player_pool": true, "wr_delta_pct": 1.1, "pr_delta_pct": 0.415, "win_rate_curr_pct": 51.2}], "biggest_nerfs": [{"champion": "Olaf", "in_player_pool": true, "wr_delta_pct": -1.8, "pr_delta_pct": -0.4, "win_rate_curr_pct": 49.4}, {"champion": "Vayne", "in_player_pool": false, "wr_delta_pct": -1.5, "pr_delta_pct": -0.399, "win_rate_curr_pct": 49.1}, {"champion": "Tahm Kench", "in_player_pool": true, "wr_delta_pct": -1.5, "pr_delta_pct": -0.401, "win_rate_curr_pct": 49.7}, {"champion": "Jax", "in_player_pool": true, "wr_delta_pct": -1.5, "pr_delta_pct": -0.803, "win_rate_curr_pct": 49.8}, {"champion": "Teemo", "in_player_pool": false, "wr_delta_pct": -1.4, "pr_delta_pct": -0.516, "win_rate_curr_pct": 49.5}], "pool_alerts": ["ALERTE NERF POOL : Garen perd -1.30 pts de WR sur le patch 14.21.", "ALERTE NERF POOL : Jax perd -1.50 pts de WR sur le patch 14.21.", "ALERTE NERF POOL : Olaf perd -1.80 pts de WR sur le patch 14.21.", "ALERTE NERF POOL : Tahm Kench perd -1.50 pts de WR sur le patch 14.21."]}}};
+    const ROSTER = DATA.role_roster.champions;
+    const BY_ROLE = DATA.role_roster.by_role;
+    document.getElementById('kpi-roster').textContent = DATA.meta.total_roster;
+
+    // --- Tab switching ---
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('text-[var(--muted-foreground)]');
+        });
+        btn.classList.add('tab-active');
+        btn.classList.remove('text-[var(--muted-foreground)]');
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    // --- Draft state (5 clickable slots) ---
+    const SLOTS = [
+      { id: 'ENEMY_TOP', label: 'Ennemi TOP', icon: '🎯', defaultRole: 'TOP', isEnemy: true },
+      { id: 'JUNGLE',    label: 'Allié JUNGLE', icon: '🌲', defaultRole: 'JUNGLE', isEnemy: false },
+      { id: 'MID',       label: 'Allié MID', icon: '⚡', defaultRole: 'MID', isEnemy: false },
+      { id: 'ADC',       label: 'Allié ADC', icon: '🏹', defaultRole: 'ADC', isEnemy: false },
+      { id: 'SUPPORT',   label: 'Allié SUPPORT', icon: '🛡️', defaultRole: 'SUPPORT', isEnemy: false },
+    ];
+    const draftState = {
+      ENEMY_TOP: 'Darius',
+      JUNGLE: DATA.meta.default_allies.JUNGLE,
+      MID: DATA.meta.default_allies.MID,
+      ADC: DATA.meta.default_allies.ADC,
+      SUPPORT: DATA.meta.default_allies.SUPPORT,
+    };
+    let activeSlot = 'ENEMY_TOP';
+    let activeRoleFilter = 'TOP';
+
+    function cleanName(s) { return s.toLowerCase().replace(/[^a-z0-9]/g, ''); }
+    function lev(a, b) {
+      const dp = Array.from({length: a.length + 1}, (_, i) => [i]);
+      for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+      for (let i = 1; i <= a.length; i++)
+        for (let j = 1; j <= b.length; j++)
+          dp[i][j] = Math.min(dp[i-1][j]+1, dp[i][j-1]+1, dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+      return dp[a.length][b.length];
+    }
+    function dmgBadge(info) {
+      if (info.true >= 0.2) return { txt: 'TRUE', bar: 'bg-violet-400', col: 'text-violet-300' };
+      if (info.ad >= 0.65) return { txt: 'AD', bar: 'bg-amber-500', col: 'text-amber-300' };
+      if (info.ap >= 0.65) return { txt: 'AP', bar: 'bg-sky-400', col: 'text-sky-300' };
+      return { txt: 'HYB', bar: 'bg-violet-400', col: 'text-violet-300' };
+    }
+    function initials(name) {
+      const parts = name.replace(/['&]/g, ' ').split(/\s+/).filter(Boolean);
+      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+      return name.slice(0, 2).toUpperCase();
+    }
+
+    function renderSlots() {
+      const wrap = document.getElementById('draft-slots');
+      wrap.innerHTML = SLOTS.map(s => {
+        const picked = draftState[s.id];
+        const info = ROSTER[picked] || { ad: 0.5, ap: 0.5, true: 0, archetype: '' };
+        const badge = dmgBadge(info);
+        const isAct = activeSlot === s.id;
+        const activeCls = isAct ? (s.isEnemy ? 'slot-enemy-active' : 'slot-active') : '';
+        return `
+          <button data-slot="${s.id}" class="slot-btn text-left p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] ${activeCls} flex flex-col justify-between gap-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="${s.isEnemy ? 'text-[var(--error)]' : 'text-[var(--muted-foreground)]'} font-semibold">${s.icon} ${s.label}</span>
+              <span class="font-mono text-[11px] ${badge.col}">${badge.txt}</span>
+            </div>
+            <div class="font-bold text-sm truncate">${picked}</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate">${info.archetype}</div>
+          </button>
+        `;
+      }).join('');
+      wrap.querySelectorAll('.slot-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeSlot = btn.dataset.slot;
+          const slotObj = SLOTS.find(x => x.id === activeSlot);
+          activeRoleFilter = slotObj.defaultRole;
+          document.getElementById('grid-search').value = '';
+          renderSlots();
+          renderRolePills();
+          renderGrid();
+        });
+      });
+    }
+
+    function renderRolePills() {
+      const roles = ['TOP', 'JUNGLE', 'MID', 'ADC', 'SUPPORT', 'ALL'];
+      const wrap = document.getElementById('role-filter-pills');
+      wrap.innerHTML = roles.map(r => {
+        const count = r === 'ALL' ? DATA.meta.total_roster : BY_ROLE[r].length;
+        const act = activeRoleFilter === r;
+        const cls = act
+          ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold'
+          : 'bg-[var(--background)] text-[var(--muted-foreground)] border border-[var(--border)]';
+        return `<button data-role="${r}" class="role-pill px-2 py-1 rounded-md ${cls}">${r} (${count})</button>`;
+      }).join('');
+      wrap.querySelectorAll('.role-pill').forEach(b => {
+        b.addEventListener('click', () => {
+          activeRoleFilter = b.dataset.role;
+          renderRolePills();
+          renderGrid();
+        });
+      });
+    }
+
+    function renderGrid() {
+      const slotObj = SLOTS.find(x => x.id === activeSlot);
+      document.getElementById('grid-title').textContent = `Sélection par carrés : ${slotObj.icon} ${slotObj.label}`;
+      const qRaw = document.getElementById('grid-search').value.trim();
+      const q = cleanName(qRaw);
+
+      let list = activeRoleFilter === 'ALL' ? Object.keys(ROSTER).sort() : [...BY_ROLE[activeRoleFilter]];
+      if (q) {
+        // Search across ALL 169 champions if user types a query, ranked by substring / Levenshtein
+        const universe = Object.keys(ROSTER);
+        list = universe
+          .map(name => {
+            const cn = cleanName(name);
+            const starts = cn.startsWith(q) ? 2 : (cn.includes(q) ? 1 : 0);
+            const dist = lev(q, cn.slice(0, Math.max(q.length, 3)));
+            return { name, starts, dist, fullDist: lev(q, cn) };
+          })
+          .filter(x => x.starts > 0 || x.dist <= 2 || x.fullDist <= 2)
+          .sort((a, b) => b.starts - a.starts || a.dist - b.dist || a.fullDist - b.fullDist || a.name.localeCompare(b.name))
+          .map(x => x.name);
+      }
+
+      document.getElementById('grid-count').textContent = `${list.length} affiché(s)`;
+      const grid = document.getElementById('champ-grid');
+      grid.innerHTML = list.map(name => {
+        const info = ROSTER[name];
+        const b = dmgBadge(info);
+        const isPickedHere = draftState[activeSlot] === name;
+        const isEnemy = draftState.ENEMY_TOP === name;
+        const isAlly = ['JUNGLE','MID','ADC','SUPPORT'].some(k => draftState[k] === name);
+        let ring = 'border-[var(--border)]';
+        if (isPickedHere) ring = slotObj.isEnemy ? 'border-[var(--error)] ring-2 ring-red-500/40' : 'border-[var(--primary)] ring-2 ring-sky-400/40';
+        else if (isEnemy) ring = 'border-[var(--error)]';
+        else if (isAlly) ring = 'border-[var(--success)]';
+        const exactDot = info.in_top_matchups ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400" title="Score exact dans matchups.json"></span>' : '';
+        return `
+          <button data-champ="${name}" class="champ-square relative overflow-hidden rounded-lg bg-[var(--background)] border ${ring} p-2 flex flex-col items-center justify-between text-center min-h-[76px]">
+            <span class="absolute top-0 left-0 right-0 h-1 ${b.bar}"></span>
+            <div class="w-full flex items-center justify-between text-[10px] mt-0.5">
+              <span class="font-mono ${b.col}">${b.txt}</span>
+              ${exactDot}
+            </div>
+            <div class="text-sm font-extrabold tracking-tight leading-none my-1">${initials(name)}</div>
+            <div class="text-[11px] font-medium leading-tight truncate w-full" title="${name}">${name}</div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.champ-square').forEach(btn => {
+        btn.addEventListener('click', () => {
+          draftState[activeSlot] = btn.dataset.champ;
+          renderSlots();
+          renderGrid();
+          renderRecommendations();
+        });
+      });
+    }
+
+    function computeSynergyJS(champ, allies) {
+      const p = DATA.profiles[champ];
+      const members = [{
+        ad: p.damage_profile.ad, ap: p.damage_profile.ap, true: p.damage_profile.true,
+        frontline: p.stats.frontline, engage: p.stats.engage
+      }];
+      allies.forEach(a => {
+        const r = ROSTER[a];
+        if (r) members.push({ ad: r.ad, ap: r.ap, true: r.true, frontline: r.frontline, engage: r.engage });
+      });
+      const n = members.length;
+      const ad = members.reduce((s, m) => s + m.ad, 0) / n;
+      const ap = members.reduce((s, m) => s + m.ap, 0) / n;
+      const tr = members.reduce((s, m) => s + m.true, 0) / n;
+      let H = 0;
+      [ad, ap, tr].forEach(x => { if (x > 1e-9) H -= x * Math.log2(x); });
+      const normH = H / Math.log2(3);
+      const fl = members.reduce((s, m) => s + m.frontline, 0) / n;
+      const eng = members.reduce((s, m) => s + m.engage, 0) / n;
+      const penalty = ad > 0.82 ? 0.25 : 0;
+      const syn = Math.max(0, Math.min(1, 0.45 * normH + 0.30 * Math.min(1, fl / 5.5) + 0.25 * Math.min(1, eng / 5.5) - penalty));
+      return { syn, ad: Math.round(ad * 100), ap: Math.round(ap * 100), tr: Math.round(tr * 100), normH, fl: fl.toFixed(1), eng: eng.toFixed(1) };
+    }
+
+    function renderRecommendations() {
+      const opponent = draftState.ENEMY_TOP;
+      const allies = [draftState.JUNGLE, draftState.MID, draftState.ADC, draftState.SUPPORT];
+      document.getElementById('shap-vs-label').textContent = `vs ${opponent}`;
+
+      const bayesMap = {};
+      DATA.pillar4_stats_causal.bayesian.champions.forEach(c => bayesMap[c.champion] = c.bayesian_winrate);
+      const patchMap = DATA.pillar5_nlp_explain.patch_nlp.impacts;
+
+      const recs = [];
+      DATA.meta.pool.forEach(champ => {
+        if (champ === opponent) return;
+        const m = DATA.raw_matchups[champ].matchups;
+        let rawScore = m[opponent];
+        let tag = '';
+        if (rawScore === undefined) {
+          if (DATA.imputed_lookup[champ]?.[opponent] !== undefined) {
+            rawScore = DATA.imputed_lookup[champ][opponent];
+            tag = ' (ALS)';
+          } else {
+            // Off-meta enemy top: cold-start heuristic based on enemy damage/archetype
+            const oppR = ROSTER[opponent];
+            rawScore = 3.0;
+            if (champ === 'Malphite' && oppR && oppR.ad >= 0.75) rawScore = 4.0;
+            else if (champ === 'Ornn' && oppR && oppR.frontline <= 3) rawScore = 3.8;
+            tag = ' (Cold-Start)';
+          }
+        }
+        const phiLane = (rawScore - 3) * 11;
+        const phiMastery = ((bayesMap[champ] || 0.5) - 0.5) * 40;
+        const synInfo = computeSynergyJS(champ, allies);
+        const phiSyn = (synInfo.syn - 0.6) * 20;
+        const phiPatch = ((patchMap[champ]?.score) || 0) * 8;
+        const phiMeta = ((DATA.profiles[champ].meta.win_rate) - 0.5) * 150;
+        const total = +(50 + phiLane + phiMastery + phiSyn + phiPatch + phiMeta).toFixed(1);
+        recs.push({
+          champ, rawScore, tag, total, synInfo,
+          phi: { Lane: +phiLane.toFixed(1), Maîtrise: +phiMastery.toFixed(1), Compo: +phiSyn.toFixed(1), Patch: +phiPatch.toFixed(1), Méta: +phiMeta.toFixed(1) }
+        });
+      });
+      recs.sort((a, b) => b.total - a.total);
+
+      document.getElementById('shap-cards').innerHTML = recs.slice(0, 4).map((r, idx) => {
+        const chips = Object.entries(r.phi).map(([k, v]) => {
+          const col = v >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]';
+          return `<span class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] ${col} font-mono">${k} ${v >= 0 ? '+' : ''}${v}</span>`;
+        }).join('');
+        return `
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-mono px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">#${idx + 1}</span>
+                <span class="font-semibold text-sm">${r.champ}</span>
+                <span class="text-xs text-[var(--muted-foreground)]">${r.rawScore}/5${r.tag}</span>
+              </div>
+              <span class="text-sm font-bold text-[var(--primary)] font-mono">${r.total}</span>
+            </div>
+            <div class="flex flex-wrap gap-1 text-[11px]">${chips}</div>
+            <div class="text-[11px] text-[var(--muted-foreground)]">
+              5v5 : AD ${r.synInfo.ad}% / AP ${r.synInfo.ap}% / True ${r.synInfo.tr}% • H=${r.synInfo.normH.toFixed(2)} • Frontline ${r.synInfo.fl}/10
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const top = recs[0];
+      const pc = DATA.profiles[top.champ];
+      const po = DATA.profiles[opponent];
+      const oppRoster = ROSTER[opponent];
+      document.getElementById('scouting-box').innerHTML = `
+        <div class="font-semibold text-[var(--primary)]">Scouting NLG : ${top.champ} vs ${opponent}</div>
+        <div><span class="text-[var(--muted-foreground)]">Power Spike :</span> ${pc.power_spike} vs ${po ? po.power_spike : (oppRoster.archetype + ' (Early ' + oppRoster.early + '/Late ' + oppRoster.late + ')')}</div>
+        <div><span class="text-[var(--muted-foreground)]">Item clé :</span> ${po ? po.counter_item : (oppRoster.ap >= 0.65 ? 'Résistance Magique / Mercury' : 'Plated Steelcaps / Armure')}</div>
+        <div class="text-[var(--muted-foreground)]">${top.synInfo.ad > 80 ? '⚠️ Alerte Full AD (>80%) : privilégie un pick AP (Malphite, Mordekaiser, Ornn).' : '✅ Compo 5v5 équilibrée en dégâts & frontline.'}</div>
+      `;
+    }
+
+    document.getElementById('grid-search').addEventListener('input', renderGrid);
+    renderSlots();
+    renderRolePills();
+    renderGrid();
+    renderRecommendations();
+
+    // --- Tab 2: Game Theory ---
+    const nash = DATA.pillar1_game_theory.nash;
+    document.getElementById('nash-meta').textContent = `Valeur du jeu = ${nash.game_value} • Gap d'exploitabilité = ${nash.exploitability_gap} (${nash.iterations} itérations)`;
+    document.getElementById('nash-bars').innerHTML = Object.entries(nash.mixed_strategy).map(([c, p]) => `
+      <div class="flex items-center gap-2 text-xs">
+        <span class="w-24 truncate">${c}</span>
+        <div class="flex-1 h-3 rounded bg-[var(--background)] overflow-hidden">
+          <div class="h-full bg-[var(--primary)]" style="width:${Math.min(100, p * 100)}%"></div>
+        </div>
+        <span class="w-14 text-right font-mono">${(p * 100).toFixed(1)}%</span>
+      </div>
+    `).join('');
+
+    const optPool = DATA.pillar1_game_theory.optimal_pool_3;
+    document.getElementById('pool-opt-box').innerHTML = `
+      <div class="font-semibold text-[var(--success)]">Pool Minimal Optimal (Set Cover, k=3) : ${optPool.optimal_pool.join(' + ')}</div>
+      <div>Couverture méta (score &ge;4/5) : <b>${optPool.meta_coverage_pct}%</b> (${optPool.opponents_countered}/${optPool.total_opponents} adversaires)</div>
+      <div>Winrate moyen espéré : <b>${(optPool.expected_winrate * 100).toFixed(2)}%</b> • Pire score : ${optPool.worst_case_score}/5</div>
+    `;
+    const ab = DATA.pillar1_game_theory.alpha_beta_draft;
+    document.getElementById('alphabeta-box').innerHTML = `
+      <div class="font-semibold text-[var(--accent)]">Solveur Minimax Alpha-Beta (Blue vs Red)</div>
+      <div>${ab.optimal_sequence.map(s => `<span class="font-mono">${s.side} ${s.action.toUpperCase()} ${s.champion}</span>`).join(' &rarr; ')}</div>
+      <div class="text-[var(--muted-foreground)]">Nœuds évalués : ${ab.nodes_evaluated} • Coupes Alpha-Beta : ${ab.alpha_beta_prunes} • Valeur Blue : ${ab.optimal_blue_value}</div>
+    `;
+    document.getElementById('blind-table').innerHTML = DATA.pillar1_game_theory.blind_picks.map(r => `
+      <tr>
+        <td class="py-1.5 font-medium">${r.champion}</td>
+        <td class="font-mono text-[var(--primary)]">${r.blind_pick_index}</td>
+        <td class="font-mono">${r.expected_score}</td>
+        <td class="font-mono">${r.wald_min}/5</td>
+        <td class="font-mono">${r.savage_max_regret}</td>
+        <td class="font-mono">${(r.hard_matchup_risk * 100).toFixed(1)}%</td>
+      </tr>
+    `).join('');
+    document.getElementById('ban-table').innerHTML = DATA.pillar1_game_theory.optimal_bans.map(r => `
+      <tr>
+        <td class="py-1.5 font-medium">${r.ban_target}</td>
+        <td class="font-mono text-[var(--success)]">+${r.expected_wr_gain_pct}%</td>
+        <td class="font-mono">${r.meta_pick_rate_pct}%</td>
+        <td>${r.best_pool_answer} (${r.best_pool_score}/5)</td>
+      </tr>
+    `).join('');
+
+    // --- Tab 3: Heatmap & RecSys ---
+    const als = DATA.pillar2_recommender.matrix_factorization;
+    document.getElementById('als-badge').textContent = `ALS k=${als.n_factors} • RMSE=${als.train_rmse} • ${als.missing_entries_predicted} imputations`;
+    function scoreBg(s) {
+      if (s >= 4.5) return 'background:rgba(34,197,94,0.35);';
+      if (s >= 3.5) return 'background:rgba(56,189,248,0.28);';
+      if (s >= 2.5) return 'background:rgba(156,163,175,0.20);';
+      if (s >= 1.5) return 'background:rgba(245,158,11,0.30);';
+      return 'background:rgba(239,68,68,0.35);';
+    }
+    const oppsShow = DATA.meta.opponents.slice(0, 20);
+    let hHtml = '<thead><tr><th class="p-1 text-left">Pool \ Adv</th>' + oppsShow.map(o => `<th class="p-1 text-center">${o.slice(0, 4)}</th>`).join('') + '</tr></thead><tbody>';
+    DATA.meta.pool.forEach(c => {
+      hHtml += `<tr><td class="p-1 font-medium whitespace-nowrap">${c}</td>`;
+      oppsShow.forEach(o => {
+        if (c === o) { hHtml += '<td class="p-0.5 text-center text-[var(--muted-foreground)]">—</td>'; return; }
+        const exact = DATA.raw_matchups[c].matchups[o];
+        if (exact !== undefined) {
+          hHtml += `<td class="p-0.5"><span class="heat-cell" style="${scoreBg(exact)}">${exact}</span></td>`;
+        } else {
+          const pred = DATA.imputed_lookup[c]?.[o] || 3.0;
+          hHtml += `<td class="p-0.5"><span class="heat-cell border border-dashed border-[var(--primary)]" style="${scoreBg(pred)}" title="Prédit par ALS">${pred.toFixed(1)}*</span></td>`;
+        }
+      });
+      hHtml += '</tr>';
+    });
+    hHtml += '</tbody>';
+    document.getElementById('heatmap-table').innerHTML = hHtml;
+
+    document.getElementById('bt-list').innerHTML = DATA.pillar2_recommender.bradley_terry.map(r =>
+      `<div class="flex justify-between"><span>${r.champion}</span><span class="font-mono">Elo ${r.elo_equivalent} (s=${r.bt_strength})</span></div>`
+    ).join('');
+    document.getElementById('glicko-list').innerHTML = DATA.pillar2_recommender.glicko2.map(r =>
+      `<div class="flex justify-between"><span>${r.champion} (${r.games_played}g)</span><span class="font-mono">${r.glicko2_rating} &plusmn; ${r.rating_deviation_rd}</span></div>`
+    ).join('');
+    document.getElementById('bandit-list').innerHTML = DATA.pillar2_recommender.bandit_darius.arms.slice(0, 6).map(a =>
+      `<div class="flex justify-between"><span>${a.champion}</span><span class="font-mono">UCB=${a.ucb1_score} | TS=${a.thompson_sample}</span></div>`
+    ).join('');
+
+    // --- Tab 4: Counter Graph SVG ---
+    (function renderGraph() {
+      const svg = document.getElementById('counter-svg');
+      const pool = DATA.meta.pool;
+      const cx = 230, cy = 180, rad = 130;
+      const pos = {};
+      pool.forEach((c, i) => {
+        const ang = (2 * Math.PI * i) / pool.length - Math.PI / 2;
+        pos[c] = { x: cx + rad * Math.cos(ang), y: cy + rad * Math.sin(ang) };
+      });
+      let out = `<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--primary)"/></marker></defs>`;
+      DATA.pillar3_graph.pool_edges.forEach(e => {
+        const p1 = pos[e.source], p2 = pos[e.target];
+        if (!p1 || !p2) return;
+        const dx = p2.x - p1.x, dy = p2.y - p1.y, d = Math.hypot(dx, dy) || 1;
+        out += `<line x1="${p1.x + (dx/d)*28}" y1="${p1.y + (dy/d)*28}" x2="${p2.x - (dx/d)*30}" y2="${p2.y - (dy/d)*30}" stroke="var(--primary)" stroke-opacity="${e.weight >= 2 ? 0.9 : 0.45}" stroke-width="${e.weight >= 2 ? 2.2 : 1.2}" marker-end="url(#arr)"/>`;
+      });
+      pool.forEach(c => {
+        const p = pos[c];
+        out += `<circle cx="${p.x}" cy="${p.y}" r="26" fill="var(--card)" stroke="var(--primary)" stroke-width="1.5"/>`;
+        out += `<text x="${p.x}" y="${p.y + 4}" text-anchor="middle" font-size="12" fill="var(--foreground)">${c.slice(0, 7)}</text>`;
+      });
+      svg.innerHTML = out;
+    })();
+
+    document.getElementById('pagerank-list').innerHTML = DATA.pillar3_graph.pagerank.slice(0, 8).map((r, i) =>
+      `<div class="flex justify-between"><span>#${i + 1} ${r.champion}</span><span class="font-mono">PR=${r.pagerank_dominance} (counters: ${r.out_counters})</span></div>`
+    ).join('');
+    const cyc = DATA.pillar3_graph.rps_cycles;
+    const comm = DATA.pillar3_graph.communities;
+    document.getElementById('cycles-box').innerHTML = `
+      <div><b>${cyc.total_3_cycles}</b> cycles Pierre-Feuille-Ciseaux • Modularité Q = <b>${comm.modularity_q}</b> (${comm.community_count} communautés)</div>
+      ${cyc.top_cycles.slice(0, 4).map(c => `<div class="font-mono text-[var(--primary)]">${c.cycle.join(' &rarr; ')} (force ${c.strength})</div>`).join('')}
+    `;
+
+    // --- Tab 5: Bayesian, Causal, Monte Carlo, Tilt ---
+    function runLiveMC() {
+      const wr = parseFloat(document.getElementById('mc-wr').value) / 100;
+      const games = parseInt(document.getElementById('mc-games').value, 10);
+      document.getElementById('mc-wr-val').textContent = (wr * 100).toFixed(1) + '%';
+      document.getElementById('mc-games-val').textContent = games;
+      let hit = 0, finals = [];
+      const sims = 600;
+      for (let s = 0; s < sims; s++) {
+        let lp = 1200, reached = false;
+        for (let g = 0; g < games; g++) {
+          lp = Math.random() < wr ? lp + 22 : Math.max(0, lp - 20);
+          if (lp >= 1600) reached = true;
+        }
+        if (reached) hit++;
+        finals.push(lp);
+      }
+      finals.sort((a, b) => a - b);
+      document.getElementById('mc-live-out').innerHTML = `
+        Probabilité +400 LP (1200 &rarr; 1600) : <b class="text-[var(--success)]">${((hit / sims) * 100).toFixed(1)}%</b> •
+        Médiane : <b>${finals[Math.floor(sims * 0.5)]} LP</b> (P10: ${finals[Math.floor(sims * 0.1)]} / P90: ${finals[Math.floor(sims * 0.9)]})
+      `;
+    }
+    document.getElementById('mc-wr').addEventListener('input', runLiveMC);
+    document.getElementById('mc-games').addEventListener('input', runLiveMC);
+    runLiveMC();
+
+    document.getElementById('mc-presets').innerHTML = Object.entries(DATA.pillar4_stats_causal.monte_carlo.strategies).map(([k, v]) =>
+      `<div class="flex justify-between"><span>${k} (WR ${(v.assumed_winrate * 100).toFixed(1)}%)</span><span class="font-mono">P(cible)=${v.prob_reach_target_pct}% • Méd=${v.median_final_lp} LP</span></div>`
+    ).join('');
+
+    const causal = DATA.pillar4_stats_causal.causal;
+    document.getElementById('causal-box').innerHTML = `
+      <div class="font-semibold text-[var(--primary)]">Inférence Causale (Propensity Stratification)</div>
+      <div>Différence naïve : <b>${(causal.naive_difference * 100).toFixed(2)}%</b> • Effet Causal Net (ATE) : <b class="text-[var(--success)]">${(causal.causal_ate_counterpick * 100).toFixed(2)}%</b></div>
+      <div class="text-[var(--muted-foreground)]">${causal.interpretation}</div>
+    `;
+    const tilt = DATA.pillar4_stats_causal.tilt;
+    document.getElementById('tilt-box').innerHTML = `
+      <div class="font-semibold text-[var(--warning)]">Chaîne de Markov &amp; Tilt (Wald-Wolfowitz Z=${tilt.wald_wolfowitz_z})</div>
+      <div>P(Win|Win)=${(tilt.markov_p_win_after_win * 100).toFixed(1)}% • P(Win|2 Losses)=${(tilt.markov_p_win_after_2_losses * 100).toFixed(1)}% (Drop: ${tilt.tilt_drop_pct} pts)</div>
+      <div class="text-[var(--muted-foreground)]">${tilt.advice}</div>
+    `;
+    const sprt = DATA.pillar4_stats_causal.sprt;
+    document.getElementById('sprt-box').innerHTML = `
+      <div class="font-semibold">Test A/B Séquentiel (Wald SPRT)</div>
+      <div>LLR=${sprt.log_likelihood_ratio} • Bayes Factor BF10=${sprt.bayes_factor_bf10} • Décision : <b>${sprt.decision}</b></div>
+    `;
+    document.getElementById('bayes-table').innerHTML = DATA.pillar4_stats_causal.bayesian.champions.map(c => `
+      <tr>
+        <td class="py-1.5 font-medium">${c.champion}</td>
+        <td class="font-mono">${c.games}</td>
+        <td class="font-mono">${(c.raw_winrate * 100).toFixed(1)}%</td>
+        <td class="font-mono font-semibold text-[var(--primary)]">${(c.bayesian_winrate * 100).toFixed(1)}%</td>
+        <td class="font-mono">${c.shrinkage_delta >= 0 ? '+' : ''}${(c.shrinkage_delta * 100).toFixed(1)}%</td>
+        <td class="font-mono">[${(c.ci_95_low * 100).toFixed(1)}% ; ${(c.ci_95_high * 100).toFixed(1)}%]</td>
+      </tr>
+    `).join('');
+
+    // --- Tab 6: Patch NLP & Drift ---
+    document.getElementById('patch-list').innerHTML = DATA.pillar5_nlp_explain.patch_nlp.ranked_impacts.map(p => {
+      const badge = p.verdict === 'BUFF' ? 'text-[var(--success)]' : (p.verdict === 'NERF' ? 'text-[var(--error)]' : 'text-[var(--warning)]');
+      return `
+        <div class="flex items-center justify-between p-2 rounded bg-[var(--background)] border border-[var(--border)]">
+          <div><b>${p.champion}</b> <span class="text-[var(--muted-foreground)]">(${p.changes.length} changements)</span></div>
+          <div class="font-mono ${badge}">${p.verdict} (${p.score >= 0 ? '+' : ''}${p.score})</div>
+        </div>
+      `;
+    }).join('');
+    const drift = DATA.pillar6_engineering.meta_drift;
+    const riot = DATA.pillar6_engineering.riot_client_status;
+    document.getElementById('drift-box').innerHTML = `
+      <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+        <div>Transition : <b>${drift.patch_transition}</b> • Statut : <b>${drift.drift_severity}</b></div>
+        <div class="font-mono">JSD = ${drift.jensen_shannon_divergence} • PSI = ${drift.population_stability_index_psi}</div>
+      </div>
+      <div class="space-y-1">
+        ${drift.pool_alerts.map(a => `<div class="p-2 rounded border border-[var(--error)] text-[var(--error)]">${a}</div>`).join('')}
+      </div>
+      <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+        <div class="font-semibold">Architecture de connexion aux vraies données</div>
+        <div class="text-[var(--muted-foreground)]">• Catalogue 169 champions : Data Dragon (<code>ddragon.leagueoflegends.com</code>, gratuit sans clé).</div>
+        <div class="text-[var(--muted-foreground)]">• Tes vraies games &amp; maîtrises : Riot API <code>match-v5</code> + <code>champion-mastery-v4</code> (via variable <code>RIOT_API_KEY</code>) ou logging SQLite local.</div>
+        <div class="text-[var(--muted-foreground)]">• Statut actuel : <b>${riot.source}</b> (patch ${riot.patch}).</div>
+      </div>
+    `;
+  </script>
+</body>
+</html>

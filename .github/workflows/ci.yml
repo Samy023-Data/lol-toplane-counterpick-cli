@@ -1,0 +1,27 @@
+name: LoL Draft Intelligence CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run full unit test suite (36 tests covering all 30 modules)
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Smoke test CLI & generate interactive dashboard
+        run: |
+          python3 counterpick.py Darius --top 3
+          python3 lol_intel.py --demo-all
+          test -s reports/lol_draft_dashboard.html

@@ -5,4 +5,10 @@ venv/
 .idea/
 .vscode/
 .DS_Store
-Thumbs.db
+data/.cache_riot/
+data/synced_match_history.json
+.env
+.env*
+*.db
+*.sqlite3
+.env-riotkeys.txt

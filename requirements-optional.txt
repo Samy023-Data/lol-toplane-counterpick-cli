@@ -1,0 +1,4 @@
+# Le cœur des 30 modules fonctionne en Python 3.10+ pur (stdlib uniquement).
+# Dépendances optionnelles uniquement pour un déploiement ASGI FastAPI :
+fastapi>=0.111.0
+uvicorn>=0.30.0

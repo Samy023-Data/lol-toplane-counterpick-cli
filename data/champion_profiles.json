@@ -1,0 +1,1562 @@
+{
+  "Aatrox": {
+    "archetype": "Juggernaut",
+    "damage_profile": {
+      "ad": 0.95,
+      "ap": 0.05,
+      "true": 0.0
+    },
+    "range": 175,
+    "stats": {
+      "cc": 7,
+      "mobility": 5,
+      "sustain": 9,
+      "frontline": 7,
+      "engage": 6,
+      "waveclear": 7,
+      "early": 7,
+      "mid": 9,
+      "late": 6
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.04916,
+      "pick_rate": 0.05327,
+      "ban_rate": 0.14,
+      "win_rate_prev": 0.502,
+      "win_rate": 0.514
+    },
+    "power_spike": "Lv 4-9 / Eclipse",
+    "counter_item": "Anti-Heal (Bramble/Executioner)",
+    "tags": [
+      "drain-tank",
+      "teamfight",
+      "ad",
+      "skillshot",
+      "midgame"
+    ],
+    "in_player_pool": false
+  },
+  "Camille": {
+    "archetype": "Diver",
+    "damage_profile": {
+      "ad": 0.55,
+      "ap": 0.05,
+      "true": 0.4
+    },
+    "range": 125,
+    "stats": {
+      "cc": 6,
+      "mobility": 9,
+      "sustain": 5,
+      "frontline": 4,
+      "engage": 8,
+      "waveclear": 4,
+      "early": 5,
+      "mid": 8,
+      "late": 9
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.02905,
+      "pick_rate": 0.03552,
+      "ban_rate": 0.07,
+      "win_rate_prev": 0.504,
+      "win_rate": 0.518
+    },
+    "power_spike": "Trinity Force / Lv 11",
+    "counter_item": "Plated Steelcaps / Armor",
+    "tags": [
+      "splitpush",
+      "lockdown",
+      "true-damage",
+      "mobile",
+      "scaling"
+    ],
+    "in_player_pool": false
+  },
+  "ChoGath": {
+    "archetype": "Tank",
+    "damage_profile": {
+      "ad": 0.15,
+      "ap": 0.6,
+      "true": 0.25
+    },
+    "range": 125,
+    "stats": {
+      "cc": 8,
+      "mobility": 2,
+      "sustain": 7,
+      "frontline": 9,
+      "engage": 5,
+      "waveclear": 7,
+      "early": 5,
+      "mid": 7,
+      "late": 9
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.0162,
+      "pick_rate": 0.0172,
+      "ban_rate": 0.02,
+      "win_rate_prev": 0.506,
+      "win_rate": 0.508
+    },
+    "power_spike": "Lv 6 / Heartsteel",
+    "counter_item": "% Max HP (BoRK / Liandry)",
+    "tags": [
+      "tank",
+      "scaling",
+      "silence",
+      "objective-control",
+      "ap"
+    ],
+    "in_player_pool": false
+  },
+  "Darius": {
+    "archetype": "Juggernaut",
+    "damage_profile": {
+      "ad": 0.78,
+      "ap": 0.0,
+      "true": 0.22
+    },
+    "range": 175,
+    "stats": {
+      "cc": 6,
+      "mobility": 3,
+      "sustain": 7,
+      "frontline": 7,
+      "engage": 4,
+      "waveclear": 6,
+      "early": 9,
+      "mid": 8,
+      "late": 5
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.04246,
+      "pick_rate": 0.04661,
+      "ban_rate": 0.19,
+      "win_rate_prev": 0.501,
+      "win_rate": 0.512
+    },
+    "power_spike": "Lv 1-3 / Stridebreaker",
+    "counter_item": "Plated Steelcaps / Slow Resist",
+    "tags": [
+      "lane-bully",
+      "bleed",
+      "reset",
+      "ad",
+      "immobile"
+    ],
+    "in_player_pool": true
+  },
+  "Dr Mundo": {
+    "archetype": "Juggernaut",
+    "damage_profile": {
+      "ad": 0.6,
+      "ap": 0.4,
+      "true": 0.0
+    },
+    "range": 125,
+    "stats": {
+      "cc": 3,
+      "mobility": 4,
+      "sustain": 10,
+      "frontline": 9,
+      "engage": 3,
+      "waveclear": 6,
+      "early": 4,
+      "mid": 7,
+      "late": 9
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.02458,
+      "pick_rate": 0.02331,
+      "ban_rate": 0.06,
+      "win_rate_prev": 0.511,
+      "win_rate": 0.509
+    },
+    "power_spike": "Lv 11 / Warmog",
+    "counter_item": "Anti-Heal + % HP Damage",
+    "tags": [
+      "tank",
+      "regen",
+      "scaling",
+      "cc-immune",
+      "splitpush"
+    ],
+    "in_player_pool": false
+  },
+  "Fiora": {
+    "archetype": "Skirmisher",
+    "damage_profile": {
+      "ad": 0.55,
+      "ap": 0.0,
+      "true": 0.45
+    },
+    "range": 150,
+    "stats": {
+      "cc": 3,
+      "mobility": 9,
+      "sustain": 7,
+      "frontline": 3,
+      "engage": 2,
+      "waveclear": 5,
+      "early": 7,
+      "mid": 8,
+      "late": 10
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.03017,
+      "pick_rate": 0.02886,
+      "ban_rate": 0.11,
+      "win_rate_prev": 0.507,
+      "win_rate": 0.505
+    },
+    "power_spike": "Ravenous Hydra / Lv 13",
+    "counter_item": "Bramble Vest / Wall Hug",
+    "tags": [
+      "duelist",
+      "splitpush",
+      "true-damage",
+      "parry",
+      "scaling"
+    ],
+    "in_player_pool": false
+  },
+  "Gangplank": {
+    "archetype": "Specialist",
+    "damage_profile": {
+      "ad": 0.72,
+      "ap": 0.08,
+      "true": 0.2
+    },
+    "range": 125,
+    "stats": {
+      "cc": 4,
+      "mobility": 5,
+      "sustain": 6,
+      "frontline": 3,
+      "engage": 3,
+      "waveclear": 9,
+      "early": 6,
+      "mid": 8,
+      "late": 9
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.02011,
+      "pick_rate": 0.01831,
+      "ban_rate": 0.04,
+      "win_rate_prev": 0.491,
+      "win_rate": 0.488
+    },
+    "power_spike": "Lv 13 Barrels / Essence Reaver",
+    "counter_item": "Armor / Contest Barrels",
+    "tags": [
+      "poke",
+      "global-ult",
+      "scaling",
+      "crit",
+      "aoe"
+    ],
+    "in_player_pool": false
+  },
+  "Garen": {
+    "archetype": "Juggernaut",
+    "damage_profile": {
+      "ad": 0.75,
+      "ap": 0.0,
+      "true": 0.25
+    },
+    "range": 175,
+    "stats": {
+      "cc": 4,
+      "mobility": 6,
+      "sustain": 8,
+      "frontline": 7,
+      "engage": 4,
+      "waveclear": 8,
+      "early": 6,
+      "mid": 8,
+      "late": 7
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.04134,
+      "pick_rate": 0.03385,
+      "ban_rate": 0.08,
+      "win_rate_prev": 0.514,
+      "win_rate": 0.501
+    },
+    "power_spike": "Lv 6 / Stridebreaker",
+    "counter_item": "Sterak / Shield / Armor",
+    "tags": [
+      "juggernaut",
+      "silence",
+      "execute",
+      "splitpush",
+      "sustain"
+    ],
+    "in_player_pool": true
+  },
+  "Gnar": {
+    "archetype": "Specialist",
+    "damage_profile": {
+      "ad": 0.85,
+      "ap": 0.15,
+      "true": 0.0
+    },
+    "range": 450,
+    "stats": {
+      "cc": 8,
+      "mobility": 7,
+      "sustain": 4,
+      "frontline": 6,
+      "engage": 9,
+      "waveclear": 6,
+      "early": 7,
+      "mid": 8,
+      "late": 7
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.02514,
+      "pick_rate": 0.02608,
+      "ban_rate": 0.03,
+      "win_rate_prev": 0.496,
+      "win_rate": 0.499
+    },
+    "power_spike": "Mega Gnar Lv 6 / Black Cleaver",
+    "counter_item": "Plated Steelcaps / Gap Closer",
+    "tags": [
+      "ranged",
+      "kite",
+      "teamfight",
+      "engage",
+      "hybrid"
+    ],
+    "in_player_pool": false
+  },
+  "Gragas": {
+    "archetype": "Vanguard",
+    "damage_profile": {
+      "ad": 0.1,
+      "ap": 0.9,
+      "true": 0.0
+    },
+    "range": 125,
+    "stats": {
+      "cc": 8,
+      "mobility": 6,
+      "sustain": 8,
+      "frontline": 7,
+      "engage": 8,
+      "waveclear": 8,
+      "early": 6,
+      "mid": 8,
+      "late": 7
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.02123,
+      "pick_rate": 0.02275,
+      "ban_rate": 0.04,
+      "win_rate_prev": 0.502,
+      "win_rate": 0.506
+    },
+    "power_spike": "Lost Chapter / Lv 6",
+    "counter_item": "Mercury Treads / Tenacity",
+    "tags": [
+      "ap",
+      "disengage",
+      "sustain",
+      "teamfight",
+      "flex"
+    ],
+    "in_player_pool": false
+  },
+  "Gwen": {
+    "archetype": "Skirmisher",
+    "damage_profile": {
+      "ad": 0.1,
+      "ap": 0.65,
+      "true": 0.25
+    },
+    "range": 150,
+    "stats": {
+      "cc": 2,
+      "mobility": 7,
+      "sustain": 7,
+      "frontline": 4,
+      "engage": 3,
+      "waveclear": 7,
+      "early": 5,
+      "mid": 8,
+      "late": 10
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.02291,
+      "pick_rate": 0.02386,
+      "ban_rate": 0.05,
+      "win_rate_prev": 0.498,
+      "win_rate": 0.501
+    },
+    "power_spike": "Nashor + Riftmaker / Lv 11",
+    "counter_item": "MR / Burst before W",
+    "tags": [
+      "ap",
+      "tank-shredder",
+      "true-damage",
+      "scaling",
+      "splitpush"
+    ],
+    "in_player_pool": false
+  },
+  "Illaoi": {
+    "archetype": "Juggernaut",
+    "damage_profile": {
+      "ad": 0.95,
+      "ap": 0.05,
+      "true": 0.0
+    },
+    "range": 125,
+    "stats": {
+      "cc": 2,
+      "mobility": 2,
+      "sustain": 8,
+      "frontline": 7,
+      "engage": 2,
+      "waveclear": 8,
+      "early": 7,
+      "mid": 9,
+      "late": 5
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.02067,
+      "pick_rate": 0.01942,
+      "ban_rate": 0.11,
+      "win_rate_prev": 0.505,
+      "win_rate": 0.503
+    },
+    "power_spike": "Lv 6 / Black Cleaver",
+    "counter_item": "Anti-Heal / Dodge E / Disengage",
+    "tags": [
+      "lane-bully",
+      "splitpush",
+      "1v2",
+      "immobile",
+      "ad"
+    ],
+    "in_player_pool": false
+  },
+  "Irelia": {
+    "archetype": "Diver",
+    "damage_profile": {
+      "ad": 0.7,
+      "ap": 0.3,
+      "true": 0.0
+    },
+    "range": 200,
+    "stats": {
+      "cc": 6,
+      "mobility": 10,
+      "sustain": 7,
+      "frontline": 4,
+      "engage": 7,
+      "waveclear": 8,
+      "early": 8,
+      "mid": 8,
+      "late": 6
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.02737,
+      "pick_rate": 0.02664,
+      "ban_rate": 0.1,
+      "win_rate_prev": 0.497,
+      "win_rate": 0.496
+    },
+    "power_spike": "Blade of the Ruined King",
+    "counter_item": "Bramble Vest / Frozen Heart",
+    "tags": [
+      "mobile",
+      "all-in",
+      "diver",
+      "snowball",
+      "wave-control"
+    ],
+    "in_player_pool": false
+  },
+  "Jax": {
+    "archetype": "Skirmisher",
+    "damage_profile": {
+      "ad": 0.65,
+      "ap": 0.35,
+      "true": 0.0
+    },
+    "range": 125,
+    "stats": {
+      "cc": 6,
+      "mobility": 8,
+      "sustain": 4,
+      "frontline": 6,
+      "engage": 6,
+      "waveclear": 6,
+      "early": 6,
+      "mid": 9,
+      "late": 10
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.04022,
+      "pick_rate": 0.03219,
+      "ban_rate": 0.15,
+      "win_rate_prev": 0.513,
+      "win_rate": 0.498
+    },
+    "power_spike": "Trinity Force / Lv 11",
+    "counter_item": "Armor + Ability Damage",
+    "tags": [
+      "duelist",
+      "splitpush",
+      "scaling",
+      "dodge",
+      "hybrid"
+    ],
+    "in_player_pool": true
+  },
+  "Jayce": {
+    "archetype": "Artillery",
+    "damage_profile": {
+      "ad": 0.9,
+      "ap": 0.1,
+      "true": 0.0
+    },
+    "range": 500,
+    "stats": {
+      "cc": 4,
+      "mobility": 6,
+      "sustain": 3,
+      "frontline": 2,
+      "engage": 3,
+      "waveclear": 8,
+      "early": 9,
+      "mid": 8,
+      "late": 5
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.01955,
+      "pick_rate": 0.02053,
+      "ban_rate": 0.02,
+      "win_rate_prev": 0.489,
+      "win_rate": 0.493
+    },
+    "power_spike": "Lv 3 / Eclipse + Muramana",
+    "counter_item": "Plated Steelcaps / Hard Engage",
+    "tags": [
+      "ranged",
+      "poke",
+      "lane-bully",
+      "ad",
+      "snowball"
+    ],
+    "in_player_pool": false
+  },
+  "KSante": {
+    "archetype": "Warden",
+    "damage_profile": {
+      "ad": 0.75,
+      "ap": 0.05,
+      "true": 0.2
+    },
+    "range": 175,
+    "stats": {
+      "cc": 9,
+      "mobility": 7,
+      "sustain": 5,
+      "frontline": 9,
+      "engage": 8,
+      "waveclear": 6,
+      "early": 5,
+      "mid": 8,
+      "late": 8
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.02682,
+      "pick_rate": 0.0283,
+      "ban_rate": 0.09,
+      "win_rate_prev": 0.487,
+      "win_rate": 0.492
+    },
+    "power_spike": "Iceborn Gauntlet / Lv 6",
+    "counter_item": "% Armor Pen / True Damage",
+    "tags": [
+      "tank",
+      "warden",
+      "outplay",
+      "teamfight",
+      "cc"
+    ],
+    "in_player_pool": false
+  },
+  "Kayle": {
+    "archetype": "Specialist",
+    "damage_profile": {
+      "ad": 0.3,
+      "ap": 0.7,
+      "true": 0.0
+    },
+    "range": 525,
+    "stats": {
+      "cc": 2,
+      "mobility": 5,
+      "sustain": 6,
+      "frontline": 2,
+      "engage": 2,
+      "waveclear": 7,
+      "early": 2,
+      "mid": 6,
+      "late": 10
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.01788,
+      "pick_rate": 0.01887,
+      "ban_rate": 0.03,
+      "win_rate_prev": 0.512,
+      "win_rate": 0.514
+    },
+    "power_spike": "Lv 11 & Lv 16",
+    "counter_item": "Freeze Wave Early / Dive",
+    "tags": [
+      "hypercarry",
+      "ranged",
+      "ap",
+      "scaling",
+      "utility"
+    ],
+    "in_player_pool": false
+  },
+  "Kled": {
+    "archetype": "Diver",
+    "damage_profile": {
+      "ad": 0.95,
+      "ap": 0.05,
+      "true": 0.0
+    },
+    "range": 125,
+    "stats": {
+      "cc": 5,
+      "mobility": 8,
+      "sustain": 4,
+      "frontline": 6,
+      "engage": 9,
+      "waveclear": 6,
+      "early": 9,
+      "mid": 8,
+      "late": 4
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.01341,
+      "pick_rate": 0.01276,
+      "ban_rate": 0.02,
+      "win_rate_prev": 0.511,
+      "win_rate": 0.509
+    },
+    "power_spike": "Lv 3 / Profane Hydra",
+    "counter_item": "Plated Steelcaps / Burst Dismount",
+    "tags": [
+      "all-in",
+      "engage",
+      "roam",
+      "ad",
+      "snowball"
+    ],
+    "in_player_pool": false
+  },
+  "Malphite": {
+    "archetype": "Vanguard",
+    "damage_profile": {
+      "ad": 0.15,
+      "ap": 0.85,
+      "true": 0.0
+    },
+    "range": 125,
+    "stats": {
+      "cc": 9,
+      "mobility": 4,
+      "sustain": 3,
+      "frontline": 10,
+      "engage": 10,
+      "waveclear": 6,
+      "early": 5,
+      "mid": 8,
+      "late": 8
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.03128,
+      "pick_rate": 0.03774,
+      "ban_rate": 0.09,
+      "win_rate_prev": 0.508,
+      "win_rate": 0.521
+    },
+    "power_spike": "Lv 6 / Sunfire + Thornmail",
+    "counter_item": "AP Damage / Magic Pen",
+    "tags": [
+      "tank",
+      "anti-ad",
+      "engage",
+      "teamfight",
+      "ap"
+    ],
+    "in_player_pool": true
+  },
+  "Mordekaiser": {
+    "archetype": "Juggernaut",
+    "damage_profile": {
+      "ad": 0.15,
+      "ap": 0.85,
+      "true": 0.0
+    },
+    "range": 175,
+    "stats": {
+      "cc": 5,
+      "mobility": 2,
+      "sustain": 7,
+      "frontline": 8,
+      "engage": 4,
+      "waveclear": 7,
+      "early": 6,
+      "mid": 9,
+      "late": 7
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.03855,
+      "pick_rate": 0.04384,
+      "ban_rate": 0.12,
+      "win_rate_prev": 0.504,
+      "win_rate": 0.517
+    },
+    "power_spike": "Lv 6 / Rylai + Riftmaker",
+    "counter_item": "MR / QSS / Kiting",
+    "tags": [
+      "ap",
+      "juggernaut",
+      "1v1-realm",
+      "sustain",
+      "immobile"
+    ],
+    "in_player_pool": true
+  },
+  "Nasus": {
+    "archetype": "Juggernaut",
+    "damage_profile": {
+      "ad": 0.8,
+      "ap": 0.2,
+      "true": 0.0
+    },
+    "range": 125,
+    "stats": {
+      "cc": 5,
+      "mobility": 2,
+      "sustain": 9,
+      "frontline": 8,
+      "engage": 3,
+      "waveclear": 5,
+      "early": 3,
+      "mid": 9,
+      "late": 8
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.02346,
+      "pick_rate": 0.0222,
+      "ban_rate": 0.06,
+      "win_rate_prev": 0.506,
+      "win_rate": 0.504
+    },
+    "power_spike": "Lv 6 + Sheen / 250 Stacks",
+    "counter_item": "Slow Resist / Early Freeze",
+    "tags": [
+      "scaling",
+      "sustain",
+      "splitpush",
+      "wither",
+      "immobile"
+    ],
+    "in_player_pool": false
+  },
+  "Olaf": {
+    "archetype": "Diver",
+    "damage_profile": {
+      "ad": 0.7,
+      "ap": 0.0,
+      "true": 0.3
+    },
+    "range": 125,
+    "stats": {
+      "cc": 4,
+      "mobility": 5,
+      "sustain": 8,
+      "frontline": 6,
+      "engage": 6,
+      "waveclear": 7,
+      "early": 9,
+      "mid": 8,
+      "late": 4
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.01732,
+      "pick_rate": 0.01332,
+      "ban_rate": 0.04,
+      "win_rate_prev": 0.512,
+      "win_rate": 0.494
+    },
+    "power_spike": "Lv 1-6 / Stridebreaker",
+    "counter_item": "Anti-Heal / Dash over Wall",
+    "tags": [
+      "lane-bully",
+      "cc-immune",
+      "true-damage",
+      "all-in",
+      "snowball"
+    ],
+    "in_player_pool": true
+  },
+  "Ornn": {
+    "archetype": "Vanguard",
+    "damage_profile": {
+      "ad": 0.35,
+      "ap": 0.65,
+      "true": 0.0
+    },
+    "range": 175,
+    "stats": {
+      "cc": 9,
+      "mobility": 4,
+      "sustain": 5,
+      "frontline": 10,
+      "engage": 9,
+      "waveclear": 7,
+      "early": 6,
+      "mid": 8,
+      "late": 9
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.02402,
+      "pick_rate": 0.02886,
+      "ban_rate": 0.03,
+      "win_rate_prev": 0.507,
+      "win_rate": 0.518
+    },
+    "power_spike": "Lv 6 / Lv 13 Masterwork",
+    "counter_item": "% HP Damage / Interrupt E",
+    "tags": [
+      "tank",
+      "engage",
+      "scaling",
+      "teamfight",
+      "utility"
+    ],
+    "in_player_pool": true
+  },
+  "Pantheon": {
+    "archetype": "Diver",
+    "damage_profile": {
+      "ad": 0.95,
+      "ap": 0.05,
+      "true": 0.0
+    },
+    "range": 175,
+    "stats": {
+      "cc": 7,
+      "mobility": 6,
+      "sustain": 3,
+      "frontline": 4,
+      "engage": 7,
+      "waveclear": 6,
+      "early": 10,
+      "mid": 7,
+      "late": 5
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.01844,
+      "pick_rate": 0.01887,
+      "ban_rate": 0.04,
+      "win_rate_prev": 0.503,
+      "win_rate": 0.504
+    },
+    "power_spike": "Lv 2-3 / Eclipse",
+    "counter_item": "Armor / Outscale Post-6",
+    "tags": [
+      "lane-bully",
+      "point-click-cc",
+      "roam",
+      "ad",
+      "early"
+    ],
+    "in_player_pool": false
+  },
+  "Renekton": {
+    "archetype": "Diver",
+    "damage_profile": {
+      "ad": 0.85,
+      "ap": 0.15,
+      "true": 0.0
+    },
+    "range": 125,
+    "stats": {
+      "cc": 6,
+      "mobility": 7,
+      "sustain": 7,
+      "frontline": 6,
+      "engage": 6,
+      "waveclear": 8,
+      "early": 9,
+      "mid": 8,
+      "late": 4
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.03799,
+      "pick_rate": 0.03718,
+      "ban_rate": 0.07,
+      "win_rate_prev": 0.499,
+      "win_rate": 0.498
+    },
+    "power_spike": "Lv 3 / Eclipse + Black Cleaver",
+    "counter_item": "Plated Steelcaps / Armor",
+    "tags": [
+      "lane-bully",
+      "point-click-cc",
+      "ad",
+      "early",
+      "diver"
+    ],
+    "in_player_pool": false
+  },
+  "Riven": {
+    "archetype": "Skirmisher",
+    "damage_profile": {
+      "ad": 1.0,
+      "ap": 0.0,
+      "true": 0.0
+    },
+    "range": 125,
+    "stats": {
+      "cc": 7,
+      "mobility": 10,
+      "sustain": 4,
+      "frontline": 4,
+      "engage": 7,
+      "waveclear": 7,
+      "early": 8,
+      "mid": 9,
+      "late": 7
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.0257,
+      "pick_rate": 0.02497,
+      "ban_rate": 0.05,
+      "win_rate_prev": 0.505,
+      "win_rate": 0.504
+    },
+    "power_spike": "Lv 6 / Eclipse + Sundered Sky",
+    "counter_item": "Plated Steelcaps / Armor Stack",
+    "tags": [
+      "mobile",
+      "ad",
+      "snowball",
+      "skirmisher",
+      "combo"
+    ],
+    "in_player_pool": false
+  },
+  "Rumble": {
+    "archetype": "Battlemage",
+    "damage_profile": {
+      "ad": 0.05,
+      "ap": 0.95,
+      "true": 0.0
+    },
+    "range": 125,
+    "stats": {
+      "cc": 4,
+      "mobility": 4,
+      "sustain": 3,
+      "frontline": 4,
+      "engage": 7,
+      "waveclear": 9,
+      "early": 9,
+      "mid": 9,
+      "late": 6
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.01899,
+      "pick_rate": 0.01998,
+      "ban_rate": 0.06,
+      "win_rate_prev": 0.504,
+      "win_rate": 0.507
+    },
+    "power_spike": "Lv 4-6 / Liandry",
+    "counter_item": "MR / Doran Shield + Second Wind",
+    "tags": [
+      "ap",
+      "lane-bully",
+      "teamfight",
+      "aoe",
+      "early"
+    ],
+    "in_player_pool": false
+  },
+  "Sett": {
+    "archetype": "Juggernaut",
+    "damage_profile": {
+      "ad": 0.72,
+      "ap": 0.0,
+      "true": 0.28
+    },
+    "range": 125,
+    "stats": {
+      "cc": 7,
+      "mobility": 3,
+      "sustain": 7,
+      "frontline": 8,
+      "engage": 7,
+      "waveclear": 6,
+      "early": 9,
+      "mid": 8,
+      "late": 6
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.0352,
+      "pick_rate": 0.03441,
+      "ban_rate": 0.06,
+      "win_rate_prev": 0.509,
+      "win_rate": 0.508
+    },
+    "power_spike": "Lv 1-3 / Stridebreaker",
+    "counter_item": "Plated Steelcaps / Sidestep W",
+    "tags": [
+      "lane-bully",
+      "true-damage",
+      "teamfight",
+      "juggernaut",
+      "engage"
+    ],
+    "in_player_pool": false
+  },
+  "Shen": {
+    "archetype": "Warden",
+    "damage_profile": {
+      "ad": 0.45,
+      "ap": 0.55,
+      "true": 0.0
+    },
+    "range": 125,
+    "stats": {
+      "cc": 7,
+      "mobility": 5,
+      "sustain": 5,
+      "frontline": 8,
+      "engage": 7,
+      "waveclear": 3,
+      "early": 7,
+      "mid": 7,
+      "late": 7
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.02179,
+      "pick_rate": 0.02275,
+      "ban_rate": 0.03,
+      "win_rate_prev": 0.51,
+      "win_rate": 0.512
+    },
+    "power_spike": "Lv 2-6 / Titanic + Heartsteel",
+    "counter_item": "Push Waves when He Ults",
+    "tags": [
+      "tank",
+      "global-ult",
+      "warden",
+      "utility",
+      "anti-aa"
+    ],
+    "in_player_pool": false
+  },
+  "Singed": {
+    "archetype": "Specialist",
+    "damage_profile": {
+      "ad": 0.05,
+      "ap": 0.95,
+      "true": 0.0
+    },
+    "range": 125,
+    "stats": {
+      "cc": 6,
+      "mobility": 8,
+      "sustain": 5,
+      "frontline": 7,
+      "engage": 6,
+      "waveclear": 9,
+      "early": 4,
+      "mid": 8,
+      "late": 7
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.01229,
+      "pick_rate": 0.01276,
+      "ban_rate": 0.02,
+      "win_rate_prev": 0.515,
+      "win_rate": 0.516
+    },
+    "power_spike": "Lv 6 / Rylai + Liandry",
+    "counter_item": "Do Not Chase / MR + Slows",
+    "tags": [
+      "ap",
+      "proxy",
+      "teamfight",
+      "roam",
+      "disruptor"
+    ],
+    "in_player_pool": false
+  },
+  "Sion": {
+    "archetype": "Vanguard",
+    "damage_profile": {
+      "ad": 0.8,
+      "ap": 0.2,
+      "true": 0.0
+    },
+    "range": 175,
+    "stats": {
+      "cc": 8,
+      "mobility": 3,
+      "sustain": 5,
+      "frontline": 10,
+      "engage": 8,
+      "waveclear": 8,
+      "early": 5,
+      "mid": 7,
+      "late": 8
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.02291,
+      "pick_rate": 0.02164,
+      "ban_rate": 0.03,
+      "win_rate_prev": 0.494,
+      "win_rate": 0.492
+    },
+    "power_spike": "Heartsteel / Sunfire",
+    "counter_item": "% Max HP / Cancel Q",
+    "tags": [
+      "tank",
+      "splitpush",
+      "engage",
+      "scaling",
+      "frontline"
+    ],
+    "in_player_pool": false
+  },
+  "Tahm Kench": {
+    "archetype": "Warden",
+    "damage_profile": {
+      "ad": 0.25,
+      "ap": 0.75,
+      "true": 0.0
+    },
+    "range": 175,
+    "stats": {
+      "cc": 7,
+      "mobility": 4,
+      "sustain": 9,
+      "frontline": 9,
+      "engage": 6,
+      "waveclear": 4,
+      "early": 8,
+      "mid": 7,
+      "late": 6
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.01955,
+      "pick_rate": 0.01554,
+      "ban_rate": 0.05,
+      "win_rate_prev": 0.512,
+      "win_rate": 0.497
+    },
+    "power_spike": "Lv 6 / Heartsteel",
+    "counter_item": "Stand Behind Minions / % HP",
+    "tags": [
+      "tank",
+      "sustain",
+      "lane-bully",
+      "ap",
+      "warden"
+    ],
+    "in_player_pool": true
+  },
+  "Teemo": {
+    "archetype": "Specialist",
+    "damage_profile": {
+      "ad": 0.15,
+      "ap": 0.85,
+      "true": 0.0
+    },
+    "range": 500,
+    "stats": {
+      "cc": 3,
+      "mobility": 6,
+      "sustain": 3,
+      "frontline": 1,
+      "engage": 1,
+      "waveclear": 6,
+      "early": 8,
+      "mid": 7,
+      "late": 7
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.02458,
+      "pick_rate": 0.01942,
+      "ban_rate": 0.08,
+      "win_rate_prev": 0.509,
+      "win_rate": 0.495
+    },
+    "power_spike": "Liandry + Malignance",
+    "counter_item": "Sweeper + MR + Second Wind",
+    "tags": [
+      "ranged",
+      "ap",
+      "blind",
+      "zone-control",
+      "poke"
+    ],
+    "in_player_pool": false
+  },
+  "Trundle": {
+    "archetype": "Juggernaut",
+    "damage_profile": {
+      "ad": 0.9,
+      "ap": 0.1,
+      "true": 0.0
+    },
+    "range": 175,
+    "stats": {
+      "cc": 4,
+      "mobility": 6,
+      "sustain": 8,
+      "frontline": 7,
+      "engage": 4,
+      "waveclear": 6,
+      "early": 9,
+      "mid": 8,
+      "late": 7
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.01564,
+      "pick_rate": 0.01609,
+      "ban_rate": 0.04,
+      "win_rate_prev": 0.508,
+      "win_rate": 0.509
+    },
+    "power_spike": "Lv 1 / Ravenous Hydra + Trinity",
+    "counter_item": "Anti-Heal / Match Splitpush",
+    "tags": [
+      "splitpush",
+      "anti-tank",
+      "duelist",
+      "sustain",
+      "ad"
+    ],
+    "in_player_pool": false
+  },
+  "Tryndamere": {
+    "archetype": "Skirmisher",
+    "damage_profile": {
+      "ad": 1.0,
+      "ap": 0.0,
+      "true": 0.0
+    },
+    "range": 125,
+    "stats": {
+      "cc": 2,
+      "mobility": 9,
+      "sustain": 7,
+      "frontline": 3,
+      "engage": 3,
+      "waveclear": 7,
+      "early": 7,
+      "mid": 8,
+      "late": 8
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.02011,
+      "pick_rate": 0.01942,
+      "ban_rate": 0.06,
+      "win_rate_prev": 0.503,
+      "win_rate": 0.502
+    },
+    "power_spike": "Lv 6 / Kraken + Navori",
+    "counter_item": "Plated Steelcaps + Frozen Heart",
+    "tags": [
+      "splitpush",
+      "crit",
+      "ad",
+      "mobile",
+      "duelist"
+    ],
+    "in_player_pool": false
+  },
+  "Udyr": {
+    "archetype": "Juggernaut",
+    "damage_profile": {
+      "ad": 0.35,
+      "ap": 0.65,
+      "true": 0.0
+    },
+    "range": 125,
+    "stats": {
+      "cc": 6,
+      "mobility": 7,
+      "sustain": 9,
+      "frontline": 9,
+      "engage": 5,
+      "waveclear": 8,
+      "early": 7,
+      "mid": 8,
+      "late": 6
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.01508,
+      "pick_rate": 0.01554,
+      "ban_rate": 0.04,
+      "win_rate_prev": 0.511,
+      "win_rate": 0.512
+    },
+    "power_spike": "Liandry + Tank",
+    "counter_item": "Anti-Heal / Kiting",
+    "tags": [
+      "tank",
+      "sustain",
+      "ap",
+      "waveclear",
+      "frontline"
+    ],
+    "in_player_pool": false
+  },
+  "Urgot": {
+    "archetype": "Juggernaut",
+    "damage_profile": {
+      "ad": 0.95,
+      "ap": 0.0,
+      "true": 0.05
+    },
+    "range": 350,
+    "stats": {
+      "cc": 5,
+      "mobility": 3,
+      "sustain": 5,
+      "frontline": 8,
+      "engage": 5,
+      "waveclear": 8,
+      "early": 6,
+      "mid": 9,
+      "late": 7
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.01899,
+      "pick_rate": 0.01942,
+      "ban_rate": 0.03,
+      "win_rate_prev": 0.514,
+      "win_rate": 0.515
+    },
+    "power_spike": "Lv 9 Max W / Black Cleaver",
+    "counter_item": "Warden Mail / Plated Steelcaps",
+    "tags": [
+      "ranged",
+      "juggernaut",
+      "execute",
+      "ad",
+      "midgame"
+    ],
+    "in_player_pool": false
+  },
+  "Vayne": {
+    "archetype": "Marksman",
+    "damage_profile": {
+      "ad": 0.65,
+      "ap": 0.0,
+      "true": 0.35
+    },
+    "range": 550,
+    "stats": {
+      "cc": 3,
+      "mobility": 9,
+      "sustain": 4,
+      "frontline": 1,
+      "engage": 1,
+      "waveclear": 3,
+      "early": 7,
+      "mid": 8,
+      "late": 10
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.0162,
+      "pick_rate": 0.01221,
+      "ban_rate": 0.09,
+      "win_rate_prev": 0.506,
+      "win_rate": 0.491
+    },
+    "power_spike": "BoRK + Guinsoo / Lv 6",
+    "counter_item": "Edge of Night / Point-Click CC",
+    "tags": [
+      "ranged",
+      "true-damage",
+      "kite",
+      "anti-tank",
+      "scaling"
+    ],
+    "in_player_pool": false
+  },
+  "Yone": {
+    "archetype": "Skirmisher",
+    "damage_profile": {
+      "ad": 0.65,
+      "ap": 0.35,
+      "true": 0.0
+    },
+    "range": 175,
+    "stats": {
+      "cc": 7,
+      "mobility": 9,
+      "sustain": 5,
+      "frontline": 3,
+      "engage": 8,
+      "waveclear": 8,
+      "early": 6,
+      "mid": 9,
+      "late": 9
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.03631,
+      "pick_rate": 0.03774,
+      "ban_rate": 0.14,
+      "win_rate_prev": 0.495,
+      "win_rate": 0.499
+    },
+    "power_spike": "Berserker + BoRK / Lv 6",
+    "counter_item": "Armor + Hard CC / Anti-Heal",
+    "tags": [
+      "mobile",
+      "hybrid",
+      "scaling",
+      "engage",
+      "skirmisher"
+    ],
+    "in_player_pool": false
+  },
+  "Yorick": {
+    "archetype": "Juggernaut",
+    "damage_profile": {
+      "ad": 0.75,
+      "ap": 0.25,
+      "true": 0.0
+    },
+    "range": 175,
+    "stats": {
+      "cc": 4,
+      "mobility": 2,
+      "sustain": 6,
+      "frontline": 7,
+      "engage": 2,
+      "waveclear": 8,
+      "early": 5,
+      "mid": 9,
+      "late": 7
+    },
+    "meta": {
+      "patch_prev": "14.20",
+      "patch_curr": "14.21",
+      "pick_rate_prev": 0.01732,
+      "pick_rate": 0.01776,
+      "ban_rate": 0.06,
+      "win_rate_prev": 0.511,
+      "win_rate": 0.512
+    },
+    "power_spike": "Lv 6 Maiden / Trinity Force",
+    "counter_item": "Kill Maiden / Dash out of W",
+    "tags": [
+      "splitpush",
+      "pet",
+      "juggernaut",
+      "ad",
+      "midgame"
+    ],
+    "in_player_pool": false
+  }
+}

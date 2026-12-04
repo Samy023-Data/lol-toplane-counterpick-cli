@@ -1,0 +1,2714 @@
+{
+  "meta": {
+    "total_champions": 169,
+    "role_counts": {
+      "TOP": 59,
+      "JUNGLE": 53,
+      "MID": 59,
+      "ADC": 30,
+      "SUPPORT": 44
+    },
+    "source_note": "Catalogue complet classé par rôle (inspiré Data Dragon) — synchronisable via RiotDataDragonClient."
+  },
+  "by_role": {
+    "TOP": [
+      "Aatrox",
+      "Akali",
+      "Akshan",
+      "Ambessa",
+      "Aurora",
+      "Camille",
+      "Cassiopeia",
+      "ChoGath",
+      "Darius",
+      "Dr Mundo",
+      "Fiora",
+      "Gangplank",
+      "Garen",
+      "Gnar",
+      "Gragas",
+      "Gwen",
+      "Heimerdinger",
+      "Illaoi",
+      "Irelia",
+      "Jax",
+      "Jayce",
+      "KSante",
+      "Kayle",
+      "Kennen",
+      "Kled",
+      "Malphite",
+      "Maokai",
+      "Mordekaiser",
+      "Nasus",
+      "Olaf",
+      "Ornn",
+      "Pantheon",
+      "Poppy",
+      "Quinn",
+      "Renekton",
+      "Rengar",
+      "Riven",
+      "Rumble",
+      "Sett",
+      "Shen",
+      "Singed",
+      "Sion",
+      "Skarner",
+      "Sylas",
+      "Tahm Kench",
+      "Teemo",
+      "Trundle",
+      "Tryndamere",
+      "Udyr",
+      "Urgot",
+      "Vayne",
+      "Vladimir",
+      "Volibear",
+      "Warwick",
+      "Wukong",
+      "Yasuo",
+      "Yone",
+      "Yorick",
+      "Zac"
+    ],
+    "JUNGLE": [
+      "Ambessa",
+      "Amumu",
+      "Bel'Veth",
+      "Brand",
+      "Briar",
+      "Diana",
+      "Ekko",
+      "Elise",
+      "Evelynn",
+      "Fiddlesticks",
+      "Gragas",
+      "Graves",
+      "Gwen",
+      "Hecarim",
+      "Ivern",
+      "Jarvan IV",
+      "Jax",
+      "Karthus",
+      "Kayn",
+      "Kha'Zix",
+      "Kindred",
+      "Lee Sin",
+      "Lillia",
+      "Maokai",
+      "Master Yi",
+      "Naafiri",
+      "Nidalee",
+      "Nocturne",
+      "Nunu & Willump",
+      "Olaf",
+      "Pantheon",
+      "Poppy",
+      "Qiyana",
+      "Rammus",
+      "Rek'Sai",
+      "Rengar",
+      "Sejuani",
+      "Shaco",
+      "Shyvana",
+      "Skarner",
+      "Taliyah",
+      "Talon",
+      "Trundle",
+      "Udyr",
+      "Vi",
+      "Viego",
+      "Volibear",
+      "Warwick",
+      "Wukong",
+      "Xin Zhao",
+      "Zac",
+      "Zed",
+      "Zyra"
+    ],
+    "MID": [
+      "Ahri",
+      "Akali",
+      "Akshan",
+      "Anivia",
+      "Annie",
+      "Aurelion Sol",
+      "Aurora",
+      "Azir",
+      "Brand",
+      "Cassiopeia",
+      "Corki",
+      "Diana",
+      "Ekko",
+      "Fizz",
+      "Galio",
+      "Gangplank",
+      "Gragas",
+      "Heimerdinger",
+      "Hwei",
+      "Irelia",
+      "Jayce",
+      "Karma",
+      "Kassadin",
+      "Katarina",
+      "Kayle",
+      "LeBlanc",
+      "Lissandra",
+      "Lucian",
+      "Lux",
+      "Malzahar",
+      "Mel",
+      "Morgana",
+      "Naafiri",
+      "Neeko",
+      "Orianna",
+      "Pantheon",
+      "Qiyana",
+      "Rumble",
+      "Ryze",
+      "Seraphine",
+      "Smolder",
+      "Swain",
+      "Sylas",
+      "Syndra",
+      "Taliyah",
+      "Talon",
+      "Tristana",
+      "Twisted Fate",
+      "Veigar",
+      "Vel'Koz",
+      "Vex",
+      "Viktor",
+      "Vladimir",
+      "Xerath",
+      "Yasuo",
+      "Yone",
+      "Zed",
+      "Ziggs",
+      "Zoe"
+    ],
+    "ADC": [
+      "Aphelios",
+      "Ashe",
+      "Caitlyn",
+      "Corki",
+      "Draven",
+      "Ezreal",
+      "Jhin",
+      "Jinx",
+      "Kai'Sa",
+      "Kalista",
+      "Karthus",
+      "Kog'Maw",
+      "Lucian",
+      "Miss Fortune",
+      "Nilah",
+      "Samira",
+      "Senna",
+      "Seraphine",
+      "Sivir",
+      "Smolder",
+      "Swain",
+      "Tristana",
+      "Twitch",
+      "Varus",
+      "Vayne",
+      "Veigar",
+      "Xayah",
+      "Yasuo",
+      "Zeri",
+      "Ziggs"
+    ],
+    "SUPPORT": [
+      "Alistar",
+      "Amumu",
+      "Annie",
+      "Ashe",
+      "Bard",
+      "Blitzcrank",
+      "Brand",
+      "Braum",
+      "Galio",
+      "Heimerdinger",
+      "Hwei",
+      "Janna",
+      "Karma",
+      "Leona",
+      "Lulu",
+      "Lux",
+      "Maokai",
+      "Mel",
+      "Milio",
+      "Morgana",
+      "Nami",
+      "Nautilus",
+      "Neeko",
+      "Pantheon",
+      "Poppy",
+      "Pyke",
+      "Rakan",
+      "Rell",
+      "Renata Glasc",
+      "Senna",
+      "Seraphine",
+      "Shaco",
+      "Shen",
+      "Sona",
+      "Soraka",
+      "Swain",
+      "Tahm Kench",
+      "Taric",
+      "Thresh",
+      "Vel'Koz",
+      "Xerath",
+      "Yuumi",
+      "Zac",
+      "Zyra"
+    ]
+  },
+  "champions": {
+    "Aatrox": {
+      "roles": [
+        "TOP"
+      ],
+      "archetype": "Juggernaut",
+      "ad": 0.95,
+      "ap": 0.05,
+      "true": 0.0,
+      "frontline": 7,
+      "engage": 6,
+      "early": 7,
+      "late": 6,
+      "in_top_matchups": true
+    },
+    "Ahri": {
+      "roles": [
+        "MID"
+      ],
+      "archetype": "Burst",
+      "ad": 0.05,
+      "ap": 0.8,
+      "true": 0.15,
+      "frontline": 2,
+      "engage": 6,
+      "early": 7,
+      "late": 7,
+      "in_top_matchups": false
+    },
+    "Akali": {
+      "roles": [
+        "MID",
+        "TOP"
+      ],
+      "archetype": "Assassin",
+      "ad": 0.15,
+      "ap": 0.85,
+      "true": 0.0,
+      "frontline": 2,
+      "engage": 4,
+      "early": 6,
+      "late": 7,
+      "in_top_matchups": false
+    },
+    "Akshan": {
+      "roles": [
+        "MID",
+        "TOP"
+      ],
+      "archetype": "Marksman",
+      "ad": 0.9,
+      "ap": 0.1,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 2,
+      "early": 9,
+      "late": 6,
+      "in_top_matchups": false
+    },
+    "Alistar": {
+      "roles": [
+        "SUPPORT"
+      ],
+      "archetype": "Vanguard",
+      "ad": 0.1,
+      "ap": 0.9,
+      "true": 0.0,
+      "frontline": 10,
+      "engage": 10,
+      "early": 6,
+      "late": 7,
+      "in_top_matchups": false
+    },
+    "Ambessa": {
+      "roles": [
+        "TOP",
+        "JUNGLE"
+      ],
+      "archetype": "Skirmisher",
+      "ad": 0.95,
+      "ap": 0.05,
+      "true": 0.0,
+      "frontline": 5,
+      "engage": 8,
+      "early": 6,
+      "late": 8,
+      "in_top_matchups": false
+    },
+    "Amumu": {
+      "roles": [
+        "JUNGLE",
+        "SUPPORT"
+      ],
+      "archetype": "Vanguard",
+      "ad": 0.05,
+      "ap": 0.85,
+      "true": 0.1,
+      "frontline": 9,
+      "engage": 10,
+      "early": 5,
+      "late": 8,
+      "in_top_matchups": false
+    },
+    "Anivia": {
+      "roles": [
+        "MID"
+      ],
+      "archetype": "Battlemage",
+      "ad": 0.0,
+      "ap": 1.0,
+      "true": 0.0,
+      "frontline": 3,
+      "engage": 5,
+      "early": 5,
+      "late": 9,
+      "in_top_matchups": false
+    },
+    "Annie": {
+      "roles": [
+        "MID",
+        "SUPPORT"
+      ],
+      "archetype": "Burst",
+      "ad": 0.0,
+      "ap": 1.0,
+      "true": 0.0,
+      "frontline": 2,
+      "engage": 8,
+      "early": 7,
+      "late": 7,
+      "in_top_matchups": false
+    },
+    "Aphelios": {
+      "roles": [
+        "ADC"
+      ],
+      "archetype": "Marksman",
+      "ad": 0.95,
+      "ap": 0.05,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 3,
+      "early": 5,
+      "late": 10,
+      "in_top_matchups": false
+    },
+    "Ashe": {
+      "roles": [
+        "ADC",
+        "SUPPORT"
+      ],
+      "archetype": "Marksman",
+      "ad": 0.95,
+      "ap": 0.05,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 8,
+      "early": 8,
+      "late": 7,
+      "in_top_matchups": false
+    },
+    "Aurelion Sol": {
+      "roles": [
+        "MID"
+      ],
+      "archetype": "Battlemage",
+      "ad": 0.0,
+      "ap": 1.0,
+      "true": 0.0,
+      "frontline": 3,
+      "engage": 7,
+      "early": 3,
+      "late": 10,
+      "in_top_matchups": false
+    },
+    "Aurora": {
+      "roles": [
+        "MID",
+        "TOP"
+      ],
+      "archetype": "Mage",
+      "ad": 0.05,
+      "ap": 0.95,
+      "true": 0.0,
+      "frontline": 2,
+      "engage": 6,
+      "early": 7,
+      "late": 8,
+      "in_top_matchups": false
+    },
+    "Azir": {
+      "roles": [
+        "MID"
+      ],
+      "archetype": "Specialist",
+      "ad": 0.05,
+      "ap": 0.95,
+      "true": 0.0,
+      "frontline": 2,
+      "engage": 8,
+      "early": 5,
+      "late": 10,
+      "in_top_matchups": false
+    },
+    "Bard": {
+      "roles": [
+        "SUPPORT"
+      ],
+      "archetype": "Catcher",
+      "ad": 0.15,
+      "ap": 0.85,
+      "true": 0.0,
+      "frontline": 4,
+      "engage": 7,
+      "early": 6,
+      "late": 8,
+      "in_top_matchups": false
+    },
+    "Bel'Veth": {
+      "roles": [
+        "JUNGLE"
+      ],
+      "archetype": "Skirmisher",
+      "ad": 0.75,
+      "ap": 0.05,
+      "true": 0.2,
+      "frontline": 4,
+      "engage": 5,
+      "early": 7,
+      "late": 9,
+      "in_top_matchups": false
+    },
+    "Blitzcrank": {
+      "roles": [
+        "SUPPORT"
+      ],
+      "archetype": "Catcher",
+      "ad": 0.2,
+      "ap": 0.8,
+      "true": 0.0,
+      "frontline": 7,
+      "engage": 9,
+      "early": 8,
+      "late": 6,
+      "in_top_matchups": false
+    },
+    "Brand": {
+      "roles": [
+        "SUPPORT",
+        "MID",
+        "JUNGLE"
+      ],
+      "archetype": "Burst",
+      "ad": 0.0,
+      "ap": 1.0,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 4,
+      "early": 7,
+      "late": 8,
+      "in_top_matchups": false
+    },
+    "Braum": {
+      "roles": [
+        "SUPPORT"
+      ],
+      "archetype": "Warden",
+      "ad": 0.2,
+      "ap": 0.8,
+      "true": 0.0,
+      "frontline": 9,
+      "engage": 7,
+      "early": 6,
+      "late": 8,
+      "in_top_matchups": false
+    },
+    "Briar": {
+      "roles": [
+        "JUNGLE"
+      ],
+      "archetype": "Diver",
+      "ad": 0.95,
+      "ap": 0.05,
+      "true": 0.0,
+      "frontline": 5,
+      "engage": 8,
+      "early": 7,
+      "late": 6,
+      "in_top_matchups": false
+    },
+    "Caitlyn": {
+      "roles": [
+        "ADC"
+      ],
+      "archetype": "Marksman",
+      "ad": 0.95,
+      "ap": 0.05,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 2,
+      "early": 9,
+      "late": 8,
+      "in_top_matchups": false
+    },
+    "Camille": {
+      "roles": [
+        "TOP"
+      ],
+      "archetype": "Diver",
+      "ad": 0.55,
+      "ap": 0.05,
+      "true": 0.4,
+      "frontline": 4,
+      "engage": 8,
+      "early": 5,
+      "late": 9,
+      "in_top_matchups": true
+    },
+    "Cassiopeia": {
+      "roles": [
+        "MID",
+        "TOP"
+      ],
+      "archetype": "Battlemage",
+      "ad": 0.0,
+      "ap": 1.0,
+      "true": 0.0,
+      "frontline": 3,
+      "engage": 5,
+      "early": 6,
+      "late": 10,
+      "in_top_matchups": false
+    },
+    "ChoGath": {
+      "roles": [
+        "TOP"
+      ],
+      "archetype": "Tank",
+      "ad": 0.15,
+      "ap": 0.6,
+      "true": 0.25,
+      "frontline": 9,
+      "engage": 5,
+      "early": 5,
+      "late": 9,
+      "in_top_matchups": true
+    },
+    "Corki": {
+      "roles": [
+        "MID",
+        "ADC"
+      ],
+      "archetype": "Marksman",
+      "ad": 0.85,
+      "ap": 0.05,
+      "true": 0.1,
+      "frontline": 2,
+      "engage": 3,
+      "early": 8,
+      "late": 7,
+      "in_top_matchups": false
+    },
+    "Darius": {
+      "roles": [
+        "TOP"
+      ],
+      "archetype": "Juggernaut",
+      "ad": 0.78,
+      "ap": 0.0,
+      "true": 0.22,
+      "frontline": 7,
+      "engage": 4,
+      "early": 9,
+      "late": 5,
+      "in_top_matchups": true
+    },
+    "Diana": {
+      "roles": [
+        "JUNGLE",
+        "MID"
+      ],
+      "archetype": "Diver",
+      "ad": 0.1,
+      "ap": 0.9,
+      "true": 0.0,
+      "frontline": 4,
+      "engage": 8,
+      "early": 6,
+      "late": 7,
+      "in_top_matchups": false
+    },
+    "Dr Mundo": {
+      "roles": [
+        "TOP"
+      ],
+      "archetype": "Juggernaut",
+      "ad": 0.6,
+      "ap": 0.4,
+      "true": 0.0,
+      "frontline": 9,
+      "engage": 3,
+      "early": 4,
+      "late": 9,
+      "in_top_matchups": true
+    },
+    "Draven": {
+      "roles": [
+        "ADC"
+      ],
+      "archetype": "Marksman",
+      "ad": 1.0,
+      "ap": 0.0,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 2,
+      "early": 10,
+      "late": 6,
+      "in_top_matchups": false
+    },
+    "Ekko": {
+      "roles": [
+        "JUNGLE",
+        "MID"
+      ],
+      "archetype": "Assassin",
+      "ad": 0.1,
+      "ap": 0.9,
+      "true": 0.0,
+      "frontline": 2,
+      "engage": 5,
+      "early": 5,
+      "late": 8,
+      "in_top_matchups": false
+    },
+    "Elise": {
+      "roles": [
+        "JUNGLE"
+      ],
+      "archetype": "Diver",
+      "ad": 0.15,
+      "ap": 0.85,
+      "true": 0.0,
+      "frontline": 2,
+      "engage": 6,
+      "early": 10,
+      "late": 3,
+      "in_top_matchups": false
+    },
+    "Evelynn": {
+      "roles": [
+        "JUNGLE"
+      ],
+      "archetype": "Assassin",
+      "ad": 0.05,
+      "ap": 0.95,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 3,
+      "early": 4,
+      "late": 8,
+      "in_top_matchups": false
+    },
+    "Ezreal": {
+      "roles": [
+        "ADC"
+      ],
+      "archetype": "Marksman",
+      "ad": 0.75,
+      "ap": 0.25,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 1,
+      "early": 7,
+      "late": 7,
+      "in_top_matchups": false
+    },
+    "Fiddlesticks": {
+      "roles": [
+        "JUNGLE"
+      ],
+      "archetype": "Specialist",
+      "ad": 0.0,
+      "ap": 1.0,
+      "true": 0.0,
+      "frontline": 2,
+      "engage": 9,
+      "early": 5,
+      "late": 8,
+      "in_top_matchups": false
+    },
+    "Fiora": {
+      "roles": [
+        "TOP"
+      ],
+      "archetype": "Skirmisher",
+      "ad": 0.55,
+      "ap": 0.0,
+      "true": 0.45,
+      "frontline": 3,
+      "engage": 2,
+      "early": 7,
+      "late": 10,
+      "in_top_matchups": true
+    },
+    "Fizz": {
+      "roles": [
+        "MID"
+      ],
+      "archetype": "Assassin",
+      "ad": 0.1,
+      "ap": 0.9,
+      "true": 0.0,
+      "frontline": 2,
+      "engage": 6,
+      "early": 7,
+      "late": 6,
+      "in_top_matchups": false
+    },
+    "Galio": {
+      "roles": [
+        "MID",
+        "SUPPORT"
+      ],
+      "archetype": "Warden",
+      "ad": 0.1,
+      "ap": 0.9,
+      "true": 0.0,
+      "frontline": 9,
+      "engage": 9,
+      "early": 6,
+      "late": 7,
+      "in_top_matchups": false
+    },
+    "Gangplank": {
+      "roles": [
+        "TOP",
+        "MID"
+      ],
+      "archetype": "Specialist",
+      "ad": 0.72,
+      "ap": 0.08,
+      "true": 0.2,
+      "frontline": 3,
+      "engage": 3,
+      "early": 6,
+      "late": 9,
+      "in_top_matchups": true
+    },
+    "Garen": {
+      "roles": [
+        "TOP"
+      ],
+      "archetype": "Juggernaut",
+      "ad": 0.75,
+      "ap": 0.0,
+      "true": 0.25,
+      "frontline": 7,
+      "engage": 4,
+      "early": 6,
+      "late": 7,
+      "in_top_matchups": true
+    },
+    "Gnar": {
+      "roles": [
+        "TOP"
+      ],
+      "archetype": "Specialist",
+      "ad": 0.85,
+      "ap": 0.15,
+      "true": 0.0,
+      "frontline": 6,
+      "engage": 9,
+      "early": 7,
+      "late": 7,
+      "in_top_matchups": true
+    },
+    "Gragas": {
+      "roles": [
+        "TOP",
+        "JUNGLE",
+        "MID"
+      ],
+      "archetype": "Vanguard",
+      "ad": 0.1,
+      "ap": 0.9,
+      "true": 0.0,
+      "frontline": 7,
+      "engage": 8,
+      "early": 6,
+      "late": 7,
+      "in_top_matchups": true
+    },
+    "Graves": {
+      "roles": [
+        "JUNGLE"
+      ],
+      "archetype": "Specialist",
+      "ad": 0.95,
+      "ap": 0.05,
+      "true": 0.0,
+      "frontline": 4,
+      "engage": 3,
+      "early": 8,
+      "late": 8,
+      "in_top_matchups": false
+    },
+    "Gwen": {
+      "roles": [
+        "TOP",
+        "JUNGLE"
+      ],
+      "archetype": "Skirmisher",
+      "ad": 0.1,
+      "ap": 0.65,
+      "true": 0.25,
+      "frontline": 4,
+      "engage": 3,
+      "early": 5,
+      "late": 10,
+      "in_top_matchups": true
+    },
+    "Hecarim": {
+      "roles": [
+        "JUNGLE"
+      ],
+      "archetype": "Diver",
+      "ad": 0.9,
+      "ap": 0.1,
+      "true": 0.0,
+      "frontline": 6,
+      "engage": 9,
+      "early": 6,
+      "late": 6,
+      "in_top_matchups": false
+    },
+    "Heimerdinger": {
+      "roles": [
+        "TOP",
+        "MID",
+        "SUPPORT"
+      ],
+      "archetype": "Specialist",
+      "ad": 0.05,
+      "ap": 0.95,
+      "true": 0.0,
+      "frontline": 2,
+      "engage": 2,
+      "early": 9,
+      "late": 6,
+      "in_top_matchups": false
+    },
+    "Hwei": {
+      "roles": [
+        "MID",
+        "SUPPORT"
+      ],
+      "archetype": "Artillery",
+      "ad": 0.0,
+      "ap": 1.0,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 5,
+      "early": 7,
+      "late": 8,
+      "in_top_matchups": false
+    },
+    "Illaoi": {
+      "roles": [
+        "TOP"
+      ],
+      "archetype": "Juggernaut",
+      "ad": 0.95,
+      "ap": 0.05,
+      "true": 0.0,
+      "frontline": 7,
+      "engage": 2,
+      "early": 7,
+      "late": 5,
+      "in_top_matchups": true
+    },
+    "Irelia": {
+      "roles": [
+        "TOP",
+        "MID"
+      ],
+      "archetype": "Diver",
+      "ad": 0.7,
+      "ap": 0.3,
+      "true": 0.0,
+      "frontline": 4,
+      "engage": 7,
+      "early": 8,
+      "late": 6,
+      "in_top_matchups": true
+    },
+    "Ivern": {
+      "roles": [
+        "JUNGLE"
+      ],
+      "archetype": "Catcher",
+      "ad": 0.1,
+      "ap": 0.9,
+      "true": 0.0,
+      "frontline": 4,
+      "engage": 5,
+      "early": 6,
+      "late": 8,
+      "in_top_matchups": false
+    },
+    "Janna": {
+      "roles": [
+        "SUPPORT"
+      ],
+      "archetype": "Enchanter",
+      "ad": 0.1,
+      "ap": 0.9,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 2,
+      "early": 6,
+      "late": 9,
+      "in_top_matchups": false
+    },
+    "Jarvan IV": {
+      "roles": [
+        "JUNGLE"
+      ],
+      "archetype": "Diver",
+      "ad": 0.9,
+      "ap": 0.1,
+      "true": 0.0,
+      "frontline": 7,
+      "engage": 10,
+      "early": 9,
+      "late": 5,
+      "in_top_matchups": false
+    },
+    "Jax": {
+      "roles": [
+        "TOP",
+        "JUNGLE"
+      ],
+      "archetype": "Skirmisher",
+      "ad": 0.65,
+      "ap": 0.35,
+      "true": 0.0,
+      "frontline": 6,
+      "engage": 6,
+      "early": 6,
+      "late": 10,
+      "in_top_matchups": true
+    },
+    "Jayce": {
+      "roles": [
+        "TOP",
+        "MID"
+      ],
+      "archetype": "Artillery",
+      "ad": 0.9,
+      "ap": 0.1,
+      "true": 0.0,
+      "frontline": 2,
+      "engage": 3,
+      "early": 9,
+      "late": 5,
+      "in_top_matchups": true
+    },
+    "Jhin": {
+      "roles": [
+        "ADC"
+      ],
+      "archetype": "Marksman",
+      "ad": 0.95,
+      "ap": 0.05,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 5,
+      "early": 8,
+      "late": 7,
+      "in_top_matchups": false
+    },
+    "Jinx": {
+      "roles": [
+        "ADC"
+      ],
+      "archetype": "Marksman",
+      "ad": 0.95,
+      "ap": 0.05,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 2,
+      "early": 4,
+      "late": 10,
+      "in_top_matchups": false
+    },
+    "KSante": {
+      "roles": [
+        "TOP"
+      ],
+      "archetype": "Warden",
+      "ad": 0.75,
+      "ap": 0.05,
+      "true": 0.2,
+      "frontline": 9,
+      "engage": 8,
+      "early": 5,
+      "late": 8,
+      "in_top_matchups": true
+    },
+    "Kai'Sa": {
+      "roles": [
+        "ADC"
+      ],
+      "archetype": "Marksman",
+      "ad": 0.6,
+      "ap": 0.4,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 3,
+      "early": 5,
+      "late": 9,
+      "in_top_matchups": false
+    },
+    "Kalista": {
+      "roles": [
+        "ADC"
+      ],
+      "archetype": "Marksman",
+      "ad": 0.95,
+      "ap": 0.05,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 6,
+      "early": 10,
+      "late": 4,
+      "in_top_matchups": false
+    },
+    "Karma": {
+      "roles": [
+        "SUPPORT",
+        "MID"
+      ],
+      "archetype": "Enchanter",
+      "ad": 0.05,
+      "ap": 0.95,
+      "true": 0.0,
+      "frontline": 2,
+      "engage": 3,
+      "early": 9,
+      "late": 6,
+      "in_top_matchups": false
+    },
+    "Karthus": {
+      "roles": [
+        "JUNGLE",
+        "ADC"
+      ],
+      "archetype": "Battlemage",
+      "ad": 0.0,
+      "ap": 1.0,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 2,
+      "early": 5,
+      "late": 10,
+      "in_top_matchups": false
+    },
+    "Kassadin": {
+      "roles": [
+        "MID"
+      ],
+      "archetype": "Assassin",
+      "ad": 0.05,
+      "ap": 0.95,
+      "true": 0.0,
+      "frontline": 2,
+      "engage": 4,
+      "early": 2,
+      "late": 10,
+      "in_top_matchups": false
+    },
+    "Katarina": {
+      "roles": [
+        "MID"
+      ],
+      "archetype": "Assassin",
+      "ad": 0.25,
+      "ap": 0.75,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 3,
+      "early": 6,
+      "late": 8,
+      "in_top_matchups": false
+    },
+    "Kayle": {
+      "roles": [
+        "TOP",
+        "MID"
+      ],
+      "archetype": "Specialist",
+      "ad": 0.3,
+      "ap": 0.7,
+      "true": 0.0,
+      "frontline": 2,
+      "engage": 2,
+      "early": 2,
+      "late": 10,
+      "in_top_matchups": true
+    },
+    "Kayn": {
+      "roles": [
+        "JUNGLE"
+      ],
+      "archetype": "Skirmisher",
+      "ad": 0.95,
+      "ap": 0.05,
+      "true": 0.0,
+      "frontline": 5,
+      "engage": 6,
+      "early": 5,
+      "late": 8,
+      "in_top_matchups": false
+    },
+    "Kennen": {
+      "roles": [
+        "TOP"
+      ],
+      "archetype": "Specialist",
+      "ad": 0.15,
+      "ap": 0.85,
+      "true": 0.0,
+      "frontline": 2,
+      "engage": 9,
+      "early": 7,
+      "late": 8,
+      "in_top_matchups": false
+    },
+    "Kha'Zix": {
+      "roles": [
+        "JUNGLE"
+      ],
+      "archetype": "Assassin",
+      "ad": 0.95,
+      "ap": 0.05,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 3,
+      "early": 7,
+      "late": 7,
+      "in_top_matchups": false
+    },
+    "Kindred": {
+      "roles": [
+        "JUNGLE"
+      ],
+      "archetype": "Marksman",
+      "ad": 0.9,
+      "ap": 0.1,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 2,
+      "early": 7,
+      "late": 9,
+      "in_top_matchups": false
+    },
+    "Kled": {
+      "roles": [
+        "TOP"
+      ],
+      "archetype": "Diver",
+      "ad": 0.95,
+      "ap": 0.05,
+      "true": 0.0,
+      "frontline": 6,
+      "engage": 9,
+      "early": 9,
+      "late": 4,
+      "in_top_matchups": true
+    },
+    "Kog'Maw": {
+      "roles": [
+        "ADC"
+      ],
+      "archetype": "Marksman",
+      "ad": 0.45,
+      "ap": 0.55,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 1,
+      "early": 4,
+      "late": 10,
+      "in_top_matchups": false
+    },
+    "LeBlanc": {
+      "roles": [
+        "MID"
+      ],
+      "archetype": "Assassin",
+      "ad": 0.1,
+      "ap": 0.9,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 5,
+      "early": 9,
+      "late": 5,
+      "in_top_matchups": false
+    },
+    "Lee Sin": {
+      "roles": [
+        "JUNGLE"
+      ],
+      "archetype": "Diver",
+      "ad": 0.9,
+      "ap": 0.1,
+      "true": 0.0,
+      "frontline": 5,
+      "engage": 7,
+      "early": 9,
+      "late": 5,
+      "in_top_matchups": false
+    },
+    "Leona": {
+      "roles": [
+        "SUPPORT"
+      ],
+      "archetype": "Vanguard",
+      "ad": 0.2,
+      "ap": 0.8,
+      "true": 0.0,
+      "frontline": 10,
+      "engage": 10,
+      "early": 8,
+      "late": 7,
+      "in_top_matchups": false
+    },
+    "Lillia": {
+      "roles": [
+        "JUNGLE"
+      ],
+      "archetype": "Skirmisher",
+      "ad": 0.05,
+      "ap": 0.75,
+      "true": 0.2,
+      "frontline": 4,
+      "engage": 8,
+      "early": 5,
+      "late": 9,
+      "in_top_matchups": false
+    },
+    "Lissandra": {
+      "roles": [
+        "MID"
+      ],
+      "archetype": "Burst",
+      "ad": 0.0,
+      "ap": 1.0,
+      "true": 0.0,
+      "frontline": 3,
+      "engage": 9,
+      "early": 6,
+      "late": 7,
+      "in_top_matchups": false
+    },
+    "Lucian": {
+      "roles": [
+        "ADC",
+        "MID"
+      ],
+      "archetype": "Marksman",
+      "ad": 0.95,
+      "ap": 0.05,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 2,
+      "early": 9,
+      "late": 6,
+      "in_top_matchups": false
+    },
+    "Lulu": {
+      "roles": [
+        "SUPPORT"
+      ],
+      "archetype": "Enchanter",
+      "ad": 0.1,
+      "ap": 0.9,
+      "true": 0.0,
+      "frontline": 2,
+      "engage": 2,
+      "early": 6,
+      "late": 9,
+      "in_top_matchups": false
+    },
+    "Lux": {
+      "roles": [
+        "MID",
+        "SUPPORT"
+      ],
+      "archetype": "Artillery",
+      "ad": 0.0,
+      "ap": 1.0,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 4,
+      "early": 7,
+      "late": 7,
+      "in_top_matchups": false
+    },
+    "Malphite": {
+      "roles": [
+        "TOP"
+      ],
+      "archetype": "Vanguard",
+      "ad": 0.15,
+      "ap": 0.85,
+      "true": 0.0,
+      "frontline": 10,
+      "engage": 10,
+      "early": 5,
+      "late": 8,
+      "in_top_matchups": true
+    },
+    "Malzahar": {
+      "roles": [
+        "MID"
+      ],
+      "archetype": "Battlemage",
+      "ad": 0.0,
+      "ap": 1.0,
+      "true": 0.0,
+      "frontline": 2,
+      "engage": 7,
+      "early": 5,
+      "late": 8,
+      "in_top_matchups": false
+    },
+    "Maokai": {
+      "roles": [
+        "JUNGLE",
+        "SUPPORT",
+        "TOP"
+      ],
+      "archetype": "Vanguard",
+      "ad": 0.1,
+      "ap": 0.9,
+      "true": 0.0,
+      "frontline": 10,
+      "engage": 10,
+      "early": 5,
+      "late": 8,
+      "in_top_matchups": false
+    },
+    "Master Yi": {
+      "roles": [
+        "JUNGLE"
+      ],
+      "archetype": "Skirmisher",
+      "ad": 0.7,
+      "ap": 0.0,
+      "true": 0.3,
+      "frontline": 2,
+      "engage": 2,
+      "early": 5,
+      "late": 10,
+      "in_top_matchups": false
+    },
+    "Mel": {
+      "roles": [
+        "MID",
+        "SUPPORT"
+      ],
+      "archetype": "Artillery",
+      "ad": 0.0,
+      "ap": 1.0,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 4,
+      "early": 7,
+      "late": 8,
+      "in_top_matchups": false
+    },
+    "Milio": {
+      "roles": [
+        "SUPPORT"
+      ],
+      "archetype": "Enchanter",
+      "ad": 0.1,
+      "ap": 0.9,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 2,
+      "early": 5,
+      "late": 10,
+      "in_top_matchups": false
+    },
+    "Miss Fortune": {
+      "roles": [
+        "ADC"
+      ],
+      "archetype": "Marksman",
+      "ad": 0.9,
+      "ap": 0.1,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 3,
+      "early": 8,
+      "late": 7,
+      "in_top_matchups": false
+    },
+    "Mordekaiser": {
+      "roles": [
+        "TOP"
+      ],
+      "archetype": "Juggernaut",
+      "ad": 0.15,
+      "ap": 0.85,
+      "true": 0.0,
+      "frontline": 8,
+      "engage": 4,
+      "early": 6,
+      "late": 7,
+      "in_top_matchups": true
+    },
+    "Morgana": {
+      "roles": [
+        "SUPPORT",
+        "MID"
+      ],
+      "archetype": "Catcher",
+      "ad": 0.0,
+      "ap": 1.0,
+      "true": 0.0,
+      "frontline": 2,
+      "engage": 6,
+      "early": 7,
+      "late": 7,
+      "in_top_matchups": false
+    },
+    "Naafiri": {
+      "roles": [
+        "MID",
+        "JUNGLE"
+      ],
+      "archetype": "Assassin",
+      "ad": 1.0,
+      "ap": 0.0,
+      "true": 0.0,
+      "frontline": 2,
+      "engage": 5,
+      "early": 7,
+      "late": 7,
+      "in_top_matchups": false
+    },
+    "Nami": {
+      "roles": [
+        "SUPPORT"
+      ],
+      "archetype": "Enchanter",
+      "ad": 0.05,
+      "ap": 0.95,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 6,
+      "early": 8,
+      "late": 7,
+      "in_top_matchups": false
+    },
+    "Nasus": {
+      "roles": [
+        "TOP"
+      ],
+      "archetype": "Juggernaut",
+      "ad": 0.8,
+      "ap": 0.2,
+      "true": 0.0,
+      "frontline": 8,
+      "engage": 3,
+      "early": 3,
+      "late": 8,
+      "in_top_matchups": true
+    },
+    "Nautilus": {
+      "roles": [
+        "SUPPORT"
+      ],
+      "archetype": "Vanguard",
+      "ad": 0.2,
+      "ap": 0.8,
+      "true": 0.0,
+      "frontline": 9,
+      "engage": 10,
+      "early": 8,
+      "late": 6,
+      "in_top_matchups": false
+    },
+    "Neeko": {
+      "roles": [
+        "MID",
+        "SUPPORT"
+      ],
+      "archetype": "Burst",
+      "ad": 0.05,
+      "ap": 0.95,
+      "true": 0.0,
+      "frontline": 2,
+      "engage": 9,
+      "early": 8,
+      "late": 6,
+      "in_top_matchups": false
+    },
+    "Nidalee": {
+      "roles": [
+        "JUNGLE"
+      ],
+      "archetype": "Specialist",
+      "ad": 0.15,
+      "ap": 0.85,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 2,
+      "early": 10,
+      "late": 4,
+      "in_top_matchups": false
+    },
+    "Nilah": {
+      "roles": [
+        "ADC"
+      ],
+      "archetype": "Skirmisher",
+      "ad": 0.95,
+      "ap": 0.05,
+      "true": 0.0,
+      "frontline": 3,
+      "engage": 7,
+      "early": 5,
+      "late": 9,
+      "in_top_matchups": false
+    },
+    "Nocturne": {
+      "roles": [
+        "JUNGLE"
+      ],
+      "archetype": "Diver",
+      "ad": 0.95,
+      "ap": 0.05,
+      "true": 0.0,
+      "frontline": 5,
+      "engage": 9,
+      "early": 7,
+      "late": 6,
+      "in_top_matchups": false
+    },
+    "Nunu & Willump": {
+      "roles": [
+        "JUNGLE"
+      ],
+      "archetype": "Vanguard",
+      "ad": 0.1,
+      "ap": 0.85,
+      "true": 0.05,
+      "frontline": 9,
+      "engage": 8,
+      "early": 8,
+      "late": 5,
+      "in_top_matchups": false
+    },
+    "Olaf": {
+      "roles": [
+        "TOP",
+        "JUNGLE"
+      ],
+      "archetype": "Diver",
+      "ad": 0.7,
+      "ap": 0.0,
+      "true": 0.3,
+      "frontline": 6,
+      "engage": 6,
+      "early": 9,
+      "late": 4,
+      "in_top_matchups": true
+    },
+    "Orianna": {
+      "roles": [
+        "MID"
+      ],
+      "archetype": "Burst",
+      "ad": 0.05,
+      "ap": 0.95,
+      "true": 0.0,
+      "frontline": 2,
+      "engage": 8,
+      "early": 6,
+      "late": 9,
+      "in_top_matchups": false
+    },
+    "Ornn": {
+      "roles": [
+        "TOP"
+      ],
+      "archetype": "Vanguard",
+      "ad": 0.35,
+      "ap": 0.65,
+      "true": 0.0,
+      "frontline": 10,
+      "engage": 9,
+      "early": 6,
+      "late": 9,
+      "in_top_matchups": true
+    },
+    "Pantheon": {
+      "roles": [
+        "TOP",
+        "MID",
+        "JUNGLE",
+        "SUPPORT"
+      ],
+      "archetype": "Diver",
+      "ad": 0.95,
+      "ap": 0.05,
+      "true": 0.0,
+      "frontline": 4,
+      "engage": 7,
+      "early": 10,
+      "late": 5,
+      "in_top_matchups": true
+    },
+    "Poppy": {
+      "roles": [
+        "TOP",
+        "JUNGLE",
+        "SUPPORT"
+      ],
+      "archetype": "Warden",
+      "ad": 0.85,
+      "ap": 0.15,
+      "true": 0.0,
+      "frontline": 9,
+      "engage": 7,
+      "early": 7,
+      "late": 7,
+      "in_top_matchups": false
+    },
+    "Pyke": {
+      "roles": [
+        "SUPPORT"
+      ],
+      "archetype": "Assassin",
+      "ad": 0.85,
+      "ap": 0.0,
+      "true": 0.15,
+      "frontline": 2,
+      "engage": 8,
+      "early": 10,
+      "late": 4,
+      "in_top_matchups": false
+    },
+    "Qiyana": {
+      "roles": [
+        "MID",
+        "JUNGLE"
+      ],
+      "archetype": "Assassin",
+      "ad": 0.95,
+      "ap": 0.05,
+      "true": 0.0,
+      "frontline": 2,
+      "engage": 7,
+      "early": 8,
+      "late": 6,
+      "in_top_matchups": false
+    },
+    "Quinn": {
+      "roles": [
+        "TOP"
+      ],
+      "archetype": "Specialist",
+      "ad": 0.95,
+      "ap": 0.05,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 3,
+      "early": 9,
+      "late": 5,
+      "in_top_matchups": false
+    },
+    "Rakan": {
+      "roles": [
+        "SUPPORT"
+      ],
+      "archetype": "Catcher",
+      "ad": 0.15,
+      "ap": 0.85,
+      "true": 0.0,
+      "frontline": 5,
+      "engage": 10,
+      "early": 6,
+      "late": 8,
+      "in_top_matchups": false
+    },
+    "Rammus": {
+      "roles": [
+        "JUNGLE"
+      ],
+      "archetype": "Vanguard",
+      "ad": 0.2,
+      "ap": 0.8,
+      "true": 0.0,
+      "frontline": 10,
+      "engage": 9,
+      "early": 6,
+      "late": 7,
+      "in_top_matchups": false
+    },
+    "Rek'Sai": {
+      "roles": [
+        "JUNGLE"
+      ],
+      "archetype": "Diver",
+      "ad": 0.85,
+      "ap": 0.0,
+      "true": 0.15,
+      "frontline": 6,
+      "engage": 7,
+      "early": 9,
+      "late": 4,
+      "in_top_matchups": false
+    },
+    "Rell": {
+      "roles": [
+        "SUPPORT"
+      ],
+      "archetype": "Vanguard",
+      "ad": 0.15,
+      "ap": 0.85,
+      "true": 0.0,
+      "frontline": 10,
+      "engage": 10,
+      "early": 7,
+      "late": 7,
+      "in_top_matchups": false
+    },
+    "Renata Glasc": {
+      "roles": [
+        "SUPPORT"
+      ],
+      "archetype": "Enchanter",
+      "ad": 0.15,
+      "ap": 0.85,
+      "true": 0.0,
+      "frontline": 2,
+      "engage": 6,
+      "early": 6,
+      "late": 9,
+      "in_top_matchups": false
+    },
+    "Renekton": {
+      "roles": [
+        "TOP"
+      ],
+      "archetype": "Diver",
+      "ad": 0.85,
+      "ap": 0.15,
+      "true": 0.0,
+      "frontline": 6,
+      "engage": 6,
+      "early": 9,
+      "late": 4,
+      "in_top_matchups": true
+    },
+    "Rengar": {
+      "roles": [
+        "JUNGLE",
+        "TOP"
+      ],
+      "archetype": "Assassin",
+      "ad": 0.95,
+      "ap": 0.05,
+      "true": 0.0,
+      "frontline": 2,
+      "engage": 4,
+      "early": 7,
+      "late": 7,
+      "in_top_matchups": false
+    },
+    "Riven": {
+      "roles": [
+        "TOP"
+      ],
+      "archetype": "Skirmisher",
+      "ad": 1.0,
+      "ap": 0.0,
+      "true": 0.0,
+      "frontline": 4,
+      "engage": 7,
+      "early": 8,
+      "late": 7,
+      "in_top_matchups": true
+    },
+    "Rumble": {
+      "roles": [
+        "TOP",
+        "MID"
+      ],
+      "archetype": "Battlemage",
+      "ad": 0.05,
+      "ap": 0.95,
+      "true": 0.0,
+      "frontline": 4,
+      "engage": 7,
+      "early": 9,
+      "late": 6,
+      "in_top_matchups": true
+    },
+    "Ryze": {
+      "roles": [
+        "MID"
+      ],
+      "archetype": "Battlemage",
+      "ad": 0.0,
+      "ap": 1.0,
+      "true": 0.0,
+      "frontline": 4,
+      "engage": 5,
+      "early": 5,
+      "late": 9,
+      "in_top_matchups": false
+    },
+    "Samira": {
+      "roles": [
+        "ADC"
+      ],
+      "archetype": "Marksman",
+      "ad": 0.95,
+      "ap": 0.05,
+      "true": 0.0,
+      "frontline": 2,
+      "engage": 5,
+      "early": 7,
+      "late": 8,
+      "in_top_matchups": false
+    },
+    "Sejuani": {
+      "roles": [
+        "JUNGLE"
+      ],
+      "archetype": "Vanguard",
+      "ad": 0.3,
+      "ap": 0.7,
+      "true": 0.0,
+      "frontline": 10,
+      "engage": 10,
+      "early": 6,
+      "late": 7,
+      "in_top_matchups": false
+    },
+    "Senna": {
+      "roles": [
+        "SUPPORT",
+        "ADC"
+      ],
+      "archetype": "Marksman",
+      "ad": 0.95,
+      "ap": 0.05,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 3,
+      "early": 6,
+      "late": 10,
+      "in_top_matchups": false
+    },
+    "Seraphine": {
+      "roles": [
+        "SUPPORT",
+        "ADC",
+        "MID"
+      ],
+      "archetype": "Enchanter",
+      "ad": 0.05,
+      "ap": 0.95,
+      "true": 0.0,
+      "frontline": 2,
+      "engage": 7,
+      "early": 6,
+      "late": 9,
+      "in_top_matchups": false
+    },
+    "Sett": {
+      "roles": [
+        "TOP"
+      ],
+      "archetype": "Juggernaut",
+      "ad": 0.72,
+      "ap": 0.0,
+      "true": 0.28,
+      "frontline": 8,
+      "engage": 7,
+      "early": 9,
+      "late": 6,
+      "in_top_matchups": true
+    },
+    "Shaco": {
+      "roles": [
+        "JUNGLE",
+        "SUPPORT"
+      ],
+      "archetype": "Assassin",
+      "ad": 0.65,
+      "ap": 0.35,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 3,
+      "early": 9,
+      "late": 5,
+      "in_top_matchups": false
+    },
+    "Shen": {
+      "roles": [
+        "TOP",
+        "SUPPORT"
+      ],
+      "archetype": "Warden",
+      "ad": 0.45,
+      "ap": 0.55,
+      "true": 0.0,
+      "frontline": 8,
+      "engage": 7,
+      "early": 7,
+      "late": 7,
+      "in_top_matchups": true
+    },
+    "Shyvana": {
+      "roles": [
+        "JUNGLE"
+      ],
+      "archetype": "Juggernaut",
+      "ad": 0.3,
+      "ap": 0.7,
+      "true": 0.0,
+      "frontline": 6,
+      "engage": 5,
+      "early": 5,
+      "late": 8,
+      "in_top_matchups": false
+    },
+    "Singed": {
+      "roles": [
+        "TOP"
+      ],
+      "archetype": "Specialist",
+      "ad": 0.05,
+      "ap": 0.95,
+      "true": 0.0,
+      "frontline": 7,
+      "engage": 6,
+      "early": 4,
+      "late": 7,
+      "in_top_matchups": true
+    },
+    "Sion": {
+      "roles": [
+        "TOP"
+      ],
+      "archetype": "Vanguard",
+      "ad": 0.8,
+      "ap": 0.2,
+      "true": 0.0,
+      "frontline": 10,
+      "engage": 8,
+      "early": 5,
+      "late": 8,
+      "in_top_matchups": true
+    },
+    "Sivir": {
+      "roles": [
+        "ADC"
+      ],
+      "archetype": "Marksman",
+      "ad": 1.0,
+      "ap": 0.0,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 5,
+      "early": 6,
+      "late": 9,
+      "in_top_matchups": false
+    },
+    "Skarner": {
+      "roles": [
+        "JUNGLE",
+        "TOP"
+      ],
+      "archetype": "Vanguard",
+      "ad": 0.7,
+      "ap": 0.3,
+      "true": 0.0,
+      "frontline": 10,
+      "engage": 10,
+      "early": 6,
+      "late": 8,
+      "in_top_matchups": false
+    },
+    "Smolder": {
+      "roles": [
+        "ADC",
+        "MID"
+      ],
+      "archetype": "Marksman",
+      "ad": 0.6,
+      "ap": 0.2,
+      "true": 0.2,
+      "frontline": 1,
+      "engage": 2,
+      "early": 3,
+      "late": 10,
+      "in_top_matchups": false
+    },
+    "Sona": {
+      "roles": [
+        "SUPPORT"
+      ],
+      "archetype": "Enchanter",
+      "ad": 0.05,
+      "ap": 0.95,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 5,
+      "early": 4,
+      "late": 10,
+      "in_top_matchups": false
+    },
+    "Soraka": {
+      "roles": [
+        "SUPPORT"
+      ],
+      "archetype": "Enchanter",
+      "ad": 0.05,
+      "ap": 0.95,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 2,
+      "early": 6,
+      "late": 9,
+      "in_top_matchups": false
+    },
+    "Swain": {
+      "roles": [
+        "SUPPORT",
+        "MID",
+        "ADC"
+      ],
+      "archetype": "Battlemage",
+      "ad": 0.0,
+      "ap": 1.0,
+      "true": 0.0,
+      "frontline": 6,
+      "engage": 6,
+      "early": 6,
+      "late": 8,
+      "in_top_matchups": false
+    },
+    "Sylas": {
+      "roles": [
+        "MID",
+        "TOP"
+      ],
+      "archetype": "Skirmisher",
+      "ad": 0.05,
+      "ap": 0.95,
+      "true": 0.0,
+      "frontline": 4,
+      "engage": 7,
+      "early": 7,
+      "late": 8,
+      "in_top_matchups": false
+    },
+    "Syndra": {
+      "roles": [
+        "MID"
+      ],
+      "archetype": "Burst",
+      "ad": 0.0,
+      "ap": 1.0,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 5,
+      "early": 7,
+      "late": 9,
+      "in_top_matchups": false
+    },
+    "Tahm Kench": {
+      "roles": [
+        "TOP",
+        "SUPPORT"
+      ],
+      "archetype": "Warden",
+      "ad": 0.25,
+      "ap": 0.75,
+      "true": 0.0,
+      "frontline": 9,
+      "engage": 6,
+      "early": 8,
+      "late": 6,
+      "in_top_matchups": true
+    },
+    "Taliyah": {
+      "roles": [
+        "JUNGLE",
+        "MID"
+      ],
+      "archetype": "Battlemage",
+      "ad": 0.05,
+      "ap": 0.95,
+      "true": 0.0,
+      "frontline": 2,
+      "engage": 6,
+      "early": 7,
+      "late": 8,
+      "in_top_matchups": false
+    },
+    "Talon": {
+      "roles": [
+        "MID",
+        "JUNGLE"
+      ],
+      "archetype": "Assassin",
+      "ad": 1.0,
+      "ap": 0.0,
+      "true": 0.0,
+      "frontline": 2,
+      "engage": 4,
+      "early": 9,
+      "late": 5,
+      "in_top_matchups": false
+    },
+    "Taric": {
+      "roles": [
+        "SUPPORT"
+      ],
+      "archetype": "Warden",
+      "ad": 0.3,
+      "ap": 0.7,
+      "true": 0.0,
+      "frontline": 9,
+      "engage": 6,
+      "early": 5,
+      "late": 9,
+      "in_top_matchups": false
+    },
+    "Teemo": {
+      "roles": [
+        "TOP"
+      ],
+      "archetype": "Specialist",
+      "ad": 0.15,
+      "ap": 0.85,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 1,
+      "early": 8,
+      "late": 7,
+      "in_top_matchups": true
+    },
+    "Thresh": {
+      "roles": [
+        "SUPPORT"
+      ],
+      "archetype": "Catcher",
+      "ad": 0.25,
+      "ap": 0.75,
+      "true": 0.0,
+      "frontline": 7,
+      "engage": 8,
+      "early": 7,
+      "late": 7,
+      "in_top_matchups": false
+    },
+    "Tristana": {
+      "roles": [
+        "ADC",
+        "MID"
+      ],
+      "archetype": "Marksman",
+      "ad": 0.95,
+      "ap": 0.05,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 3,
+      "early": 7,
+      "late": 9,
+      "in_top_matchups": false
+    },
+    "Trundle": {
+      "roles": [
+        "TOP",
+        "JUNGLE"
+      ],
+      "archetype": "Juggernaut",
+      "ad": 0.9,
+      "ap": 0.1,
+      "true": 0.0,
+      "frontline": 7,
+      "engage": 4,
+      "early": 9,
+      "late": 7,
+      "in_top_matchups": true
+    },
+    "Tryndamere": {
+      "roles": [
+        "TOP"
+      ],
+      "archetype": "Skirmisher",
+      "ad": 1.0,
+      "ap": 0.0,
+      "true": 0.0,
+      "frontline": 3,
+      "engage": 3,
+      "early": 7,
+      "late": 8,
+      "in_top_matchups": true
+    },
+    "Twisted Fate": {
+      "roles": [
+        "MID"
+      ],
+      "archetype": "Burst",
+      "ad": 0.15,
+      "ap": 0.85,
+      "true": 0.0,
+      "frontline": 2,
+      "engage": 7,
+      "early": 6,
+      "late": 7,
+      "in_top_matchups": false
+    },
+    "Twitch": {
+      "roles": [
+        "ADC"
+      ],
+      "archetype": "Marksman",
+      "ad": 0.8,
+      "ap": 0.05,
+      "true": 0.15,
+      "frontline": 1,
+      "engage": 2,
+      "early": 5,
+      "late": 10,
+      "in_top_matchups": false
+    },
+    "Udyr": {
+      "roles": [
+        "TOP",
+        "JUNGLE"
+      ],
+      "archetype": "Juggernaut",
+      "ad": 0.35,
+      "ap": 0.65,
+      "true": 0.0,
+      "frontline": 9,
+      "engage": 5,
+      "early": 7,
+      "late": 6,
+      "in_top_matchups": true
+    },
+    "Urgot": {
+      "roles": [
+        "TOP"
+      ],
+      "archetype": "Juggernaut",
+      "ad": 0.95,
+      "ap": 0.0,
+      "true": 0.05,
+      "frontline": 8,
+      "engage": 5,
+      "early": 6,
+      "late": 7,
+      "in_top_matchups": true
+    },
+    "Varus": {
+      "roles": [
+        "ADC"
+      ],
+      "archetype": "Marksman",
+      "ad": 0.7,
+      "ap": 0.3,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 7,
+      "early": 8,
+      "late": 7,
+      "in_top_matchups": false
+    },
+    "Vayne": {
+      "roles": [
+        "ADC",
+        "TOP"
+      ],
+      "archetype": "Marksman",
+      "ad": 0.65,
+      "ap": 0.0,
+      "true": 0.35,
+      "frontline": 1,
+      "engage": 1,
+      "early": 7,
+      "late": 10,
+      "in_top_matchups": true
+    },
+    "Veigar": {
+      "roles": [
+        "MID",
+        "ADC"
+      ],
+      "archetype": "Burst",
+      "ad": 0.0,
+      "ap": 1.0,
+      "true": 0.0,
+      "frontline": 2,
+      "engage": 6,
+      "early": 4,
+      "late": 10,
+      "in_top_matchups": false
+    },
+    "Vel'Koz": {
+      "roles": [
+        "MID",
+        "SUPPORT"
+      ],
+      "archetype": "Artillery",
+      "ad": 0.0,
+      "ap": 0.7,
+      "true": 0.3,
+      "frontline": 1,
+      "engage": 3,
+      "early": 7,
+      "late": 8,
+      "in_top_matchups": false
+    },
+    "Vex": {
+      "roles": [
+        "MID"
+      ],
+      "archetype": "Burst",
+      "ad": 0.0,
+      "ap": 1.0,
+      "true": 0.0,
+      "frontline": 2,
+      "engage": 8,
+      "early": 7,
+      "late": 7,
+      "in_top_matchups": false
+    },
+    "Vi": {
+      "roles": [
+        "JUNGLE"
+      ],
+      "archetype": "Diver",
+      "ad": 0.95,
+      "ap": 0.05,
+      "true": 0.0,
+      "frontline": 6,
+      "engage": 10,
+      "early": 7,
+      "late": 6,
+      "in_top_matchups": false
+    },
+    "Viego": {
+      "roles": [
+        "JUNGLE"
+      ],
+      "archetype": "Skirmisher",
+      "ad": 0.9,
+      "ap": 0.1,
+      "true": 0.0,
+      "frontline": 4,
+      "engage": 5,
+      "early": 6,
+      "late": 8,
+      "in_top_matchups": false
+    },
+    "Viktor": {
+      "roles": [
+        "MID"
+      ],
+      "archetype": "Battlemage",
+      "ad": 0.0,
+      "ap": 1.0,
+      "true": 0.0,
+      "frontline": 2,
+      "engage": 4,
+      "early": 6,
+      "late": 10,
+      "in_top_matchups": false
+    },
+    "Vladimir": {
+      "roles": [
+        "MID",
+        "TOP"
+      ],
+      "archetype": "Battlemage",
+      "ad": 0.0,
+      "ap": 1.0,
+      "true": 0.0,
+      "frontline": 4,
+      "engage": 4,
+      "early": 4,
+      "late": 10,
+      "in_top_matchups": false
+    },
+    "Volibear": {
+      "roles": [
+        "TOP",
+        "JUNGLE"
+      ],
+      "archetype": "Juggernaut",
+      "ad": 0.55,
+      "ap": 0.45,
+      "true": 0.0,
+      "frontline": 8,
+      "engage": 8,
+      "early": 9,
+      "late": 5,
+      "in_top_matchups": false
+    },
+    "Warwick": {
+      "roles": [
+        "JUNGLE",
+        "TOP"
+      ],
+      "archetype": "Diver",
+      "ad": 0.5,
+      "ap": 0.5,
+      "true": 0.0,
+      "frontline": 7,
+      "engage": 7,
+      "early": 9,
+      "late": 4,
+      "in_top_matchups": false
+    },
+    "Wukong": {
+      "roles": [
+        "JUNGLE",
+        "TOP"
+      ],
+      "archetype": "Diver",
+      "ad": 0.95,
+      "ap": 0.05,
+      "true": 0.0,
+      "frontline": 6,
+      "engage": 9,
+      "early": 7,
+      "late": 7,
+      "in_top_matchups": false
+    },
+    "Xayah": {
+      "roles": [
+        "ADC"
+      ],
+      "archetype": "Marksman",
+      "ad": 1.0,
+      "ap": 0.0,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 3,
+      "early": 6,
+      "late": 9,
+      "in_top_matchups": false
+    },
+    "Xerath": {
+      "roles": [
+        "MID",
+        "SUPPORT"
+      ],
+      "archetype": "Artillery",
+      "ad": 0.0,
+      "ap": 1.0,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 2,
+      "early": 8,
+      "late": 8,
+      "in_top_matchups": false
+    },
+    "Xin Zhao": {
+      "roles": [
+        "JUNGLE"
+      ],
+      "archetype": "Diver",
+      "ad": 0.9,
+      "ap": 0.1,
+      "true": 0.0,
+      "frontline": 6,
+      "engage": 8,
+      "early": 9,
+      "late": 5,
+      "in_top_matchups": false
+    },
+    "Yasuo": {
+      "roles": [
+        "MID",
+        "TOP",
+        "ADC"
+      ],
+      "archetype": "Skirmisher",
+      "ad": 0.9,
+      "ap": 0.1,
+      "true": 0.0,
+      "frontline": 3,
+      "engage": 6,
+      "early": 6,
+      "late": 9,
+      "in_top_matchups": false
+    },
+    "Yone": {
+      "roles": [
+        "MID",
+        "TOP"
+      ],
+      "archetype": "Skirmisher",
+      "ad": 0.65,
+      "ap": 0.35,
+      "true": 0.0,
+      "frontline": 3,
+      "engage": 8,
+      "early": 6,
+      "late": 9,
+      "in_top_matchups": true
+    },
+    "Yorick": {
+      "roles": [
+        "TOP"
+      ],
+      "archetype": "Juggernaut",
+      "ad": 0.75,
+      "ap": 0.25,
+      "true": 0.0,
+      "frontline": 7,
+      "engage": 2,
+      "early": 5,
+      "late": 7,
+      "in_top_matchups": true
+    },
+    "Yuumi": {
+      "roles": [
+        "SUPPORT"
+      ],
+      "archetype": "Enchanter",
+      "ad": 0.05,
+      "ap": 0.95,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 2,
+      "early": 4,
+      "late": 9,
+      "in_top_matchups": false
+    },
+    "Zac": {
+      "roles": [
+        "JUNGLE",
+        "TOP",
+        "SUPPORT"
+      ],
+      "archetype": "Vanguard",
+      "ad": 0.05,
+      "ap": 0.95,
+      "true": 0.0,
+      "frontline": 10,
+      "engage": 10,
+      "early": 5,
+      "late": 8,
+      "in_top_matchups": false
+    },
+    "Zed": {
+      "roles": [
+        "MID",
+        "JUNGLE"
+      ],
+      "archetype": "Assassin",
+      "ad": 0.95,
+      "ap": 0.05,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 2,
+      "early": 7,
+      "late": 6,
+      "in_top_matchups": false
+    },
+    "Zeri": {
+      "roles": [
+        "ADC"
+      ],
+      "archetype": "Marksman",
+      "ad": 0.75,
+      "ap": 0.25,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 2,
+      "early": 4,
+      "late": 10,
+      "in_top_matchups": false
+    },
+    "Ziggs": {
+      "roles": [
+        "MID",
+        "ADC"
+      ],
+      "archetype": "Artillery",
+      "ad": 0.0,
+      "ap": 1.0,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 3,
+      "early": 7,
+      "late": 8,
+      "in_top_matchups": false
+    },
+    "Zoe": {
+      "roles": [
+        "MID"
+      ],
+      "archetype": "Burst",
+      "ad": 0.0,
+      "ap": 0.9,
+      "true": 0.1,
+      "frontline": 1,
+      "engage": 4,
+      "early": 8,
+      "late": 6,
+      "in_top_matchups": false
+    },
+    "Zyra": {
+      "roles": [
+        "SUPPORT",
+        "JUNGLE"
+      ],
+      "archetype": "Catcher",
+      "ad": 0.05,
+      "ap": 0.95,
+      "true": 0.0,
+      "frontline": 1,
+      "engage": 6,
+      "early": 8,
+      "late": 6,
+      "in_top_matchups": false
+    }
+  }
+}
