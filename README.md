@@ -1,5 +1,22 @@
 # LoL Top Lane Counter-Pick CLI
 
+<!-- PORTFOLIO-HIGHLIGHTS:START -->
+![Python](https://img.shields.io/badge/Python-3.10+%20(Zero%20Deps)-3776AB?logo=python&logoColor=white) ![CLI](https://img.shields.io/badge/CLI-Interactive%20%26%20Tested-10B981)
+
+## Chiffres clés (Matrice de match-ups Top Lane)
+
+| Indicateur | Valeur |
+|---|---|
+| **Taille de la matrice** | **8 champions joués × 40 adversaires** = **320 scores de match-up** (échelle 1 à 5) |
+| **Champion le plus polyvalent du pool** | **Olaf** avec une moyenne de **4,16 / 5** sur l'ensemble des 40 match-ups |
+| **Dépendances externes** | **0** (bibliothèque standard Python uniquement + suite de tests unitaires) |
+
+## Aperçu visuel (Heatmap des match-ups & Score moyen)
+
+![Heatmap des match-ups Top Lane et scores moyens par champion](images/matchup_heatmap.png)
+<!-- PORTFOLIO-HIGHLIGHTS:END -->
+
+
 Petit outil personnel en ligne de commande (Python 3 pur, **sans aucune dépendance externe**) permettant d'identifier rapidement les meilleurs champions de son *champion pool* Top Lane face à un match-up adverse sur **League of Legends**.
 
 ## Fonctionnalités
